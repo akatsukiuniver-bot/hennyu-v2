@@ -1,0 +1,148 @@
+export type MathYouTubeChannel = {
+  id: string;
+  channelName: string;
+  category: 'site' | 'youtube';
+  tags: string[];
+  description: string;
+  url: string;
+  subtitle?: string;
+  subscriberNote?: string;
+  domain: string;
+  iconSet: 'ion' | 'mci';
+  iconName: string;
+  accentColor: string;
+  bgTintLight: string;
+  bgTintDark: string;
+  thumbnailUrl?: string;
+};
+
+export const MATH_YOUTUBE_CHANNELS: MathYouTubeChannel[] = [
+  {
+    id: 'karuizawa_lab',
+    channelName: '軽井沢研究所',
+    category: 'site',
+    subtitle: '高専編入・旧帝大過去問の解答＆解説サイト',
+    tags: ['編入過去問解答', '微分積分', '線形代数'],
+    description: '旧帝大・難関国立大を中心とした編入試験の過去問解答・解説を豊富に掲載。',
+    url: 'https://www.usuikaruizawaic.com',
+    subscriberNote: 'Webサイト',
+    domain: 'usuikaruizawaic.com',
+    iconSet: 'mci',
+    iconName: 'function-variant',
+    accentColor: '#0D9488',
+    bgTintLight: '#F0FDFA',
+    bgTintDark: '#134E4A',
+  },
+  {
+    id: 'onemin_math',
+    channelName: 'わんみん | 1min.',
+    category: 'site',
+    subtitle: '編入数学の要点整理・1日1問演習サイト',
+    tags: ['編入数学', '1日1問', '微分方程式'],
+    description: '大学編入試験の数学に特化した学習サイト＆動画。頻出パターンの要点がコンパクトに整理。',
+    url: 'https://1min.pro/',
+    subscriberNote: 'Webサイト・動画',
+    domain: '1min.pro',
+    iconSet: 'ion',
+    iconName: 'timer-outline',
+    accentColor: '#0284C7',
+    bgTintLight: '#F0F9FF',
+    bgTintDark: '#0C4A6E',
+  },
+  {
+    id: 'manabitimes',
+    channelName: '高校数学の美しい物語',
+    category: 'site',
+    subtitle: '大学初年度・編入数学の公式＆定理リファレンス',
+    tags: ['線形代数', '微積分', '定理証明'],
+    description: '微積分・線形代数・確率統計まで、公式の証明や直感的な意味を網羅した定番数学辞典。',
+    url: 'https://manabitimes.jp/math',
+    subscriberNote: 'Webサイト',
+    domain: 'manabitimes.jp',
+    iconSet: 'ion',
+    iconName: 'book-outline',
+    accentColor: '#7C3AED',
+    bgTintLight: '#F5F3FF',
+    bgTintDark: '#4C1D95',
+  },
+  {
+    id: 'momoyama_usagi',
+    channelName: 'うさぎでもわかる数学（うさぎ塾）',
+    category: 'site',
+    subtitle: '工業大学生ももやまのうさぎ塾（大学数学・情報工学）',
+    tags: ['線形代数', '微分積分', '微分方程式'],
+    description: '大学数学・線形代数・微積分・微分方程式などを図解と例題つきで超わかりやすく解説する定番ブログサイト。',
+    url: 'https://www.momoyama-usagi.com/',
+    subscriberNote: 'Webサイト・図解解説',
+    domain: 'momoyama-usagi.com',
+    iconSet: 'mci',
+    iconName: 'sigma',
+    accentColor: '#EC4899',
+    bgTintLight: '#FDF2F8',
+    bgTintDark: '#831843',
+  },
+  {
+    id: 'takahashi_yuko',
+    channelName: '高橋ユウコ：高専数学と大学編入試験',
+    category: 'youtube',
+    subtitle: '大学編入試験の数学解説 YouTube チャンネル',
+    tags: ['編入数学', '線形代数', '微分積分'],
+    description: '高専・大学編入試験の数学対策に役立つ解法テクニックや頻出問題の解説動画をわかりやすく発信。',
+    url: 'https://www.youtube.com/@yuko_pi326',
+    subscriberNote: 'YouTube・編入数学',
+    domain: 'youtube.com/@yuko_pi326',
+    iconSet: 'ion',
+    iconName: 'play-circle-outline',
+    accentColor: '#E11D48',
+    bgTintLight: '#FFF1F2',
+    bgTintDark: '#881337',
+  },
+  {
+    id: 'yobinori',
+    channelName: 'ヨビノリたくみ',
+    category: 'youtube',
+    subtitle: '予備校のノリで学ぶ「大学の数学・物理」',
+    tags: ['微分積分', '線形代数', '確率統計'],
+    description: '大学数学の基礎から応用までを網羅した大人気チャンネル。板書が分かりやすく編入生定番。',
+    url: 'https://www.youtube.com/@yobinori',
+    subscriberNote: 'YouTube・100万人超',
+    domain: 'youtube.com/@yobinori',
+    iconSet: 'ion',
+    iconName: 'school-outline',
+    accentColor: '#DC2626',
+    bgTintLight: '#FEF2F2',
+    bgTintDark: '#7F1D1D',
+  },
+  {
+    id: 'masakikoga',
+    channelName: 'Masaki Koga',
+    category: 'youtube',
+    subtitle: '大学数学・解析学の本格講義チャンネル',
+    tags: ['解析学', '論理・集合', '大学数学'],
+    description: '大学数学の各分野について、定義や概念の本質からしっかり学べる本格的な解説講義。',
+    url: 'https://www.youtube.com/@MasakiKoga',
+    subscriberNote: 'YouTube・本格講義',
+    domain: 'youtube.com/@MasakiKoga',
+    iconSet: 'mci',
+    iconName: 'math-integral',
+    accentColor: '#EA580C',
+    bgTintLight: '#FFF7ED',
+    bgTintDark: '#7C2D12',
+  },
+  {
+    id: 'haichi_toaru',
+    channelName: 'とある男が授業をしてみた',
+    category: 'youtube',
+    subtitle: '葉一（高校数学・微積/ベクトル/数列の基礎固め）',
+    tags: ['高校数学総復習', '微分積分', 'ベクトル・数列'],
+    description: '大学数学の土台となる数Ⅲの微積分・複素数平面・ベクトル・数列をホワイトボード板書で丁寧に解説。基礎の穴埋めに最適。',
+    url: 'https://www.youtube.com/@toaruotoko',
+    subscriberNote: 'YouTube・基礎固め定番',
+    domain: 'youtube.com/@toaruotoko',
+    iconSet: 'ion',
+    iconName: 'easel-outline',
+    accentColor: '#2563EB',
+    bgTintLight: '#EFF6FF',
+    bgTintDark: '#1E3A8A',
+  },
+];

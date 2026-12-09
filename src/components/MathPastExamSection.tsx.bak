@@ -1,0 +1,2052 @@
+import { MATH_ARTIFACTS, ARTIFACT_BY_STAGE, MathArtifact } from '../data/mathArtifacts';
+import { createAutoDarkStyleSheet } from '../hooks/createAutoDarkStyleSheet';
+const isNightTimeNow = () => {
+  const h = new Date().getHours();
+  return h >= 18 || h < 6;
+};
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  Modal,
+  ScrollView,
+  Linking,
+  TextStyle,
+  Alert,
+} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import STAGES_DATA from './mathStages.json';
+
+export interface MathPastExamSectionProps {
+  targetUniversities?: string[];
+}
+
+interface StageQuestion {
+  stage: number;
+  chapter: number;
+  title: string;
+  field: string;
+  difficulty: string;
+  universityTag: string;
+  question: string;
+  choices: string[];
+  correctIndex: number;
+  hint: string;
+  explanation: string;
+  referenceUrl: string;
+}
+
+interface CoolWorldTheme {
+  id: number;
+  code: string;
+  zoneName: string;
+  subtitle: string;
+  skyBg: string;
+  mountainBack: string;
+  mountainFront: string;
+  boardBg: string;
+  boardBorder: string;
+  primary: string;
+  primaryDark: string;
+  accentGlow: string;
+  pedestalTop: string;
+  pedestalSide: string;
+  pedestalClearedTop: string;
+  pedestalClearedSide: string;
+  stoneActive: string;
+  stoneLocked: string;
+  badgeBg: string;
+  badgeText: string;
+  questionBg: string;
+  questionBorder: string;
+}
+
+const STORAGE_KEY = '@kosen_math_game_progress_v13_locked_order';
+const STAGES: StageQuestion[] = STAGES_DATA as StageQuestion[];
+
+const getMorningWorldTheme = (base: CoolWorldTheme): CoolWorldTheme => {
+  const morningWorlds: Record<number, CoolWorldTheme> = {
+    1: {
+      ...base,
+      skyBg: '#E0F7FA',
+      boardBg: '#F4FBF8',
+      boardBorder: '#6EE7B7',
+      mountainBack: '#A7F3D0',
+      mountainFront: '#34D399',
+      accentGlow: '#10B981',
+      pedestalTop: '#10B981',
+      pedestalSide: '#059669',
+      stoneActive: '#10B981',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#D1FAE5',
+      badgeText: '#065F46',
+      questionBg: '#ECFDF5',
+      questionBorder: '#10B981',
+    },
+    2: {
+      ...base,
+      skyBg: '#E0F2FE',
+      boardBg: '#F4FAFF',
+      boardBorder: '#7DD3FC',
+      mountainBack: '#BAE6FD',
+      mountainFront: '#38BDF8',
+      accentGlow: '#0284C7',
+      pedestalTop: '#0EA5E9',
+      pedestalSide: '#0369A1',
+      stoneActive: '#0EA5E9',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#E0F2FE',
+      badgeText: '#075985',
+      questionBg: '#F0F9FF',
+      questionBorder: '#0284C7',
+    },
+    3: {
+      ...base,
+      skyBg: '#EEF2FF',
+      boardBg: '#F7F8FF',
+      boardBorder: '#A5B4FC',
+      mountainBack: '#C7D2FE',
+      mountainFront: '#818CF8',
+      accentGlow: '#4F46E5',
+      pedestalTop: '#6366F1',
+      pedestalSide: '#4338CA',
+      stoneActive: '#6366F1',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#E0E7FF',
+      badgeText: '#3730A3',
+      questionBg: '#EEF2FF',
+      questionBorder: '#4F46E5',
+    },
+    4: {
+      ...base,
+      skyBg: '#FEF9C3',
+      boardBg: '#FFFDF5',
+      boardBorder: '#FCD34D',
+      mountainBack: '#FDE68A',
+      mountainFront: '#FBBF24',
+      accentGlow: '#D97706',
+      pedestalTop: '#F59E0B',
+      pedestalSide: '#B45309',
+      stoneActive: '#F59E0B',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#FEF3C7',
+      badgeText: '#92400E',
+      questionBg: '#FFFBEB',
+      questionBorder: '#D97706',
+    },
+    5: {
+      ...base,
+      skyBg: '#FFE4E6',
+      boardBg: '#FFF6F7',
+      boardBorder: '#FDA4AF',
+      mountainBack: '#FECDD3',
+      mountainFront: '#FB7185',
+      accentGlow: '#E11D48',
+      pedestalTop: '#F43F5E',
+      pedestalSide: '#BE123C',
+      stoneActive: '#F43F5E',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#FFE4E6',
+      badgeText: '#9F1239',
+      questionBg: '#FFF1F2',
+      questionBorder: '#E11D48',
+    },
+    6: {
+      ...base,
+      skyBg: '#F3E8FF',
+      boardBg: '#FAF7FF',
+      boardBorder: '#C4B5FD',
+      mountainBack: '#DDD6FE',
+      mountainFront: '#A78BFA',
+      accentGlow: '#7C3AED',
+      pedestalTop: '#8B5CF6',
+      pedestalSide: '#6D28D9',
+      stoneActive: '#8B5CF6',
+      stoneLocked: '#CBD5E1',
+      badgeBg: '#EDE9FE',
+      badgeText: '#5B21B6',
+      questionBg: '#F5F3FF',
+      questionBorder: '#7C3AED',
+    },
+  };
+  return morningWorlds[base.id] || morningWorlds[1];
+};
+
+const getDayAdaptedWorldTheme = (base: CoolWorldTheme, isNight: boolean): CoolWorldTheme => {
+  return isNight ? base : getMorningWorldTheme(base);
+};
+const getCoolWorldTheme = (chapter: number): CoolWorldTheme => {
+  if (chapter <= 3) {
+    return {
+      id: 1,
+      code: 'AREA 01',
+      zoneName: '深緑の針葉樹林 — 微積分の試練',
+      subtitle: '霧深い原生林の石段を駆け上がり、極限と積分の真理を掴め',
+      skyBg: '#062C22',
+      mountainBack: '#064E3B',
+      mountainFront: '#047857',
+      boardBg: '#0B1F1A',
+      boardBorder: '#10B981',
+      primary: '#059669',
+      primaryDark: '#022C22',
+      accentGlow: '#34D399',
+      pedestalTop: '#10B981',
+      pedestalSide: '#064E3B',
+      pedestalClearedTop: '#F59E0B',
+      pedestalClearedSide: '#92400E',
+      stoneActive: '#34D399',
+      stoneLocked: '#1E3A34',
+      badgeBg: 'rgba(16, 185, 129, 0.18)',
+      badgeText: '#34D399',
+      questionBg: '#0F2922',
+      questionBorder: '#10B981',
+    };
+  }
+  if (chapter <= 5) {
+    return {
+      id: 2,
+      code: 'AREA 02',
+      zoneName: '蒼穹の深海回廊 — 無限級数と広義積分',
+      subtitle: '静寂の海底遺跡を抜け、収束と発散の境界を見極めよ',
+      skyBg: '#082F49',
+      mountainBack: '#0C4A6E',
+      mountainFront: '#0369A1',
+      boardBg: '#091926',
+      boardBorder: '#0EA5E9',
+      primary: '#0284C7',
+      primaryDark: '#082F49',
+      accentGlow: '#38BDF8',
+      pedestalTop: '#0EA5E9',
+      pedestalSide: '#075985',
+      pedestalClearedTop: '#F59E0B',
+      pedestalClearedSide: '#92400E',
+      stoneActive: '#38BDF8',
+      stoneLocked: '#16324A',
+      badgeBg: 'rgba(14, 165, 233, 0.18)',
+      badgeText: '#38BDF8',
+      questionBg: '#0C2438',
+      questionBorder: '#0EA5E9',
+    };
+  }
+  if (chapter <= 8) {
+    return {
+      id: 3,
+      code: 'AREA 03',
+      zoneName: '星界の古代聖域 — 偏微分・微分方程式',
+      subtitle: '蒼白く輝くクリスタル回廊を突破し、微分方程式を制覇せよ',
+      skyBg: '#1E1B4B',
+      mountainBack: '#312E81',
+      mountainFront: '#4338CA',
+      boardBg: '#111029',
+      boardBorder: '#6366F1',
+      primary: '#4F46E5',
+      primaryDark: '#1E1B4B',
+      accentGlow: '#818CF8',
+      pedestalTop: '#6366F1',
+      pedestalSide: '#3730A3',
+      pedestalClearedTop: '#F59E0B',
+      pedestalClearedSide: '#92400E',
+      stoneActive: '#818CF8',
+      stoneLocked: '#232152',
+      badgeBg: 'rgba(99, 102, 241, 0.2)',
+      badgeText: '#A5B4FC',
+      questionBg: '#19183B',
+      questionBorder: '#6366F1',
+    };
+  }
+  if (chapter <= 12) {
+    return {
+      id: 4,
+      code: 'AREA 04',
+      zoneName: '黄金の古代神殿 — 線形代数・固有値',
+      subtitle: '重厚な神殿の列柱を登りつめ、行列と空間の王座へ挑め',
+      skyBg: '#291505',
+      mountainBack: '#78350F',
+      mountainFront: '#B45309',
+      boardBg: '#1A1109',
+      boardBorder: '#F59E0B',
+      primary: '#D97706',
+      primaryDark: '#451A03',
+      accentGlow: '#FBBF24',
+      pedestalTop: '#F59E0B',
+      pedestalSide: '#92400E',
+      pedestalClearedTop: '#10B981',
+      pedestalClearedSide: '#065F46',
+      stoneActive: '#FBBF24',
+      stoneLocked: '#3D2610',
+      badgeBg: 'rgba(245, 158, 11, 0.2)',
+      badgeText: '#FCD34D',
+      questionBg: '#291A0A',
+      questionBorder: '#F59E0B',
+    };
+  }
+  if (chapter <= 15) {
+    return {
+      id: 5,
+      code: 'AREA 05',
+      zoneName: '紅蓮の黒曜峡谷 — 内積・確率・複素解析',
+      subtitle: '灼熱の岩壁を越え、留数定理と複素積分の試練を打ち破れ',
+      skyBg: '#2E0711',
+      mountainBack: '#881337',
+      mountainFront: '#BE123C',
+      boardBg: '#1A090E',
+      boardBorder: '#F43F5E',
+      primary: '#E11D48',
+      primaryDark: '#4C0519',
+      accentGlow: '#FB7185',
+      pedestalTop: '#F43F5E',
+      pedestalSide: '#9F1239',
+      pedestalClearedTop: '#F59E0B',
+      pedestalClearedSide: '#92400E',
+      stoneActive: '#FB7185',
+      stoneLocked: '#3F1420',
+      badgeBg: 'rgba(244, 63, 94, 0.2)',
+      badgeText: '#FDA4AF',
+      questionBg: '#2B0D16',
+      questionBorder: '#F43F5E',
+    };
+  }
+  return {
+    id: 6,
+    code: 'FINAL AREA 06',
+    zoneName: '天空の王城 — フーリエ・ラプラス・ベクトル解析',
+    subtitle: '雲海を貫く最終聖域、全300問完全制覇の頂へ',
+    skyBg: '#1E1035',
+    mountainBack: '#4C1D95',
+    mountainFront: '#6D28D9',
+    boardBg: '#130B24',
+    boardBorder: '#8B5CF6',
+    primary: '#7C3AED',
+    primaryDark: '#2E1065',
+    accentGlow: '#C4B5FD',
+    pedestalTop: '#8B5CF6',
+    pedestalSide: '#5B21B6',
+    pedestalClearedTop: '#F59E0B',
+    pedestalClearedSide: '#92400E',
+    stoneActive: '#A78BFA',
+    stoneLocked: '#2B1B4D',
+    badgeBg: 'rgba(139, 92, 246, 0.22)',
+    badgeText: '#DDD6FE',
+    questionBg: '#1D1336',
+    questionBorder: '#8B5CF6',
+  };
+};
+
+const SharpConiferIllustration: React.FC<{ color?: string; highlight?: string }> = ({
+  color = '#059669',
+  highlight = '#34D399',
+}) => (
+  <View style={styles.propBox}>
+    <View style={[styles.pineTierTop, { borderBottomColor: highlight }]} />
+    <View style={[styles.pineTierMid, { borderBottomColor: color }]} />
+    <View style={[styles.pineTierBot, { borderBottomColor: color }]} />
+    <View style={styles.pineTrunk} />
+  </View>
+);
+
+const GlowingCrystalIllustration: React.FC<{ color?: string; core?: string }> = ({
+  color = '#38BDF8',
+  core = '#BAE6FD',
+}) => (
+  <View style={styles.propBox}>
+    <View style={[styles.crystalShardLeft, { backgroundColor: color }]} />
+    <View style={[styles.crystalShardMain, { backgroundColor: core, borderColor: color }]} />
+    <View style={[styles.crystalShardRight, { backgroundColor: color }]} />
+  </View>
+);
+
+const AncientMonolithIllustration: React.FC<{ accent?: string }> = ({
+  accent = '#34D399',
+}) => (
+  <View style={styles.propBox}>
+    <View style={styles.monolithBody}>
+      <View style={[styles.monolithRune, { backgroundColor: accent }]} />
+      <View style={[styles.monolithRuneSmall, { backgroundColor: accent }]} />
+    </View>
+    <View style={styles.monolithBase} />
+  </View>
+);
+
+const CoolWorldSceneryBanner: React.FC<{ theme: CoolWorldTheme; isNight?: boolean }> = ({ theme, isNight = isNightTimeNow() }) => {
+  if (!isNightTimeNow()) {
+    const tAny = theme as any;
+    const areaCode = tAny.areaLabel || tAny.code || `AREA 0${theme.id || 1}`;
+    const areaTitle = tAny.title || tAny.worldTitle || tAny.name || '深緑の針葉樹林 ー 微積分の試練';
+    const areaDesc = tAny.subtitle || tAny.desc || tAny.description || '朝陽が差し込む爽やかな学びの森を駆け上がり、真理を掴め';
+
+    return (
+      <View
+        style={{
+          height: 158,
+          borderRadius: 16,
+          overflow: 'hidden',
+          backgroundColor: theme.skyBg,
+          borderWidth: 1.5,
+          borderColor: theme.boardBorder,
+          marginBottom: 14,
+          justifyContent: 'flex-end',
+          padding: 12,
+        }}
+      >
+        {/* 朝空のハイライト帯 */}
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 54, backgroundColor: 'rgba(255,255,255,0.48)' }} />
+
+        {/* 輝く太陽（光の輪＋中心コア） */}
+        <View
+          style={{
+            position: 'absolute',
+            top: 12,
+            right: 18,
+            width: 42,
+            height: 42,
+            borderRadius: 21,
+            backgroundColor: 'rgba(253, 224, 71, 0.45)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <View
+            style={{
+              width: 26,
+              height: 26,
+              borderRadius: 13,
+              backgroundColor: '#FACC15',
+              borderWidth: 2.5,
+              borderColor: '#FEF9C3',
+            }}
+          />
+        </View>
+
+        {/* ふわふわ浮かぶ白い朝雲 */}
+        <View style={{ position: 'absolute', top: 18, left: 22, flexDirection: 'row', alignItems: 'flex-end' }}>
+          <View style={{ width: 26, height: 14, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.92)' }} />
+          <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.96)', marginLeft: -10 }} />
+          <View style={{ width: 22, height: 12, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.9)', marginLeft: -8 }} />
+        </View>
+
+        {/* 朝陽に照らされた遠景の丘 */}
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 34,
+            left: -20,
+            width: 220,
+            height: 64,
+            borderTopLeftRadius: 90,
+            borderTopRightRadius: 110,
+            backgroundColor: theme.mountainBack,
+          }}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 30,
+            right: -20,
+            width: 240,
+            height: 58,
+            borderTopLeftRadius: 110,
+            borderTopRightRadius: 90,
+            backgroundColor: theme.mountainFront,
+          }}
+        />
+
+        {/* 純白ガラス風の朝エリアプレート */}
+        <View
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            borderRadius: 12,
+            borderWidth: 1.5,
+            borderColor: theme.boardBorder,
+            paddingVertical: 10,
+            paddingHorizontal: 14,
+            alignItems: 'center',
+          }}
+        >
+          <Text style={{ fontSize: 10.5, fontWeight: '800', letterSpacing: 1.2, color: theme.accentGlow, marginBottom: 2 }}>
+            {areaCode}
+          </Text>
+          <Text style={{ fontSize: 14.5, fontWeight: '900', color: '#0F172A', marginBottom: 2 }}>
+            {areaTitle}
+          </Text>
+          <Text style={{ fontSize: 10.5, fontWeight: '600', color: '#475569' }} numberOfLines={1}>
+            {areaDesc}
+          </Text>
+        </View>
+      </View>
+    );
+  }
+  return (
+    <View
+      style={[
+        styles.bannerFrame,
+        { backgroundColor: theme.skyBg, borderColor: theme.boardBorder },
+      ]}
+    >
+      <View style={[styles.starDot, { top: 12, left: 26 }]} />
+      <View style={[styles.starDot, { top: 22, left: 74, opacity: 0.6 }]} />
+      <View style={[styles.starDot, { top: 14, right: 86 }]} />
+      <View style={[styles.starDot, { top: 28, right: 120, opacity: 0.5 }]} />
+      <View style={[styles.crescentMoon, { borderColor: theme.accentGlow }]} />
+
+      <View
+        style={[
+          styles.mountainPeakLeft,
+          { borderBottomColor: theme.mountainBack },
+        ]}
+      />
+      <View
+        style={[
+          styles.mountainPeakRight,
+          { borderBottomColor: theme.mountainFront },
+        ]}
+      />
+
+      <View style={styles.bannerPropsRow}>
+        <SharpConiferIllustration color={theme.primary} highlight={theme.accentGlow} />
+        <AncientMonolithIllustration accent={theme.accentGlow} />
+        <GlowingCrystalIllustration color={theme.primary} core={theme.accentGlow} />
+        <SharpConiferIllustration color={theme.primary} highlight={theme.accentGlow} />
+      </View>
+
+      <View style={[styles.horizonGlowLine, { backgroundColor: theme.accentGlow }]} />
+
+      <View style={styles.bannerTextPlate}>
+        <Text style={[styles.bannerCode, { color: theme.accentGlow }]}>
+          {theme.code}
+        </Text>
+        <Text style={styles.bannerTitle}>{theme.zoneName}</Text>
+        <Text style={styles.bannerSub}>{theme.subtitle}</Text>
+      </View>
+    </View>
+  );
+};
+
+const MathFormulaText: React.FC<{
+  text: string;
+  style?: any;
+  compact?: boolean;
+}> = ({ text, style, compact = false }) => {
+  const lines = text.split('\n');
+
+  const extractBraced = (str: string, startIdx: number): [string, number] => {
+    if (str[startIdx] !== '{') {
+      return [str[startIdx] || '', startIdx + 1];
+    }
+    let depth = 0;
+    let i = startIdx;
+    for (; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') {
+        depth--;
+        if (depth === 0) {
+          return [str.slice(startIdx + 1, i), i + 1];
+        }
+      }
+    }
+    return [str.slice(startIdx + 1), str.length];
+  };
+
+  const renderInlineTokens = (line: string, keyPrefix: string): React.ReactNode[] => {
+    const cleaned = line
+      .replace(/\\left\(/g, '(')
+      .replace(/\\right\)/g, ')')
+      .replace(/\\left\|/g, '|')
+      .replace(/\\right\|/g, '|')
+      .replace(/\\left\[/g, '[')
+      .replace(/\\right\]/g, ']')
+      .replace(/\\left\\\{/g, '{')
+      .replace(/\\right\\\}/g, '}')
+      .replace(/\\\{/g, '{')
+      .replace(/\\\}/g, '}')
+      .replace(/\\arcsin(?![a-zA-Z])/g, 'arcsin')
+      .replace(/\\arccos(?![a-zA-Z])/g, 'arccos')
+      .replace(/\\arctan(?![a-zA-Z])/g, 'arctan')
+      .replace(/\\sin(?![a-zA-Z])/g, 'sin')
+      .replace(/\\cos(?![a-zA-Z])/g, 'cos')
+      .replace(/\\tan(?![a-zA-Z])/g, 'tan')
+      .replace(/\\log(?![a-zA-Z])/g, 'log')
+      .replace(/\\infty(?![a-zA-Z])/g, '∞')
+      .replace(/\\pi(?![a-zA-Z])/g, 'π')
+      .replace(/\\theta(?![a-zA-Z])/g, 'θ')
+      .replace(/\\omega(?![a-zA-Z])/g, 'ω')
+      .replace(/\\lambda(?![a-zA-Z])/g, 'λ')
+      .replace(/\\varepsilon(?![a-zA-Z])/g, 'ε')
+      .replace(/\\tau(?![a-zA-Z])/g, 'τ')
+      .replace(/\\phi(?![a-zA-Z])/g, 'φ')
+      .replace(/\\partial(?![a-zA-Z])/g, '∂')
+      .replace(/\\nabla(?![a-zA-Z])/g, '∇')
+      .replace(/\\cdot(?![a-zA-Z])/g, '・')
+      .replace(/\\times(?![a-zA-Z])/g, '×')
+      .replace(/\\le(?![a-zA-Z])/g, '≤')
+      .replace(/\\ge(?![a-zA-Z])/g, '≥')
+      .replace(/\\neq(?![a-zA-Z])/g, '≠')
+      .replace(/\\approx(?![a-zA-Z])/g, '≒')
+      .replace(/\\in(?![a-zA-Z])/g, '∈')
+      .replace(/\\mid(?![a-zA-Z])/g, ' | ')
+      .replace(/\\quad(?![a-zA-Z])/g, '  ')
+      .replace(/\\mathbb\{R\}/g, 'ℝ')
+      .replace(/\\mathcal\{L\}/g, 'ℒ')
+      .replace(/\\text\{([^}]*)\}/g, '$1')
+      .replace(/\\det(?![a-zA-Z])/g, 'det')
+      .replace(/\\Gamma(?![a-zA-Z])/g, 'Γ');
+
+    const nodes: React.ReactNode[] = [];
+    let i = 0;
+    let textBuffer = '';
+
+    const flushBuffer = () => {
+      if (textBuffer.length > 0) {
+        nodes.push(
+          <Text key={`${keyPrefix}-t-${nodes.length}`} style={style}>
+            {textBuffer}
+          </Text>
+        );
+        textBuffer = '';
+      }
+    };
+
+    while (i < cleaned.length) {
+      if (cleaned.startsWith('\\begin{pmatrix}', i)) {
+        flushBuffer();
+        const endTag = '\\end{pmatrix}';
+        const endIdx = cleaned.indexOf(endTag, i);
+        if (endIdx !== -1) {
+          const inner = cleaned.slice(i + 15, endIdx).trim();
+          const rows = inner.split('\\\\').map((r) => r.split('&').map((c) => c.trim()));
+          const bracketRadius = rows.length >= 3 ? 16 : 12;
+          nodes.push(
+            <View key={`${keyPrefix}-mat-${nodes.length}`} style={mathStyles.matrixWrap}>
+              <View
+                style={[
+                  mathStyles.matrixBracketLeft,
+                  { borderTopLeftRadius: bracketRadius, borderBottomLeftRadius: bracketRadius },
+                ]}
+              />
+              <View style={mathStyles.matrixGrid}>
+                {rows.map((row, rIdx) => (
+                  <View key={rIdx} style={mathStyles.matrixRow}>
+                    {row.map((cell, cIdx) => (
+                      <View key={cIdx} style={mathStyles.matrixCell}>
+                        {renderInlineTokens(cell, `${keyPrefix}-m-${rIdx}-${cIdx}`)}
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+              <View
+                style={[
+                  mathStyles.matrixBracketRight,
+                  { borderTopRightRadius: bracketRadius, borderBottomRightRadius: bracketRadius },
+                ]}
+              />
+            </View>
+          );
+          i = endIdx + endTag.length;
+          continue;
+        }
+      }
+
+      if (cleaned.startsWith('\\frac', i)) {
+        flushBuffer();
+        const [num, afterNum] = extractBraced(cleaned, i + 5);
+        const [den, afterDen] = extractBraced(cleaned, afterNum);
+        nodes.push(
+          <View key={`${keyPrefix}-frac-${nodes.length}`} style={mathStyles.fracBox}>
+            <View style={mathStyles.fracNum}>
+              {renderInlineTokens(num, `${keyPrefix}-fn-${nodes.length}`)}
+            </View>
+            <View style={mathStyles.fracBar} />
+            <View style={mathStyles.fracDen}>
+              {renderInlineTokens(den, `${keyPrefix}-fd-${nodes.length}`)}
+            </View>
+          </View>
+        );
+        i = afterDen;
+        continue;
+      }
+
+      if (cleaned.startsWith('\\lim_', i)) {
+        flushBuffer();
+        const [sub, afterSub] = extractBraced(cleaned, i + 5);
+        nodes.push(
+          <View key={`${keyPrefix}-lim-${nodes.length}`} style={mathStyles.opStackBox}>
+            <Text style={[style, mathStyles.opMainText]}>lim</Text>
+            <Text style={[style, mathStyles.opSubText]}>{sub}</Text>
+          </View>
+        );
+        i = afterSub;
+        continue;
+      }
+
+      const intMatch = cleaned.slice(i).match(/^\\(iiint|iint|oint|int)(?![a-zA-Z])/);
+      if (intMatch) {
+        flushBuffer();
+        const symMap: Record<string, string> = { int: '∫', iint: '∬', iiint: '∭', oint: '∮' };
+        const sym = symMap[intMatch[1]] || '∫';
+        let cursor = i + intMatch[0].length;
+        let sub = '';
+        let sup = '';
+        if (cleaned[cursor] === '_') {
+          const res = extractBraced(cleaned, cursor + 1);
+          sub = res[0];
+          cursor = res[1];
+        }
+        if (cleaned[cursor] === '^') {
+          const res = extractBraced(cleaned, cursor + 1);
+          sup = res[0];
+          cursor = res[1];
+        }
+        nodes.push(
+          <View key={`${keyPrefix}-int-${nodes.length}`} style={mathStyles.intWrap}>
+            <Text style={[style, mathStyles.intSymbol]}>{sym}</Text>
+            {(sup !== '' || sub !== '') && (
+              <View style={mathStyles.intLimits}>
+                <Text style={[style, mathStyles.limitText]}>{sup || ' '}</Text>
+                <Text style={[style, mathStyles.limitText]}>{sub || ' '}</Text>
+              </View>
+            )}
+          </View>
+        );
+        i = cursor;
+        continue;
+      }
+
+      if (cleaned.slice(i).match(/^\\sum(?![a-zA-Z])/)) {
+        flushBuffer();
+        let cursor = i + 4;
+        let sub = '';
+        let sup = '';
+        if (cleaned[cursor] === '_') {
+          const res = extractBraced(cleaned, cursor + 1);
+          sub = res[0];
+          cursor = res[1];
+        }
+        if (cleaned[cursor] === '^') {
+          const res = extractBraced(cleaned, cursor + 1);
+          sup = res[0];
+          cursor = res[1];
+        }
+        nodes.push(
+          <View key={`${keyPrefix}-sum-${nodes.length}`} style={mathStyles.opStackBox}>
+            {sup !== '' && <Text style={[style, mathStyles.limitText]}>{sup}</Text>}
+            <Text style={[style, mathStyles.sumSymbol]}>Σ</Text>
+            {sub !== '' && <Text style={[style, mathStyles.limitText]}>{sub}</Text>}
+          </View>
+        );
+        i = cursor;
+        continue;
+      }
+
+      if (cleaned.startsWith('\\sqrt', i)) {
+        flushBuffer();
+        const [rad, afterRad] = extractBraced(cleaned, i + 5);
+        nodes.push(
+          <View key={`${keyPrefix}-sqrt-${nodes.length}`} style={mathStyles.sqrtWrap}>
+            <Text style={[style, mathStyles.sqrtSign]}>√</Text>
+            <View style={mathStyles.sqrtBody}>
+              {renderInlineTokens(rad, `${keyPrefix}-sq-${nodes.length}`)}
+            </View>
+          </View>
+        );
+        i = afterRad;
+        continue;
+      }
+
+      if (cleaned[i] === '^') {
+        flushBuffer();
+        const [sup, afterSup] = extractBraced(cleaned, i + 1);
+        nodes.push(
+          <Text key={`${keyPrefix}-sup-${nodes.length}`} style={[style, mathStyles.supText]}>
+            {sup}
+          </Text>
+        );
+        i = afterSup;
+        continue;
+      }
+
+      if (cleaned[i] === '_') {
+        flushBuffer();
+        const [sub, afterSub] = extractBraced(cleaned, i + 1);
+        nodes.push(
+          <Text key={`${keyPrefix}-sub-${nodes.length}`} style={[style, mathStyles.subText]}>
+            {sub}
+          </Text>
+        );
+        i = afterSub;
+        continue;
+      }
+
+      textBuffer += cleaned[i];
+      i++;
+    }
+
+    flushBuffer();
+    return nodes;
+  };
+
+  return (
+    <View style={compact ? mathStyles.compactContainer : mathStyles.formulaContainer}>
+      {lines.map((line, lIdx) => {
+        const isMathDisplayLine = !compact && lIdx > 0;
+        return (
+          <View
+            key={lIdx}
+            style={[
+              mathStyles.formulaLine,
+              isMathDisplayLine && mathStyles.formulaDisplayLine,
+            ]}
+          >
+            {renderInlineTokens(line, `line-${lIdx}`)}
+          </View>
+        );
+      })}
+    </View>
+  );
+};
+
+const MathPastExamSection: React.FC<MathPastExamSectionProps> = ({
+  targetUniversities = [],
+}) => {
+  const [unlockedStage, setUnlockedStage] = useState<number>(1);
+  const [clearedStages, setClearedStages] = useState<number[]>([]);
+  const [comboCount, setComboCount] = useState<number>(0);
+  const [selectedChapter, setSelectedChapter] = useState<number>(0);
+  const [activeStage, setActiveStage] = useState<StageQuestion | null>(null);
+  const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
+  const [isAnswered, setIsAnswered] = useState<boolean>(false);
+  const [encyclopediaVisible, setEncyclopediaVisible] = useState<boolean>(false);
+  const [newlyFoundArtifact, setNewlyFoundArtifact] = useState<MathArtifact | null>(null);
+  const [isNightTime, setIsNightTime] = useState<boolean>(() => {
+    const h = new Date().getHours();
+    return h >= 18 || h < 6;
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const h = new Date().getHours();
+      setIsNightTime(h >= 18 || h < 6);
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
+  const [pendingUnlockTarget, setPendingUnlockTarget] = useState<number | null>(null);
+  const [unlockAnimStage, setUnlockAnimStage] = useState<number | null>(null);
+  const [unlockAnimStep, setUnlockAnimStep] = useState<number>(0);
+
+  useEffect(() => {
+    if (!activeStage && pendingUnlockTarget !== null) {
+      const target = pendingUnlockTarget;
+      setPendingUnlockTarget(null);
+      setUnlockAnimStage(target);
+      setUnlockAnimStep(0);
+
+      const t1 = setTimeout(() => setUnlockAnimStep(1), 160);
+      const t2 = setTimeout(() => setUnlockAnimStep(2), 380);
+      const t3 = setTimeout(() => setUnlockAnimStep(3), 600);
+      const t4 = setTimeout(() => setUnlockAnimStep(4), 850);
+      const t5 = setTimeout(() => {
+        setUnlockAnimStage(null);
+        setUnlockAnimStep(0);
+      }, 2200);
+
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        clearTimeout(t3);
+        clearTimeout(t4);
+        clearTimeout(t5);
+      };
+    }
+  }, [activeStage, pendingUnlockTarget]);
+  const [showHint, setShowHint] = useState<boolean>(false);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const raw = await AsyncStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.unlockedStage === 'number') {
+            setUnlockedStage(parsed.unlockedStage);
+          }
+          if (Array.isArray(parsed.clearedStages)) {
+            setClearedStages(parsed.clearedStages);
+          }
+          if (typeof parsed.comboCount === 'number') {
+            setComboCount(parsed.comboCount);
+          }
+        }
+      } catch {}
+    })();
+  }, []);
+
+  const saveProgress = async (
+    nextUnlocked: number,
+    nextCleared: number[],
+    nextCombo: number
+  ) => {
+    setUnlockedStage(nextUnlocked);
+    setClearedStages(nextCleared);
+    setComboCount(nextCombo);
+    try {
+      await AsyncStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          unlockedStage: nextUnlocked,
+          clearedStages: nextCleared,
+          comboCount: nextCombo,
+        })
+      );
+    } catch {}
+  };
+
+  // カギ付きステージのタップ制御（unlockedStageより先はロック）
+  const handleStagePress = (item: StageQuestion) => {
+    const isAnimatingThis = unlockAnimStage === item.stage;
+          const isLocked = item.stage > effectiveUnlockedStage;
+          const isVisuallyLocked = isLocked || (isAnimatingThis && unlockAnimStep < 4);
+    if (isLocked) {
+      Alert.alert(
+        '🔒 ロック中のステージ',
+        `Stage ${item.stage} はまだ解放されていません。\n現在の解放済みステージ（Stage ${unlockedStage}）をクリアして順番に進もう！`
+      );
+      return;
+    }
+    setActiveStage(item);
+    setSelectedChoice(null);
+    setIsAnswered(false);
+    setNewlyFoundArtifact(null);
+    setShowHint(false);
+  };
+
+  const handleSelectChoice = (idx: number) => {
+    if (isAnswered || !activeStage) return;
+    setSelectedChoice(idx);
+    setIsAnswered(true);
+
+    if (idx === activeStage.correctIndex) {
+      const nextCleared = Array.from(new Set([...clearedStages, activeStage.stage]));
+      const nextUnlocked = Math.min(
+        STAGES.length,
+        Math.max(effectiveUnlockedStage, activeStage.stage + 1)
+      );
+      const nextCombo = comboCount + 1;
+      saveProgress(nextUnlocked, nextCleared, nextCombo);
+      if (nextUnlocked > unlockedStage) {
+        setPendingUnlockTarget(nextUnlocked);
+      }
+      const foundArt = ARTIFACT_BY_STAGE.get(activeStage.stage);
+      if (foundArt && !clearedStages.includes(activeStage.stage)) {
+        setNewlyFoundArtifact(foundArt);
+      } else {
+        setNewlyFoundArtifact(null);
+      }
+    } else {
+      saveProgress(unlockedStage, clearedStages, 0);
+    }
+  };
+
+  const handleNextStage = () => {
+    if (!activeStage) return;
+    const nextNum = activeStage.stage + 1;
+    const nextItem = STAGES.find((s) => s.stage === nextNum);
+    if (nextItem) {
+      setActiveStage(nextItem);
+      setSelectedChoice(null);
+      setIsAnswered(false);
+    setNewlyFoundArtifact(null);
+      setShowHint(false);
+    } else {
+      setActiveStage(null);
+    }
+  };
+
+  const handleRetry = () => {
+    setSelectedChoice(null);
+    setIsAnswered(false);
+    setNewlyFoundArtifact(null);
+  };
+
+  const clearRate = Math.round((clearedStages.length / STAGES.length) * 100);
+  const playerLevel = Math.floor(clearedStages.length / 5) + 1;
+  const maxClearedStage = clearedStages.length > 0 ? Math.max(...clearedStages) : 0;
+  const effectiveUnlockedStage = Math.min(STAGES.length, Math.max(unlockedStage, maxClearedStage + 1));
+  const unlockedArtifacts = MATH_ARTIFACTS.filter((a) => clearedStages.includes(a.stage));
+
+  const visibleStages =
+    selectedChapter === 0
+      ? STAGES
+      : STAGES.filter((s) => s.chapter === selectedChapter);
+
+  const currentTheme = getDayAdaptedWorldTheme(getCoolWorldTheme(
+    selectedChapter === 0
+      ? STAGES.find((s) => s.stage === unlockedStage)?.chapter || 1
+      : selectedChapter
+  ), isNightTimeNow());
+
+  const modalTheme = activeStage ? getDayAdaptedWorldTheme(getCoolWorldTheme(activeStage.chapter), isNightTimeNow()) : currentTheme;
+
+  const getHorizontalOffset = (index: number) => {
+    const pattern = [0, -32, -12, 28, 36, 8, -28, -8, 24, 32, 0, -20];
+    return pattern[index % pattern.length];
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* クールなダークスレート・クエストヘッダー */}
+      <View
+        style={[
+          styles.questHeaderCard, !isNightTimeNow() && { backgroundColor: '#FFFFFF', borderColor: currentTheme.boardBorder },
+          { borderColor: currentTheme.boardBorder },
+        ]}
+      >
+        <View style={styles.questHeaderTop}>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.questBadge, { color: currentTheme.accentGlow }]}>
+              MATH QUEST // 軽井沢IC研究所 過去問類題
+            </Text>
+            <Text style={styles.questTitle}>編入数学 300ステージ攻略戦</Text>
+          </View>
+          <View style={styles.hudBadgesCol}>
+            <View
+              style={[
+                styles.starCounter,
+                { borderColor: currentTheme.boardBorder },
+              ]}
+            >
+              <Text style={styles.starCounterText}>
+                LV.{playerLevel} ｜ ★ {clearedStages.length}/300
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => setEncyclopediaVisible(true)}
+              style={{
+                marginTop: 6,
+                alignSelf: 'flex-end',
+                flexDirection: 'row',
+                alignItems: 'center',
+                backgroundColor: '#3B2F1E',
+                borderWidth: 1,
+                borderColor: '#F59E0B',
+                borderRadius: 999,
+                paddingHorizontal: 10,
+                paddingVertical: 4,
+              }}
+            >
+              <Text style={{ color: isNightTimeNow() ? '#FDE68A' : '#92400E', fontSize: 11, fontWeight: '800' }}>
+                🏺 秘宝辞典 ({unlockedArtifacts.length}/{MATH_ARTIFACTS.length})
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+
+        {/* プログレスバー */}
+        <View style={styles.progressTrack}>
+          <View
+            style={[
+              styles.progressFill,
+              { width: `${clearRate}%`, backgroundColor: currentTheme.accentGlow },
+            ]}
+          />
+        </View>
+        <Text style={{ fontSize: 11.5, color: isNightTimeNow() ? '#CBD5E1' : '#475569', lineHeight: 16, marginTop: 8 }}>
+          {targetUniversities && targetUniversities.length > 0
+            ? `志望校（${targetUniversities.join('・')}）合格ルート：1問クリアごとに次のカギが解放！`
+            : 'Stage 1から順番にクリアしてカギを解放し、全300問の頂点を目指せ'}
+        </Text>
+      </View>
+
+      {/* 章別クイックフィルター */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chapterFilterRow}
+      >
+        <Pressable
+          onPress={() => setSelectedChapter(0)}
+          style={[
+            styles.chapterChip,
+            selectedChapter === 0 && {
+              backgroundColor: isNightTimeNow() ? '#0F172A' : '#10B981',
+              borderColor: '#38BDF8',
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.chapterChipText,
+              selectedChapter === 0 && { color: "#FFFFFF"},
+            ]}
+          >
+            ALL AREAS (300)
+          </Text>
+        </Pressable>
+        {Array.from({ length: 18 }, (_, i) => i + 1).map((chNum) => {
+          const chStages = STAGES.filter((s) => s.chapter === chNum);
+          const chCleared = chStages.filter((s) => clearedStages.includes(s.stage)).length;
+          const chUnlocked = chStages.some((s) => s.stage <= unlockedStage);
+          const active = selectedChapter === chNum;
+          const chTheme = getDayAdaptedWorldTheme(getCoolWorldTheme(chNum), isNightTimeNow());
+          return (
+            <Pressable
+              key={chNum}
+              onPress={() => setSelectedChapter(chNum)}
+              style={[
+                styles.chapterChip,
+                active && {
+                  backgroundColor: isNightTimeNow() ? '#0F172A' : '#10B981',
+                  borderColor: chTheme.accentGlow,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.chapterChipText,
+                  { color: isNightTimeNow() ? (chUnlocked ? '#F8FAFC' : '#94A3B8') : (chUnlocked ? '#0F172A' : '#94A3B8') }, active && { color: chTheme.accentGlow },
+                ]}
+              >
+                {chUnlocked ? '' : '🔒 '}第{chNum}章 ({chCleared}/{chStages.length})
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      {/* ダーク＆スタイリッシュ立体ステップマップ */}
+      <View
+        style={[
+          styles.mapBoard,
+          {
+            backgroundColor: currentTheme.boardBg,
+            borderColor: currentTheme.boardBorder,
+          },
+        ]}
+      >
+        {selectedChapter !== 0 && <CoolWorldSceneryBanner theme={currentTheme} isNight={isNightTimeNow()} />}
+
+        {visibleStages.map((item, idx) => {
+          const isCleared = clearedStages.includes(item.stage);
+          const isAnimatingThis = unlockAnimStage === item.stage;
+          const isLocked = item.stage > effectiveUnlockedStage;
+          const isCurrent = item.stage === effectiveUnlockedStage && !isCleared;
+          const isVisuallyLocked = isLocked;
+
+          const offsetX = getHorizontalOffset(idx);
+          const prevOffsetX = idx > 0 ? getHorizontalOffset(idx - 1) : 0;
+          const itemTheme = getDayAdaptedWorldTheme(getCoolWorldTheme(item.chapter), isNightTimeNow());
+          const prevItem = idx > 0 ? visibleStages[idx - 1] : null;
+          const isWorldBoundary =
+            selectedChapter === 0 &&
+            (!prevItem || getCoolWorldTheme(prevItem.chapter).id !== itemTheme.id);
+
+          const propType = idx % 3;
+          const showLeftProp = idx % 2 === 0;
+
+          return (
+            <React.Fragment key={item.stage}>
+              {isWorldBoundary && (
+                <View style={{ width: '100%', marginTop: idx === 0 ? 0 : 18 }}>
+                  <CoolWorldSceneryBanner theme={itemTheme} isNight={isNightTimeNow()} />
+                </View>
+              )}
+
+              <View style={styles.nodeWrapper}>
+                {/* 発光する立体飛び石 */}
+                {idx > 0 && !isWorldBoundary && (
+                  <View style={styles.steppingStonesCol}>
+                    {[0.25, 0.5, 0.75].map((ratio, sIdx) => {
+                      const stepX = prevOffsetX + (offsetX - prevOffsetX) * ratio;
+                      const isLitByAnim = isAnimatingThis && unlockAnimStep >= sIdx + 1;
+                      const isCurrentPulse = isAnimatingThis && unlockAnimStep === sIdx + 1;
+                      return (
+                        <View
+                          key={sIdx}
+                          style={[
+                            styles.steppingStone,
+                            {
+                              transform: [
+                                { translateX: stepX },
+                                { scale: isCurrentPulse ? 1.55 : isLitByAnim ? 1.2 : 1 },
+                              ],
+                              backgroundColor: isLitByAnim
+                                ? '#FDE047'
+                                : isLocked
+                                ? itemTheme.stoneLocked
+                                : isCleared
+                                ? itemTheme.stoneActive
+                                : itemTheme.pedestalTop,
+                              shadowColor: isLitByAnim ? '#FACC15' : 'transparent',
+                              shadowOpacity: isLitByAnim ? 0.95 : 0,
+                              shadowRadius: isLitByAnim ? 8 : 0,
+                              elevation: isLitByAnim ? 6 : 0,
+                            },
+                          ]}
+                        />
+                      );
+                    })}
+                  </View>
+                )}
+
+                {/* 左右に配置されたシャープな針葉樹・クリスタル・古代石碑 */}
+                <View
+                  style={[
+                    styles.sideIllustrationSlot,
+                    showLeftProp ? { left: 10 } : { right: 10 },
+                    isVisuallyLocked && { opacity: 0.4 },
+                  ]}
+                >
+                  {propType === 0 && (
+                    <SharpConiferIllustration
+                      color={itemTheme.primary}
+                      highlight={itemTheme.accentGlow}
+                    />
+                  )}
+                  {propType === 1 && (
+                    <GlowingCrystalIllustration
+                      color={itemTheme.primary}
+                      core={itemTheme.accentGlow}
+                    />
+                  )}
+                  {propType === 2 && (
+                    <AncientMonolithIllustration accent={itemTheme.accentGlow} />
+                  )}
+                </View>
+
+                {/* 立体台座＆ダークグラス問題カード（ロック時はカギ表示） */}
+                <Pressable
+                  onPress={() => handleStagePress(item)}
+                  style={({ pressed }) => [
+                    styles.stageNodeRow,
+                    { transform: [{ translateX: offsetX }] },
+                    !isVisuallyLocked &&
+                      pressed && {
+                        transform: [{ translateX: offsetX }, { translateY: 3 }],
+                      },
+                  ]}
+                >
+                  <View style={styles.pedestalContainer}>
+                    {isCurrent && (
+                      <View
+                        style={[
+                          styles.avatarBadge, !isNightTimeNow() && { backgroundColor: '#FFFFFF' },
+                          { borderColor: itemTheme.accentGlow },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.avatarNowLabel,
+                            { color: itemTheme.accentGlow },
+                          ]}
+                        >
+                          {isAnimatingThis && unlockAnimStep >= 4 ? '🔓 UNLOCKED!' : '▼ NEXT'}
+                        </Text>
+                      </View>
+                    )}
+
+                    <View
+                      style={[
+                        styles.pedestalGlowRing,
+                        {
+                          borderColor: isCurrent
+                            ? itemTheme.accentGlow
+                            : isLocked
+                            ? 'rgba(100,116,139,0.2)'
+                            : 'rgba(255,255,255,0.14)',
+                        },
+                      ]}
+                    />
+
+                    <View
+                      style={[
+                        styles.pedestalBase,
+                        {
+                          backgroundColor: isLocked
+                            ? '#1E293B'
+                            : isCleared
+                            ? itemTheme.pedestalClearedSide
+                            : itemTheme.pedestalSide,
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          styles.pedestalTop,
+                          {
+                            backgroundColor: isLocked
+                              ? '#334155'
+                              : isCleared
+                              ? itemTheme.pedestalClearedTop
+                              : itemTheme.pedestalTop,
+                            borderColor: isLocked
+                              ? '#475569'
+                              : isCurrent
+                              ? '#FFFFFF'
+                              : 'rgba(255,255,255,0.5)',
+                          },
+                        ]}
+                      >
+                        <Text style={styles.pedestalStar}>
+                          {isLocked ? '🔒' : isCleared ? '★' : '◆'}
+                        </Text>
+                        <Text
+                          style={[
+                            styles.pedestalNum,
+                            isLocked && { color: '#94A3B8' },
+                            isCurrent && { color: isNightTimeNow() ? '#FFFFFF' : '#0F172A', fontWeight: '900' },
+                          ]}
+                        >
+                          {item.stage}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  <View
+                    style={[
+                      styles.stageSignboardShadow,
+                      {
+                        backgroundColor: isLocked
+                          ? '#0F172A'
+                          : itemTheme.pedestalSide,
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.stageLabelCard, !isNightTimeNow() && { backgroundColor: isLocked ? '#F1F5F9' : '#FFFFFF' }, !isNightTimeNow() && { backgroundColor: isLocked ? '#F1F5F9' : '#FFFFFF' },
+                        {
+                          borderColor: isLocked
+                            ? 'rgba(148,163,184,0.22)'
+                            : isCurrent
+                            ? itemTheme.accentGlow
+                            : 'rgba(255,255,255,0.16)',
+                          backgroundColor: isVisuallyLocked ? '#141C2B' : '#1E293B',
+                        },
+                      , !isNightTimeNow() && { backgroundColor: isLocked ? "#F1F5F9" : "#FFFFFF" }]}
+                    >
+                      <View style={styles.stageMetaRow}>
+                        <View
+                          style={[
+                            styles.stageFieldPill,
+                            {
+                              backgroundColor: isLocked
+                                ? 'rgba(148,163,184,0.12)'
+                                : itemTheme.badgeBg,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.stageFieldTag,
+                              {
+                                color: isLocked
+                                  ? '#94A3B8'
+                                  : itemTheme.badgeText,
+                              },
+                            ]}
+                          >
+                            {isLocked ? '🔒 LOCKED' : item.field}
+                          </Text>
+                        </View>
+                        <Text
+                          style={[
+                            styles.stageDiffText, !isNightTimeNow() && { color: '#D97706' },
+                            isVisuallyLocked && { color: ((new Date().getHours() >= 18 || new Date().getHours() < 6) ? '#CBD5E1' : '#475569') },
+                          ]}
+                        >
+                          {item.difficulty}
+                        </Text>
+                      </View>
+                      <Text
+                        style={[
+                          styles.stageNameText, !isNightTimeNow() && { color: '#0F172A' },
+                          isLocked && { color: '#94A3B8' },
+                            isCurrent && { color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.45)', textShadowRadius: 3 },
+                        ]}
+                        numberOfLines={1}
+                      >
+                        {item.title}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.stageUnivText,
+                          { color: isVisuallyLocked ? '#64748B' : itemTheme.accentGlow },
+                        ]}
+                        numberOfLines={1}
+                      >
+                        {isLocked
+                          ? `Stage ${item.stage - 1} クリアで解放`
+                          : item.universityTag}
+                      </Text>
+                    </View>
+                  </View>
+                </Pressable>
+              </View>
+            </React.Fragment>
+          );
+        })}
+
+        <Pressable
+          style={({ pressed }) => [
+            styles.externalDbBtn,
+            { borderColor: currentTheme.boardBorder },
+            pressed && { opacity: 0.85 },
+          ]}
+          onPress={() =>
+            Linking.openURL('https://usuikaruizawaic.com/index.html').catch(() => {})
+          }
+        >
+          <Text style={[styles.externalDbBtnText, { color: currentTheme.accentGlow }]}>
+            🌐 引用元：軽井沢IC研究所（数学の広場・大学別過去問解説）を開く ↗
+          </Text>
+        </Pressable>
+      </View>
+
+      {/* 問題モーダル */}
+      <Modal
+        visible={Boolean(activeStage)}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setActiveStage(null)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={[styles.quizCard, { backgroundColor: isNightTimeNow() ? '#0F172A' : '#FFFFFF', borderColor: isNightTimeNow() ? '#334155' : '#CBD5E1', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 16, elevation: 8 }]}>
+            {activeStage && (
+                            <ScrollView showsVerticalScrollIndicator={false}>
+                <View style={styles.quizTopBar}>
+                  <View
+                    style={[
+                      styles.quizStagePill,
+                      {
+                        backgroundColor: isNightTimeNow() ? modalTheme.primaryDark : '#ECFDF5',
+                        borderWidth: isNightTimeNow() ? 0 : 1,
+                        borderColor: '#10B981',
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.quizStagePillText,
+                        { color: isNightTimeNow() ? modalTheme.accentGlow : '#065F46' },
+                      ]}
+                    >
+                      STAGE {activeStage.stage} / {STAGES.length} ・ {activeStage.field}
+                    </Text>
+                  </View>
+                  <Pressable
+                    onPress={() => setActiveStage(null)}
+                    style={[
+                      styles.closeBtn,
+                      !isNightTimeNow() && {
+                        backgroundColor: '#F1F5F9',
+                        borderColor: '#CBD5E1',
+                        borderWidth: 1.5,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={{
+                        color: isNightTimeNow() ? '#F8FAFC' : '#0F172A',
+                        fontWeight: '900',
+                        fontSize: 15,
+                      }}
+                    >
+                      ✕
+                    </Text>
+                  </Pressable>
+                </View>
+
+                <Text
+                  style={[
+                    styles.quizTitle,
+                    { color: isNightTimeNow() ? '#F8FAFC' : '#0F172A' },
+                  ]}
+                >
+                  {activeStage.title}
+                </Text>
+
+                <View style={styles.quizMetaRow}>
+                  <Text
+                    style={[
+                      styles.quizDifficulty,
+                      { color: isNightTimeNow() ? '#FBBF24' : '#B45309' },
+                    ]}
+                  >
+                    {activeStage.difficulty}
+                  </Text>
+                  <View
+                    style={[
+                      styles.sourcePill,
+                      !isNightTimeNow() && {
+                        backgroundColor: '#EFF6FF',
+                        borderColor: '#BFDBFE',
+                        borderWidth: 1,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.sourcePillText,
+                        { color: isNightTimeNow() ? modalTheme.primary : '#1D4ED8' },
+                      ]}
+                    >
+                      {activeStage.universityTag}
+                    </Text>
+                  </View>
+                </View>
+
+                <View
+                  style={[
+                    styles.questionBox,
+                    {
+                      backgroundColor: isNightTimeNow() ? modalTheme.questionBg : '#F8FAFC',
+                      borderColor: isNightTimeNow() ? modalTheme.questionBorder : '#CBD5E1',
+                      borderWidth: 1.5,
+                    },
+                  ]}
+                >
+                  <MathFormulaText
+                    text={activeStage.question}
+                    style={StyleSheet.flatten([
+                      styles.questionText,
+                      { color: isNightTimeNow() ? '#F8FAFC' : '#0F172A' },
+                    ])}
+                  />
+                </View>
+
+                {!isAnswered && (
+                  <Pressable
+                    onPress={() => setShowHint((v) => !v)}
+                    style={[
+                      styles.hintToggleBtn,
+                      !isNightTimeNow() && {
+                        backgroundColor: '#FEF3C7',
+                        borderColor: '#F59E0B',
+                        borderWidth: 1.5,
+                        paddingHorizontal: 14,
+                        paddingVertical: 7,
+                        borderRadius: 999,
+                        alignSelf: 'flex-start',
+                        marginBottom: 10,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.hintToggleText,
+                        !isNightTimeNow() && { color: '#92400E', fontWeight: '800' },
+                      ]}
+                    >
+                      💡 {showHint ? '解法のヒントを隠す' : '解法のヒントを見る'}
+                    </Text>
+                  </Pressable>
+                )}
+
+                {showHint && !isAnswered && (
+                  <View
+                    style={[
+                      styles.hintBox,
+                      !isNightTimeNow() && {
+                        backgroundColor: '#FFFBEB',
+                        borderColor: '#FCD34D',
+                        borderWidth: 1.5,
+                      },
+                    ]}
+                  >
+                    <MathFormulaText
+                      text={activeStage.hint}
+                      style={StyleSheet.flatten([
+                        styles.hintText,
+                        { color: isNightTimeNow() ? '#FDE68A' : '#78350F' },
+                      ])}
+                      compact
+                    />
+                  </View>
+                )}
+
+                <View style={styles.choicesCol}>
+                  {activeStage.choices.map((choice, idx) => {
+                    const isSelected = selectedChoice === idx;
+                    const isCorrect = activeStage.correctIndex === idx;
+                    let btnBg = isNightTimeNow() ? '#1E293B' : '#FFFFFF';
+                    let btnBorder = isNightTimeNow() ? '#334155' : '#CBD5E1';
+                    let badgeBg = isNightTimeNow() ? '#0F172A' : '#065F46';
+                    let textColor = isNightTimeNow() ? '#F8FAFC' : '#0F172A';
+
+                    if (isAnswered) {
+                      if (isCorrect) {
+                        btnBg = isNightTimeNow() ? '#064E3B' : '#ECFDF5';
+                        btnBorder = '#10B981';
+                        badgeBg = '#10B981';
+                        textColor = isNightTimeNow() ? '#ECFDF5' : '#065F46';
+                      } else if (isSelected) {
+                        btnBg = isNightTimeNow() ? '#7F1D1D' : '#FEF2F2';
+                        btnBorder = '#EF4444';
+                        badgeBg = '#EF4444';
+                        textColor = isNightTimeNow() ? '#FEE2E2' : '#991B1B';
+                      }
+                    } else if (isSelected) {
+                      btnBg = isNightTimeNow() ? '#1E3A8A' : '#EFF6FF';
+                      btnBorder = '#3B82F6';
+                      badgeBg = '#2563EB';
+                    }
+
+                    const textStyle = [
+                      styles.choiceText,
+                      { color: textColor, fontWeight: '800' as const },
+                    ];
+
+                    return (
+                      <Pressable
+                        key={idx}
+                        disabled={isAnswered}
+                        onPress={() => handleSelectChoice(idx)}
+                        style={[
+                          styles.choiceBtn,
+                          {
+                            backgroundColor: btnBg,
+                            borderColor: btnBorder,
+                            borderWidth: 1.8,
+                          },
+                        ]}
+                      >
+                        <View style={[styles.choiceBadge, { backgroundColor: badgeBg }]}>
+                          <Text style={styles.choiceBadgeText}>
+                            {['A', 'B', 'C', 'D'][idx]}
+                          </Text>
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <MathFormulaText
+                            text={choice}
+                            style={textStyle}
+                            compact
+                          />
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+
+                {isAnswered && (
+                  <View
+                    style={StyleSheet.flatten([
+                      styles.resultBanner,
+                      selectedChoice === activeStage.correctIndex
+                        ? styles.resultBannerWin
+                        : styles.resultBannerLose,
+                    ])}
+                  >
+                    <Text style={[styles.resultHeading, { color: selectedChoice === activeStage.correctIndex ? (isNightTimeNow() ? '#34D399' : '#047857') : (isNightTimeNow() ? '#F87171' : '#B91C1C') }]}>
+                      {selectedChoice === activeStage.correctIndex
+                        ? `🔓 STAGE CLEAR! Stage ${Math.min(STAGES.length, activeStage.stage + 1)} のカギが解除されました！`
+                        : '💥 惜しい！もう一度挑戦しよう'}
+                    </Text>
+                    {selectedChoice === activeStage.correctIndex && newlyFoundArtifact && (
+                      <View
+                        style={{
+                          marginTop: 10,
+                          marginBottom: 8,
+                          padding: 12,
+                          borderRadius: 12,
+                          backgroundColor: isNightTimeNow() ? '#2E2312' : '#FFFBEB',
+                          borderWidth: 1.5,
+                          borderColor: '#F59E0B',
+                        }}
+                      >
+                        <Text style={{ color: isNightTimeNow() ? '#FBBF24' : '#B45309', fontSize: 11, fontWeight: '900', letterSpacing: 0.6 }}>
+                          🎉 SECRET ARTIFACT DISCOVERED! [{newlyFoundArtifact.rarity}]
+                        </Text>
+                        <Text style={{ color: isNightTimeNow() ? '#FEF3C7' : '#78350F', fontSize: 15, fontWeight: '900', marginTop: 4 }}>
+                          {newlyFoundArtifact.icon} 秘宝「{newlyFoundArtifact.name}」を発見！
+                        </Text>
+                        <Text style={{ color: isNightTimeNow() ? '#FDE68A' : '#92400E', fontSize: 11.5, lineHeight: 17, marginTop: 4 }}>
+                          {newlyFoundArtifact.lore}
+                        </Text>
+                        <Pressable
+                          onPress={() => {
+                            setActiveStage(null);
+                            setEncyclopediaVisible(true);
+                          }}
+                          style={{
+                            marginTop: 8,
+                            alignSelf: 'flex-start',
+                            backgroundColor: '#D97706',
+                            paddingHorizontal: 10,
+                            paddingVertical: 5,
+                            borderRadius: 8,
+                          }}
+                        >
+                          <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>
+                            🏺 秘宝辞典で確認する ›
+                          </Text>
+                        </Pressable>
+                      </View>
+                    )}
+                    <View style={[styles.explanationBox, { backgroundColor: isNightTimeNow() ? '#1E293B' : '#FFFFFF', borderColor: isNightTimeNow() ? '#334155' : '#E2E8F0', marginBottom: 10 }]}>
+                      <MathFormulaText
+                        text={activeStage.explanation}
+                        style={StyleSheet.flatten([styles.explanationText, !isNightTimeNow() && { color: "#0F172A" }])}
+                        compact
+                      />
+                    </View>
+
+                    <Pressable
+                      style={[styles.refLinkBtn, { backgroundColor: isNightTimeNow() ? '#0F172A' : '#F8FAFC', borderColor: isNightTimeNow() ? '#334155' : '#CBD5E1' }]}
+                      onPress={() =>
+                        Linking.openURL(activeStage.referenceUrl).catch(() => {})
+                      }
+                    >
+                      <Text style={[styles.refLinkText, { color: modalTheme.primary }]}>
+                        📖 軽井沢IC研究所（数学の広場）で元の過去問・詳細解説を見る ↗
+                      </Text>
+                    </Pressable>
+
+                    {selectedChoice === activeStage.correctIndex ? (
+                      activeStage.stage < STAGES.length ? (
+                        <Pressable
+                          style={[
+                            styles.nextStageBtn,
+                            { backgroundColor: modalTheme.primary },
+                          ]}
+                          onPress={handleNextStage}
+                        >
+                          <Text style={styles.nextStageBtnText}>
+                            解放された Stage {activeStage.stage + 1} へ進む ▶
+                          </Text>
+                        </Pressable>
+                      ) : (
+                        <Pressable
+                          style={[
+                            styles.nextStageBtn,
+                            { backgroundColor: modalTheme.primary },
+                          ]}
+                          onPress={() => setActiveStage(null)}
+                        >
+                          <Text style={styles.nextStageBtnText}>
+                            🏆 全300ステージ完全制覇！マップへ戻る
+                          </Text>
+                        </Pressable>
+                      )
+                    ) : (
+                      <Pressable
+                        style={styles.retryBtn}
+                        onPress={handleRetry}
+                      >
+                        <Text style={styles.retryBtnText}>↺ 再挑戦する</Text>
+                      </Pressable>
+                    )}
+                  </View>
+                )}
+              </ScrollView>
+            )}
+          </View>
+        </View>
+      </Modal>
+      {/* 秘宝辞典（アーティファクト図鑑）モーダル */}
+      <Modal
+        visible={encyclopediaVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setEncyclopediaVisible(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View
+            style={{
+              width: '92%',
+              maxWidth: 440,
+              backgroundColor: isNightTimeNow() ? '#1E293B' : '#FFFFFF',
+              borderRadius: 18,
+              padding: 16,
+              maxHeight: '86%',
+              borderColor: '#F59E0B',
+              borderWidth: 1.5,
+            }}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: 10,
+              }}
+            >
+              <View>
+                <Text
+                  style={{
+                    color: isNightTimeNow() ? '#FBBF24' : '#B45309',
+                    fontSize: 11,
+                    fontWeight: '900',
+                    letterSpacing: 1,
+                  }}
+                >
+                  ARTIFACT ENCYCLOPEDIA
+                </Text>
+                <Text
+                  style={{
+                    color: isNightTimeNow() ? '#F8FAFC' : '#0F172A',
+                    fontSize: 18,
+                    fontWeight: '900',
+                    marginTop: 2,
+                  }}
+                >
+                  🏛️ 数学・秘宝辞典 ({unlockedArtifacts.length}/{MATH_ARTIFACTS.length})
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => setEncyclopediaVisible(false)}
+                style={[
+                  styles.closeBtn,
+                  !isNightTimeNow() && {
+                    backgroundColor: '#F1F5F9',
+                    borderColor: '#CBD5E1',
+                    borderWidth: 1.5,
+                  },
+                ]}
+              >
+                <Text
+                  style={{
+                    color: isNightTimeNow() ? '#F8FAFC' : '#0F172A',
+                    fontWeight: '900',
+                    fontSize: 15,
+                  }}
+                >
+                  ✕
+                </Text>
+              </Pressable>
+            </View>
+
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingBottom: 8 }}>
+              {MATH_ARTIFACTS.map((item) => {
+                const isUnlocked = unlockedArtifacts.some((a) => a.id === item.id);
+                return (
+                  <View
+                    key={item.id}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 12,
+                      padding: 12,
+                      borderRadius: 14,
+                      backgroundColor: isUnlocked
+                        ? isNightTimeNow()
+                          ? '#0F172A'
+                          : '#FFFBEB'
+                        : isNightTimeNow()
+                          ? 'rgba(15, 23, 42, 0.5)'
+                          : '#F8FAFC',
+                      borderWidth: 1.5,
+                      borderColor: isUnlocked ? '#F59E0B' : isNightTimeNow() ? '#334155' : '#E2E8F0',
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: 46,
+                        height: 46,
+                        borderRadius: 12,
+                        backgroundColor: isUnlocked ? '#FEF3C7' : isNightTimeNow() ? '#1E293B' : '#E2E8F0',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Text style={{ fontSize: 22 }}>{isUnlocked ? item.icon : '❓'}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 }}>
+                        <Text
+                          style={{
+                            fontSize: 10,
+                            fontWeight: '900',
+                            color: isUnlocked ? '#D97706' : '#64748B',
+                          }}
+                        >
+                          STAGE {item.stage} ・ {item.rarity}
+                        </Text>
+                      </View>
+                      <Text
+                        style={{
+                          fontSize: 14,
+                          fontWeight: '900',
+                          color: isNightTimeNow() ? '#F8FAFC' : '#0F172A',
+                        }}
+                      >
+                        {isUnlocked ? item.name : '未発見の秘宝'}
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: 11.5,
+                          color: isNightTimeNow() ? '#CBD5E1' : '#475569',
+                          marginTop: 2,
+                        }}
+                      >
+                        {isUnlocked ? item.lore : `ヒント: ${item.hint}`}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+    propBox: { alignItems: 'center', justifyContent: 'flex-end', width: 28, height: 36 },
+  pineTierTop: { width: 0, height: 0, borderLeftWidth: 7, borderRightWidth: 7, borderBottomWidth: 10, borderLeftColor: 'transparent', borderRightColor: 'transparent', marginBottom: -3 },
+  pineTierMid: { width: 0, height: 0, borderLeftWidth: 10, borderRightWidth: 10, borderBottomWidth: 12, borderLeftColor: 'transparent', borderRightColor: 'transparent', marginBottom: -4 },
+  pineTierBot: { width: 0, height: 0, borderLeftWidth: 13, borderRightWidth: 13, borderBottomWidth: 14, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
+  pineTrunk: { width: 5, height: 6, backgroundColor: '#78350F' },
+  crystalShardMain: { width: 12, height: 22, borderTopLeftRadius: 6, borderTopRightRadius: 6, borderWidth: 1.5 },
+  monolithRune: { width: 6, height: 6, borderRadius: 3, marginTop: 4 },
+  monolithRuneSmall: { width: 4, height: 4, borderRadius: 2, marginTop: 3 },
+  monolithBase: { width: 18, height: 4, backgroundColor: '#475569', borderRadius: 2 },
+  bannerFrame: { height: 158, borderRadius: 16, overflow: 'hidden', borderWidth: 1.5, marginBottom: 14, justifyContent: 'flex-end', padding: 12 },
+  starDot: { position: 'absolute', width: 3, height: 3, borderRadius: 1.5, backgroundColor: '#FEF08A' },
+  crescentMoon: { position: 'absolute', top: 14, right: 24, width: 22, height: 22, borderRadius: 11, borderWidth: 2, opacity: 0.85 },
+  mountainPeakLeft: { position: 'absolute', bottom: 24, left: -12, width: 0, height: 0, borderLeftWidth: 80, borderRightWidth: 80, borderBottomWidth: 60, borderLeftColor: 'transparent', borderRightColor: 'transparent', opacity: 0.5 },
+  mountainPeakRight: { position: 'absolute', bottom: 24, right: -18, width: 0, height: 0, borderLeftWidth: 96, borderRightWidth: 96, borderBottomWidth: 74, borderLeftColor: 'transparent', borderRightColor: 'transparent', opacity: 0.45 },
+  bannerPropsRow: { position: 'absolute', bottom: 20, right: 14, flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
+  choiceBadge: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  choiceBadgeText: { fontSize: 12.5, fontWeight: '900', color: '#FFFFFF' },
+  worldBanner: {
+    height: 158,
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    marginBottom: 14,
+    justifyContent: 'flex-end',
+    padding: 12,
+  },
+  horizonGlow: { position: 'absolute', bottom: 24, left: 0, right: 0, height: 36, opacity: 0.35 },
+  horizonGlowLine: { position: 'absolute', bottom: 24, left: 0, right: 0, height: 2, opacity: 0.7 },
+  distantPeakLeft: { position: 'absolute', bottom: 24, left: -12, width: 0, height: 0, borderLeftWidth: 80, borderRightWidth: 80, borderBottomWidth: 60, borderLeftColor: 'transparent', borderRightColor: 'transparent', opacity: 0.5 },
+  distantPeakRight: { position: 'absolute', bottom: 24, right: -18, width: 0, height: 0, borderLeftWidth: 96, borderRightWidth: 96, borderBottomWidth: 74, borderLeftColor: 'transparent', borderRightColor: 'transparent', opacity: 0.45 },
+  groundSlopeBack: { position: 'absolute', bottom: 12, left: -20, right: -20, height: 28, borderTopLeftRadius: 60, borderTopRightRadius: 80 },
+  groundSlopeFront: { position: 'absolute', bottom: 0, left: -10, right: -10, height: 22, borderTopLeftRadius: 40, borderTopRightRadius: 40 },
+  crystalShardLeft: { position: 'absolute', bottom: 0, left: 0, width: 10, height: 20, borderTopLeftRadius: 5, borderTopRightRadius: 5, transform: [{ rotate: '-14deg' }], opacity: 0.85 },
+  crystalShardRight: { position: 'absolute', bottom: 0, right: 5, width: 8, height: 15, borderTopLeftRadius: 4, borderTopRightRadius: 4, transform: [{ rotate: '18deg' }], opacity: 0.85 },
+  monolithBody: { width: 14, height: 28, borderTopLeftRadius: 3, borderTopRightRadius: 3, borderWidth: 1.2 },
+  bannerTextPlate: { zIndex: 5, backgroundColor: 'rgba(15, 23, 42, 0.52)', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, alignSelf: 'flex-start' },
+  bannerCode: { fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  bannerTitle: { fontSize: 16, fontWeight: '900', color: '#FFFFFF', marginTop: 1 },
+  bannerSub: { fontSize: 11, fontWeight: '700', color: '#E2E8F0', marginTop: 1 },
+  container: { gap: 10 },
+  questHeaderCard: { borderRadius: 18, padding: 14, borderWidth: 1.5 },
+  questHeaderTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8, gap: 8 },
+  questBadge: { fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
+  questTitle: { fontSize: 16.5, fontWeight: '900', color: '#FFFFFF', marginTop: 2 },
+  hudBadgesCol: { alignItems: 'flex-end', gap: 4 },
+  starCounter: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1 },
+  starCounterText: { fontSize: 11, fontWeight: '900', color: '#FDE047' },
+  comboPill: { backgroundColor: '#EA580C', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
+  comboPillText: { fontSize: 10, fontWeight: '900', color: '#FFFFFF' },
+  progressTrack: { height: 7, borderRadius: 999, overflow: 'hidden', marginBottom: 8 },
+  progressFill: { height: '100%', borderRadius: 999 },
+  questSubText: { fontSize: 11.5, fontWeight: '600' },
+  chapterFilterRow: { gap: 6, paddingVertical: 2 },
+  chapterChip: { paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, borderWidth: 1.2 },
+  chapterChipText: { fontSize: 11.5, fontWeight: '800' },
+  mapBoard: { borderRadius: 20, padding: 14, borderWidth: 1.5, overflow: 'hidden' },
+  nodeWrapper: { alignItems: 'center', width: '100%', position: 'relative' },
+  sideIllustrationSlot: { position: 'absolute', top: 8, zIndex: 1, opacity: 0.9 },
+  steppingStonesCol: { alignItems: 'center', gap: 4, marginVertical: 4 },
+  steppingStone: { width: 12, height: 5, borderRadius: 3 },
+  stageNodeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, maxWidth: 282, zIndex: 2 },
+  pedestalContainer: { alignItems: 'center', justifyContent: 'center', position: 'relative', paddingTop: 6 },
+  avatarBadge: { position: 'absolute', top: -14, zIndex: 10, paddingHorizontal: 6, paddingVertical: 1.5, borderRadius: 999, borderWidth: 1.2 },
+  avatarNowLabel: { fontSize: 8.5, fontWeight: '900', letterSpacing: 0.5 },
+  pedestalGlowRing: { position: 'absolute', width: 62, height: 58, borderRadius: 31, borderWidth: 2 },
+  pedestalBase: { width: 56, height: 52, borderRadius: 28, paddingBottom: 6, justifyContent: 'flex-start', alignItems: 'center' },
+  pedestalTop: { width: 56, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
+  pedestalStar: { fontSize: 9.5, fontWeight: '900', color: '#FFFFFF', lineHeight: 11 },
+  pedestalNum: { fontSize: 14, fontWeight: '900', color: '#FFFFFF', lineHeight: 16 },
+  stageSignboardShadow: { flex: 1, borderRadius: 13, paddingBottom: 3 },
+  stageLabelCard: { borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, borderWidth: 1.2 },
+  stageMetaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4, marginBottom: 3 },
+  stageFieldPill: { paddingHorizontal: 6, paddingVertical: 1.5, borderRadius: 4 },
+  stageFieldTag: { fontSize: 9.5, fontWeight: '800' },
+  stageDiffText: { fontSize: 9.5, fontWeight: '700' },
+  stageNameText: { fontSize: 12, fontWeight: '800' },
+  stageUnivText: { fontSize: 9.5, fontWeight: '700', marginTop: 1.5 },
+  externalDbBtn: { marginTop: 18, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1.2, alignItems: 'center' },
+  externalDbBtnText: { fontSize: 11, fontWeight: '800' },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(2, 6, 23, 0.72)', justifyContent: 'center', padding: 16 },
+  quizCard: { borderRadius: 22, padding: 18, maxHeight: '90%', borderWidth: 1.5 },
+  quizTopBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  quizStagePill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
+  quizStagePillText: { fontSize: 11, fontWeight: '800' },
+  closeBtn: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  quizTitle: { fontSize: 17, fontWeight: '900', marginBottom: 6 },
+  quizMetaRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 12 },
+  quizDifficulty: { fontSize: 12, fontWeight: '800' },
+  sourcePill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1 },
+  sourcePillText: { fontSize: 10.5, fontWeight: '700' },
+  questionBox: { borderRadius: 14, padding: 14, borderWidth: 1.2, marginBottom: 12 },
+  questionText: { fontSize: 15, lineHeight: 23, fontWeight: '700' },
+  hintToggleBtn: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1.2, marginBottom: 10 },
+  hintToggleText: { fontSize: 12, fontWeight: '800' },
+  hintBox: { borderRadius: 12, padding: 12, borderWidth: 1, marginBottom: 12 },
+  hintText: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
+  choicesCol: { gap: 9, marginBottom: 14 },
+  choiceBtn: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13, borderRadius: 15, borderWidth: 1.8, shadowColor: '#0F172A', shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  choiceIndexBadge: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  choiceIndexText: { fontSize: 12.5, fontWeight: '900' },
+  choiceText: { fontSize: 14, fontWeight: '700' },
+  submitBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
+  submitBtnText: { fontSize: 15, fontWeight: '900', color: '#FFFFFF' },
+  resultBanner: { borderRadius: 16, padding: 14, borderWidth: 1.5, marginTop: 6, gap: 8 },
+  resultBannerWin: { backgroundColor: 'rgba(16, 185, 129, 0.14)', borderColor: '#10B981' },
+  resultBannerLose: { backgroundColor: 'rgba(239, 68, 68, 0.14)', borderColor: '#EF4444' },
+  resultHeading: { fontSize: 16, fontWeight: '900' },
+  resultTitle: { fontSize: 16, fontWeight: '900' },
+  explanationBox: { borderRadius: 12, padding: 12, borderWidth: 1, gap: 4 },
+  explanationLabel: { fontSize: 11.5, fontWeight: '900' },
+  explanationText: { fontSize: 13.5, lineHeight: 20, fontWeight: '600' },
+  refLinkBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 9, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1 },
+  refLinkText: { fontSize: 11.5, fontWeight: '800' },
+  nextStageBtn: { borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginTop: 4 },
+  nextStageBtnText: { fontSize: 14, fontWeight: '900', color: '#FFFFFF' },
+  retryBtn: { backgroundColor: '#EF4444', borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 4 },
+  retryBtnText: { fontSize: 13.5, fontWeight: '900', color: '#FFFFFF' },
+});
+
+const mathStyles = StyleSheet.create({
+    fracBox: { alignItems: 'center', justifyContent: 'center', marginHorizontal: 4 },
+  fracNum: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4, paddingBottom: 2 },
+  fracBar: { width: '100%', height: 1.5, backgroundColor: '#0F172A', minWidth: 18 },
+  fracDen: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4, paddingTop: 2 },
+  opStackBox: { alignItems: 'center', justifyContent: 'center', marginHorizontal: 3 },
+  opMainText: { fontSize: 14, fontWeight: '800' },
+  opSubText: { fontSize: 10, lineHeight: 12, fontWeight: '700' },
+  sumSymbol: { fontSize: 20, lineHeight: 22, fontWeight: '700' },
+  formulaDisplayLine: { backgroundColor: '#F8FAFC', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, borderWidth: 1, borderColor: '#E2E8F0', marginVertical: 2 },
+  formulaContainer: { gap: 10 },
+  compactContainer: { gap: 4 },
+  formulaLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6 },
+  formulaText: { fontSize: 15, fontWeight: '700' },
+  fractionWrap: { alignItems: 'center', justifyContent: 'center', marginHorizontal: 4 },
+  fractionNum: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4, paddingBottom: 2 },
+  fractionBar: { width: '100%', height: 1.5, minWidth: 18 },
+  fractionDen: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4, paddingTop: 2 },
+  intWrap: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 3 },
+  intSymbol: { fontSize: 24, lineHeight: 28, fontWeight: '500' },
+  intLimits: { justifyContent: 'space-between', marginLeft: 2, height: 26 },
+  limitText: { fontSize: 10, lineHeight: 12, fontWeight: '700' },
+  sqrtWrap: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 2 },
+  sqrtSign: { fontSize: 16, fontWeight: '800' },
+  sqrtBody: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1.3, paddingHorizontal: 3 },
+  supText: { fontSize: 10.5, lineHeight: 13, transform: [{ translateY: -6 }], fontWeight: '800' },
+  subText: { fontSize: 10.5, lineHeight: 13, transform: [{ translateY: 4 }], fontWeight: '700' },
+  matrixWrap: { flexDirection: 'row', alignItems: 'stretch', marginHorizontal: 6, marginVertical: 4 },
+  matrixBracketLeft: { width: 9, borderLeftWidth: 2.2, borderTopWidth: 2.2, borderBottomWidth: 2.2, marginRight: 3 },
+  matrixBracketRight: { width: 9, borderRightWidth: 2.2, borderTopWidth: 2.2, borderBottomWidth: 2.2, marginLeft: 3 },
+  matrixGrid: { paddingVertical: 5, paddingHorizontal: 6, gap: 6, justifyContent: 'center' },
+  matrixRow: { flexDirection: 'row', gap: 14, justifyContent: 'center', alignItems: 'center' },
+  matrixCell: { flexDirection: 'row', alignItems: 'center', minWidth: 26, justifyContent: 'center' },
+});
+
+export default MathPastExamSection;

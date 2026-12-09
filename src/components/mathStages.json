@@ -1,0 +1,4486 @@
+[
+  {
+    "stage": 1,
+    "chapter": 1,
+    "title": "第1章-1：マクローリン展開と極限 (1)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{e^{2x} - 1 - 2x}{x^2}",
+    "choices": [
+      "1",
+      "4",
+      "8",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "e^{2x} のマクローリン展開またはロピタルの定理を2回使おう。",
+    "explanation": "ロピタルの定理を2回適用すると \\lim_{x\\to 0} \\frac{4e^{2x}}{2} = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 2,
+    "chapter": 1,
+    "title": "第1章-2：マクローリン展開と極限 (2)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{e^{3x} - 1 - 3x}{x^2}",
+    "choices": [
+      "\\frac{3}{2}",
+      "9",
+      "\\frac{9}{2}",
+      "3"
+    ],
+    "correctIndex": 2,
+    "hint": "e^{3x} のマクローリン展開またはロピタルの定理を2回使おう。",
+    "explanation": "ロピタルの定理を2回適用すると \\lim_{x\\to 0} \\frac{9e^{3x}}{2} = \\frac{9}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 3,
+    "chapter": 1,
+    "title": "第1章-3：マクローリン展開と極限 (3)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{e^{4x} - 1 - 4x}{x^2}",
+    "choices": [
+      "16",
+      "8",
+      "4",
+      "2"
+    ],
+    "correctIndex": 1,
+    "hint": "e^{4x} のマクローリン展開またはロピタルの定理を2回使おう。",
+    "explanation": "ロピタルの定理を2回適用すると \\lim_{x\\to 0} \\frac{16e^{4x}}{2} = 8。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 4,
+    "chapter": 1,
+    "title": "第1章-4：マクローリン展開と極限 (4)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{e^{5x} - 1 - 5x}{x^2}",
+    "choices": [
+      "\\frac{25}{2}",
+      "5",
+      "\\frac{5}{2}",
+      "25"
+    ],
+    "correctIndex": 0,
+    "hint": "e^{5x} のマクローリン展開またはロピタルの定理を2回使おう。",
+    "explanation": "ロピタルの定理を2回適用すると \\lim_{x\\to 0} \\frac{25e^{5x}}{2} = \\frac{25}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 5,
+    "chapter": 1,
+    "title": "第1章-5：マクローリン展開と極限 (5)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{e^{6x} - 1 - 6x}{x^2}",
+    "choices": [
+      "6",
+      "3",
+      "36",
+      "18"
+    ],
+    "correctIndex": 3,
+    "hint": "e^{6x} のマクローリン展開またはロピタルの定理を2回使おう。",
+    "explanation": "ロピタルの定理を2回適用すると \\lim_{x\\to 0} \\frac{36e^{6x}}{2} = 18。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 6,
+    "chapter": 1,
+    "title": "第1章-6：三角関数の極限 (6)",
+    "field": "第1章 微分法",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{\\sin(3x) - 3x}{x^3}",
+    "choices": [
+      "-3",
+      "9",
+      "-\\frac{9}{2}",
+      "\\frac{9}{2}"
+    ],
+    "correctIndex": 2,
+    "hint": "\\sin(3x) = 3x - \\frac{(3x)^3}{3!} + \\cdots を代入しよう。",
+    "explanation": "\\sin(3x) - 3x = -\\frac{3^3}{6}x^3 + O(x^5) より極限値は -\\frac{9}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 7,
+    "chapter": 2,
+    "title": "第2章-1：有理関数の部分分数積分 (1)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{2}{x(x + 2)} \\, dx",
+    "choices": [
+      "\\log\\left|\\frac{x + 2}{x}\\right| + C",
+      "\\frac{1}{x + 2} + C",
+      "\\log\\left|\\frac{x}{x + 2}\\right| + C",
+      "2\\log|x(x + 2)| + C"
+    ],
+    "correctIndex": 2,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 2} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 2| + C = \\log\\left|\\frac{x}{x + 2}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 8,
+    "chapter": 2,
+    "title": "第2章-2：有理関数の部分分数積分 (2)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{3}{x(x + 3)} \\, dx",
+    "choices": [
+      "\\frac{1}{x + 3} + C",
+      "\\log\\left|\\frac{x}{x + 3}\\right| + C",
+      "3\\log|x(x + 3)| + C",
+      "\\log\\left|\\frac{x + 3}{x}\\right| + C"
+    ],
+    "correctIndex": 1,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 3} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 3| + C = \\log\\left|\\frac{x}{x + 3}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 9,
+    "chapter": 2,
+    "title": "第2章-3：有理関数の部分分数積分 (3)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{4}{x(x + 4)} \\, dx",
+    "choices": [
+      "\\log\\left|\\frac{x}{x + 4}\\right| + C",
+      "4\\log|x(x + 4)| + C",
+      "\\log\\left|\\frac{x + 4}{x}\\right| + C",
+      "\\frac{1}{x + 4} + C"
+    ],
+    "correctIndex": 0,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 4} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 4| + C = \\log\\left|\\frac{x}{x + 4}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 10,
+    "chapter": 2,
+    "title": "第2章-4：有理関数の部分分数積分 (4)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{5}{x(x + 5)} \\, dx",
+    "choices": [
+      "5\\log|x(x + 5)| + C",
+      "\\log\\left|\\frac{x + 5}{x}\\right| + C",
+      "\\frac{1}{x + 5} + C",
+      "\\log\\left|\\frac{x}{x + 5}\\right| + C"
+    ],
+    "correctIndex": 3,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 5} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 5| + C = \\log\\left|\\frac{x}{x + 5}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 11,
+    "chapter": 2,
+    "title": "第2章-5：有理関数の部分分数積分 (5)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{6}{x(x + 6)} \\, dx",
+    "choices": [
+      "\\log\\left|\\frac{x + 6}{x}\\right| + C",
+      "\\frac{1}{x + 6} + C",
+      "\\log\\left|\\frac{x}{x + 6}\\right| + C",
+      "6\\log|x(x + 6)| + C"
+    ],
+    "correctIndex": 2,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 6} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 6| + C = \\log\\left|\\frac{x}{x + 6}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 12,
+    "chapter": 2,
+    "title": "第2章-6：有理関数の部分分数積分 (6)",
+    "field": "第2章 不定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{7}{x(x + 7)} \\, dx",
+    "choices": [
+      "\\frac{1}{x + 7} + C",
+      "\\log\\left|\\frac{x}{x + 7}\\right| + C",
+      "7\\log|x(x + 7)| + C",
+      "\\log\\left|\\frac{x + 7}{x}\\right| + C"
+    ],
+    "correctIndex": 1,
+    "hint": "\\frac{1}{x} - \\frac{1}{x + 7} に部分分数分解しよう。",
+    "explanation": "\\log|x| - \\log|x + 7| + C = \\log\\left|\\frac{x}{x + 7}\\right| + C。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 13,
+    "chapter": 3,
+    "title": "第3章-1：広義積分と指数減衰 (1)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 2 e^{-2x} \\, dx",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "\\frac{1}{2}"
+    ],
+    "correctIndex": 1,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-2x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 14,
+    "chapter": 3,
+    "title": "第3章-2：広義積分と指数減衰 (2)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 3 e^{-3x} \\, dx",
+    "choices": [
+      "1",
+      "3",
+      "\\frac{1}{3}",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-3x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 15,
+    "chapter": 3,
+    "title": "第3章-3：広義積分と指数減衰 (3)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 4 e^{-4x} \\, dx",
+    "choices": [
+      "4",
+      "\\frac{1}{4}",
+      "0",
+      "1"
+    ],
+    "correctIndex": 3,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-4x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 16,
+    "chapter": 3,
+    "title": "第3章-4：広義積分と指数減衰 (4)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 5 e^{-5x} \\, dx",
+    "choices": [
+      "\\frac{1}{5}",
+      "0",
+      "1",
+      "5"
+    ],
+    "correctIndex": 2,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-5x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 17,
+    "chapter": 3,
+    "title": "第3章-5：広義積分と指数減衰 (5)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 6 e^{-6x} \\, dx",
+    "choices": [
+      "0",
+      "1",
+      "6",
+      "\\frac{1}{6}"
+    ],
+    "correctIndex": 1,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-6x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 18,
+    "chapter": 3,
+    "title": "第3章-6：広義積分と指数減衰 (6)",
+    "field": "第3章 定積分",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の広義積分の値を求めよ。\n\\int_{0}^{\\infty} 7 e^{-7x} \\, dx",
+    "choices": [
+      "1",
+      "7",
+      "\\frac{1}{7}",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "\\lim_{R\\to\\infty} [-e^{-7x}]_{0}^{R} を計算しよう。",
+    "explanation": "広義積分の値は 1 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 19,
+    "chapter": 4,
+    "title": "第4章-1：回転体の体積（x軸回転） (1)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{2x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "\\frac{2\\pi}{2}",
+      "2\\pi",
+      "\\frac{2\\pi}{3}",
+      "22\\pi"
+    ],
+    "correctIndex": 0,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 2x dx = \\frac{2\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 20,
+    "chapter": 4,
+    "title": "第4章-2：回転体の体積（x軸回転） (2)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{3x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "3\\pi",
+      "\\frac{3\\pi}{3}",
+      "23\\pi",
+      "\\frac{3\\pi}{2}"
+    ],
+    "correctIndex": 3,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 3x dx = \\frac{3\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 21,
+    "chapter": 4,
+    "title": "第4章-3：回転体の体積（x軸回転） (3)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{4x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "\\frac{4\\pi}{3}",
+      "24\\pi",
+      "\\frac{4\\pi}{2}",
+      "4\\pi"
+    ],
+    "correctIndex": 2,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 4x dx = \\frac{4\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 22,
+    "chapter": 4,
+    "title": "第4章-4：回転体の体積（x軸回転） (4)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{5x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "25\\pi",
+      "\\frac{5\\pi}{2}",
+      "5\\pi",
+      "\\frac{5\\pi}{3}"
+    ],
+    "correctIndex": 1,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 5x dx = \\frac{5\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 23,
+    "chapter": 4,
+    "title": "第4章-5：回転体の体積（x軸回転） (5)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{6x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "\\frac{6\\pi}{2}",
+      "6\\pi",
+      "\\frac{6\\pi}{3}",
+      "26\\pi"
+    ],
+    "correctIndex": 0,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 6x dx = \\frac{6\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 24,
+    "chapter": 4,
+    "title": "第4章-6：回転体の体積（x軸回転） (6)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\sqrt{7x} と直線 x = 1, x 軸で囲まれた図形を x 軸のまわりに1回転した体積 V を求めよ。",
+    "choices": [
+      "7\\pi",
+      "\\frac{7\\pi}{3}",
+      "27\\pi",
+      "\\frac{7\\pi}{2}"
+    ],
+    "correctIndex": 3,
+    "hint": "V = \\pi \\int_{0}^{1} y^2 dx を計算しよう。",
+    "explanation": "V = \\pi \\int_{0}^{1} 7x dx = \\frac{7\\pi}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 25,
+    "chapter": 5,
+    "title": "第5章-1：整級数の収束半径 (1)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{2^n} の収束半径 R を求めよ。",
+    "choices": [
+      "\\frac{1}{2}",
+      "4",
+      "1",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 26,
+    "chapter": 5,
+    "title": "第5章-2：整級数の収束半径 (2)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{3^n} の収束半径 R を求めよ。",
+    "choices": [
+      "9",
+      "1",
+      "3",
+      "\\frac{1}{3}"
+    ],
+    "correctIndex": 2,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 3 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 27,
+    "chapter": 5,
+    "title": "第5章-3：整級数の収束半径 (3)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{4^n} の収束半径 R を求めよ。",
+    "choices": [
+      "1",
+      "4",
+      "\\frac{1}{4}",
+      "16"
+    ],
+    "correctIndex": 1,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 4 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 28,
+    "chapter": 5,
+    "title": "第5章-4：整級数の収束半径 (4)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{5^n} の収束半径 R を求めよ。",
+    "choices": [
+      "5",
+      "\\frac{1}{5}",
+      "25",
+      "1"
+    ],
+    "correctIndex": 0,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 5 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 29,
+    "chapter": 5,
+    "title": "第5章-5：整級数の収束半径 (5)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{6^n} の収束半径 R を求めよ。",
+    "choices": [
+      "\\frac{1}{6}",
+      "36",
+      "1",
+      "6"
+    ],
+    "correctIndex": 3,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 6 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 30,
+    "chapter": 5,
+    "title": "第5章-6：整級数の収束半径 (6)",
+    "field": "第5章 級数",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "整級数 \\sum_{n=1}^{\\infty} \\frac{x^n}{7^n} の収束半径 R を求めよ。",
+    "choices": [
+      "49",
+      "1",
+      "7",
+      "\\frac{1}{7}"
+    ],
+    "correctIndex": 2,
+    "hint": "ダランベールの判定法を使おう。",
+    "explanation": "収束半径は R = 7 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 31,
+    "chapter": 6,
+    "title": "第6章-1：2変数関数の偏導関数 (1)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 2x^2 y + 3xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "13",
+      "5",
+      "7",
+      "11"
+    ],
+    "correctIndex": 2,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 4 + 3 = 7。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 32,
+    "chapter": 6,
+    "title": "第6章-2：2変数関数の偏導関数 (2)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 3x^2 y + 4xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "7",
+      "10",
+      "15",
+      "18"
+    ],
+    "correctIndex": 1,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 6 + 4 = 10。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 33,
+    "chapter": 6,
+    "title": "第6章-3：2変数関数の偏導関数 (3)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 4x^2 y + 5xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "13",
+      "19",
+      "23",
+      "9"
+    ],
+    "correctIndex": 0,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 8 + 5 = 13。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 34,
+    "chapter": 6,
+    "title": "第6章-4：2変数関数の偏導関数 (4)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 5x^2 y + 6xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "23",
+      "28",
+      "11",
+      "16"
+    ],
+    "correctIndex": 3,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 10 + 6 = 16。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 35,
+    "chapter": 6,
+    "title": "第6章-5：2変数関数の偏導関数 (5)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 6x^2 y + 7xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "33",
+      "13",
+      "19",
+      "27"
+    ],
+    "correctIndex": 2,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 12 + 7 = 19。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 36,
+    "chapter": 6,
+    "title": "第6章-6：2変数関数の偏導関数 (6)",
+    "field": "第6章 偏微分",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "f(x, y) = 7x^2 y + 8xy^3 のとき、f_x(1, 1) の値を求めよ。",
+    "choices": [
+      "15",
+      "22",
+      "31",
+      "38"
+    ],
+    "correctIndex": 1,
+    "hint": "y を定数とみて x で偏微分しよう。",
+    "explanation": "f_x(1, 1) = 14 + 8 = 22。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 37,
+    "chapter": 7,
+    "title": "第7章-1：極座標変換による重積分 (1)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 4\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "\\frac{\\pi}{2}(1 - e^{-2})",
+      "\\pi(1 - e^{-4})",
+      "2\\pi(1 - e^{-4})",
+      "\\pi e^{-4}"
+    ],
+    "correctIndex": 1,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-4}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 38,
+    "chapter": 7,
+    "title": "第7章-2：極座標変換による重積分 (2)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 9\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "\\pi(1 - e^{-9})",
+      "2\\pi(1 - e^{-9})",
+      "\\pi e^{-9}",
+      "\\frac{\\pi}{2}(1 - e^{-3})"
+    ],
+    "correctIndex": 0,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-9}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 39,
+    "chapter": 7,
+    "title": "第7章-3：極座標変換による重積分 (3)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 16\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "2\\pi(1 - e^{-16})",
+      "\\pi e^{-16}",
+      "\\frac{\\pi}{2}(1 - e^{-4})",
+      "\\pi(1 - e^{-16})"
+    ],
+    "correctIndex": 3,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-16}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 40,
+    "chapter": 7,
+    "title": "第7章-4：極座標変換による重積分 (4)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 25\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "\\pi e^{-25}",
+      "\\frac{\\pi}{2}(1 - e^{-5})",
+      "\\pi(1 - e^{-25})",
+      "2\\pi(1 - e^{-25})"
+    ],
+    "correctIndex": 2,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-25}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 41,
+    "chapter": 7,
+    "title": "第7章-5：極座標変換による重積分 (5)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 36\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "\\frac{\\pi}{2}(1 - e^{-6})",
+      "\\pi(1 - e^{-36})",
+      "2\\pi(1 - e^{-36})",
+      "\\pi e^{-36}"
+    ],
+    "correctIndex": 1,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-36}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 42,
+    "chapter": 7,
+    "title": "第7章-6：極座標変換による重積分 (6)",
+    "field": "第7章 重積分",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "D = \\{(x, y) \\mid x^2 + y^2 \\le 49\\} 上の重積分 \\iint_D e^{-(x^2 + y^2)} dxdy を求めよ。",
+    "choices": [
+      "\\pi(1 - e^{-49})",
+      "2\\pi(1 - e^{-49})",
+      "\\pi e^{-49}",
+      "\\frac{\\pi}{2}(1 - e^{-7})"
+    ],
+    "correctIndex": 0,
+    "hint": "極座標変換でヤコビアン r を掛けて積分しよう。",
+    "explanation": "\\pi(1 - e^{-49}) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 43,
+    "chapter": 8,
+    "title": "第8章-1：変数分離形微分方程式 (1)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 2y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = 3e^{2x}",
+      "y = e^{2x} + 2",
+      "y = 3e^{-2x}",
+      "y = 2e^{3x}"
+    ],
+    "correctIndex": 0,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{2x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 44,
+    "chapter": 8,
+    "title": "第8章-2：変数分離形微分方程式 (2)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 3y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = e^{3x} + 2",
+      "y = 3e^{-3x}",
+      "8",
+      "y = 3e^{3x}"
+    ],
+    "correctIndex": 3,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{3x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 45,
+    "chapter": 8,
+    "title": "第8章-3：変数分離形微分方程式 (3)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 4y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = 3e^{-4x}",
+      "y = 4e^{3x}",
+      "y = 3e^{4x}",
+      "y = e^{4x} + 2"
+    ],
+    "correctIndex": 2,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{4x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 46,
+    "chapter": 8,
+    "title": "第8章-4：変数分離形微分方程式 (4)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 5y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = 5e^{3x}",
+      "y = 3e^{5x}",
+      "y = e^{5x} + 2",
+      "y = 3e^{-5x}"
+    ],
+    "correctIndex": 1,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{5x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 47,
+    "chapter": 8,
+    "title": "第8章-5：変数分離形微分方程式 (5)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 6y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = 3e^{6x}",
+      "y = e^{6x} + 2",
+      "y = 3e^{-6x}",
+      "y = 6e^{3x}"
+    ],
+    "correctIndex": 0,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{6x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 48,
+    "chapter": 8,
+    "title": "第8章-6：変数分離形微分方程式 (6)",
+    "field": "第8章 微分方程式",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "初期値問題 \\frac{dy}{dx} = 7y,\\ y(0) = 3 の解を求めよ。",
+    "choices": [
+      "y = e^{7x} + 2",
+      "y = 3e^{-7x}",
+      "y = 7e^{3x}",
+      "y = 3e^{7x}"
+    ],
+    "correctIndex": 3,
+    "hint": "変数分離して y(0)=3 を代入しよう。",
+    "explanation": "y = 3e^{7x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 49,
+    "chapter": 9,
+    "title": "第9章-1：2次正方行列の逆行列 (1)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 3 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\frac{1}{3}\\begin{pmatrix} 3 & -3 \\\\ -1 & 2 \\end{pmatrix}",
+      "\\frac{1}{3}\\begin{pmatrix} 2 & 3 \\\\ 1 & 3 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 3 \\end{pmatrix}",
+      "\\frac{1}{3}\\begin{pmatrix} 2 & -3 \\\\ -1 & 3 \\end{pmatrix}"
+    ],
+    "correctIndex": 3,
+    "hint": "\\det A = 3 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{3}\\begin{pmatrix} 2 & -3 \\\\ -1 & 3 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 50,
+    "chapter": 9,
+    "title": "第9章-2：2次正方行列の逆行列 (2)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 4 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\frac{1}{5}\\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 4 \\end{pmatrix}",
+      "\\frac{1}{5}\\begin{pmatrix} 2 & -3 \\\\ -1 & 4 \\end{pmatrix}",
+      "\\frac{1}{5}\\begin{pmatrix} 4 & -3 \\\\ -1 & 2 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "\\det A = 5 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{5}\\begin{pmatrix} 2 & -3 \\\\ -1 & 4 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 51,
+    "chapter": 9,
+    "title": "第9章-3：2次正方行列の逆行列 (3)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 5 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 5 \\end{pmatrix}",
+      "\\frac{1}{7}\\begin{pmatrix} 2 & -3 \\\\ -1 & 5 \\end{pmatrix}",
+      "\\frac{1}{7}\\begin{pmatrix} 5 & -3 \\\\ -1 & 2 \\end{pmatrix}",
+      "\\frac{1}{7}\\begin{pmatrix} 2 & 3 \\\\ 1 & 5 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "\\det A = 7 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{7}\\begin{pmatrix} 2 & -3 \\\\ -1 & 5 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 52,
+    "chapter": 9,
+    "title": "第9章-4：2次正方行列の逆行列 (4)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 6 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\frac{1}{9}\\begin{pmatrix} 2 & -3 \\\\ -1 & 6 \\end{pmatrix}",
+      "\\frac{1}{9}\\begin{pmatrix} 6 & -3 \\\\ -1 & 2 \\end{pmatrix}",
+      "\\frac{1}{9}\\begin{pmatrix} 2 & 3 \\\\ 1 & 6 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 6 \\end{pmatrix}"
+    ],
+    "correctIndex": 0,
+    "hint": "\\det A = 9 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{9}\\begin{pmatrix} 2 & -3 \\\\ -1 & 6 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 53,
+    "chapter": 9,
+    "title": "第9章-5：2次正方行列の逆行列 (5)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 7 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\frac{1}{11}\\begin{pmatrix} 7 & -3 \\\\ -1 & 2 \\end{pmatrix}",
+      "\\frac{1}{11}\\begin{pmatrix} 2 & 3 \\\\ 1 & 7 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 7 \\end{pmatrix}",
+      "\\frac{1}{11}\\begin{pmatrix} 2 & -3 \\\\ -1 & 7 \\end{pmatrix}"
+    ],
+    "correctIndex": 3,
+    "hint": "\\det A = 11 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{11}\\begin{pmatrix} 2 & -3 \\\\ -1 & 7 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 54,
+    "chapter": 9,
+    "title": "第9章-6：2次正方行列の逆行列 (6)",
+    "field": "第9章 行列",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "行列 A = \\begin{pmatrix} 8 & 3 \\\\ 1 & 2 \\end{pmatrix} の逆行列 A^{-1} を求めよ。",
+    "choices": [
+      "\\frac{1}{13}\\begin{pmatrix} 2 & 3 \\\\ 1 & 8 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & -3 \\\\ -1 & 8 \\end{pmatrix}",
+      "\\frac{1}{13}\\begin{pmatrix} 2 & -3 \\\\ -1 & 8 \\end{pmatrix}",
+      "\\frac{1}{13}\\begin{pmatrix} 8 & -3 \\\\ -1 & 2 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "\\det A = 13 で割り、対角成分を入れ替えよう。",
+    "explanation": "A^{-1} = \\frac{1}{13}\\begin{pmatrix} 2 & -3 \\\\ -1 & 8 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 55,
+    "chapter": 10,
+    "title": "第10章-1：三角行列の行列式 (1)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 2 & 4 & -1 \\\\ 0 & 3 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "6",
+      "0",
+      "12",
+      "7"
+    ],
+    "correctIndex": 2,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "2 \\times 3 \\times 2 = 12。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 56,
+    "chapter": 10,
+    "title": "第10章-2：三角行列の行列式 (2)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 3 & 4 & -1 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "0",
+      "24",
+      "9",
+      "12"
+    ],
+    "correctIndex": 1,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "3 \\times 4 \\times 2 = 24。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 57,
+    "chapter": 10,
+    "title": "第10章-3：三角行列の行列式 (3)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 4 & 4 & -1 \\\\ 0 & 5 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "40",
+      "11",
+      "20",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "4 \\times 5 \\times 2 = 40。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 58,
+    "chapter": 10,
+    "title": "第10章-4：三角行列の行列式 (4)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 5 & 4 & -1 \\\\ 0 & 6 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "13",
+      "30",
+      "0",
+      "60"
+    ],
+    "correctIndex": 3,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "5 \\times 6 \\times 2 = 60。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 59,
+    "chapter": 10,
+    "title": "第10章-5：三角行列の行列式 (5)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 6 & 4 & -1 \\\\ 0 & 7 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "42",
+      "0",
+      "84",
+      "15"
+    ],
+    "correctIndex": 2,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "6 \\times 7 \\times 2 = 84。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 60,
+    "chapter": 10,
+    "title": "第10章-6：三角行列の行列式 (6)",
+    "field": "第10章 行列式",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "\\det \\begin{pmatrix} 7 & 4 & -1 \\\\ 0 & 8 & 5 \\\\ 0 & 0 & 2 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "0",
+      "112",
+      "17",
+      "56"
+    ],
+    "correctIndex": 1,
+    "hint": "対角成分の積を計算しよう。",
+    "explanation": "7 \\times 8 \\times 2 = 112。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 61,
+    "chapter": 11,
+    "title": "第11章-1：次元定理（Ker と Im） (1)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "4 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 2 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "correctIndex": 1,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "4 - 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 62,
+    "chapter": 11,
+    "title": "第11章-2：次元定理（Ker と Im） (2)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "5 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 3 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "2",
+      "3",
+      "5",
+      "8"
+    ],
+    "correctIndex": 0,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "5 - 3 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 63,
+    "chapter": 11,
+    "title": "第11章-3：次元定理（Ker と Im） (3)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "6 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 1 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "1",
+      "6",
+      "7",
+      "5"
+    ],
+    "correctIndex": 3,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "6 - 1 = 5。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 64,
+    "chapter": 11,
+    "title": "第11章-4：次元定理（Ker と Im） (4)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "7 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 2 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "7",
+      "9",
+      "5",
+      "2"
+    ],
+    "correctIndex": 2,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "7 - 2 = 5。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 65,
+    "chapter": 11,
+    "title": "第11章-5：次元定理（Ker と Im） (5)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "8 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 3 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "11",
+      "5",
+      "3",
+      "8"
+    ],
+    "correctIndex": 1,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "8 - 3 = 5。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 66,
+    "chapter": 11,
+    "title": "第11章-6：次元定理（Ker と Im） (6)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "9 次元空間 V からの線形写像 f で \\dim(\\mathrm{Ker}\\, f) = 1 のとき、\\dim(\\mathrm{Im}\\, f) を求めよ。",
+    "choices": [
+      "8",
+      "1",
+      "9",
+      "10"
+    ],
+    "correctIndex": 0,
+    "hint": "\\dim V = \\dim(\\mathrm{Ker}\\, f) + \\dim(\\mathrm{Im}\\, f) を使おう。",
+    "explanation": "9 - 1 = 8。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 67,
+    "chapter": 12,
+    "title": "第12章-1：固有値とトレース・行列式 (1)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 2,\\ \\lambda_2 = 4 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 6,\\ \\det(A) = 8",
+      "\\mathrm{tr}(A) = 8,\\ \\det(A) = 6",
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 8",
+      "\\mathrm{tr}(A) = 6,\\ \\det(A) = 7"
+    ],
+    "correctIndex": 0,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 6、積が 8。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 68,
+    "chapter": 12,
+    "title": "第12章-2：固有値とトレース・行列式 (2)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 3,\\ \\lambda_2 = 5 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 15,\\ \\det(A) = 8",
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 15",
+      "\\mathrm{tr}(A) = 8,\\ \\det(A) = 9",
+      "\\mathrm{tr}(A) = 8,\\ \\det(A) = 15"
+    ],
+    "correctIndex": 3,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 8、積が 15。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 69,
+    "chapter": 12,
+    "title": "第12章-3：固有値とトレース・行列式 (3)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 4,\\ \\lambda_2 = 6 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 24",
+      "\\mathrm{tr}(A) = 10,\\ \\det(A) = 11",
+      "\\mathrm{tr}(A) = 10,\\ \\det(A) = 24",
+      "\\mathrm{tr}(A) = 24,\\ \\det(A) = 10"
+    ],
+    "correctIndex": 2,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 10、積が 24。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 70,
+    "chapter": 12,
+    "title": "第12章-4：固有値とトレース・行列式 (4)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 5,\\ \\lambda_2 = 7 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 12,\\ \\det(A) = 13",
+      "\\mathrm{tr}(A) = 12,\\ \\det(A) = 35",
+      "\\mathrm{tr}(A) = 35,\\ \\det(A) = 12",
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 35"
+    ],
+    "correctIndex": 1,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 12、積が 35。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 71,
+    "chapter": 12,
+    "title": "第12章-5：固有値とトレース・行列式 (5)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 6,\\ \\lambda_2 = 8 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 14,\\ \\det(A) = 48",
+      "\\mathrm{tr}(A) = 48,\\ \\det(A) = 14",
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 48",
+      "\\mathrm{tr}(A) = 14,\\ \\det(A) = 15"
+    ],
+    "correctIndex": 0,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 14、積が 48。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 72,
+    "chapter": 12,
+    "title": "第12章-6：固有値とトレース・行列式 (6)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "固有値が \\lambda_1 = 7,\\ \\lambda_2 = 9 の2次正方行列 A の \\mathrm{tr}(A) と \\det(A) の組を求めよ。",
+    "choices": [
+      "\\mathrm{tr}(A) = 63,\\ \\det(A) = 16",
+      "\\mathrm{tr}(A) = 2,\\ \\det(A) = 63",
+      "\\mathrm{tr}(A) = 16,\\ \\det(A) = 17",
+      "\\mathrm{tr}(A) = 16,\\ \\det(A) = 63"
+    ],
+    "correctIndex": 3,
+    "hint": "固有値の和がトレース、積が行列式になる。",
+    "explanation": "和が 16、積が 63。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 73,
+    "chapter": 13,
+    "title": "第13章-1：2次形式と対称行列の固有値 (1)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 2x^2 + 2xy + 2y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "2,\\ 2",
+      "4,\\ 0",
+      "8",
+      "3,\\ 1"
+    ],
+    "correctIndex": 3,
+    "hint": "(\\lambda - 2)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 3,\\ 1 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 74,
+    "chapter": 13,
+    "title": "第13章-2：2次形式と対称行列の固有値 (2)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 3x^2 + 2xy + 3y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "5,\\ 1",
+      "6,\\ 0",
+      "4,\\ 2",
+      "3,\\ 3"
+    ],
+    "correctIndex": 2,
+    "hint": "(\\lambda - 3)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 4,\\ 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 75,
+    "chapter": 13,
+    "title": "第13章-3：2次形式と対称行列の固有値 (3)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 4x^2 + 2xy + 4y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "8,\\ 0",
+      "5,\\ 3",
+      "4,\\ 4",
+      "6,\\ 2"
+    ],
+    "correctIndex": 1,
+    "hint": "(\\lambda - 4)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 5,\\ 3 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 76,
+    "chapter": 13,
+    "title": "第13章-4：2次形式と対称行列の固有値 (4)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 5x^2 + 2xy + 5y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "6,\\ 4",
+      "5,\\ 5",
+      "7,\\ 3",
+      "10,\\ 0"
+    ],
+    "correctIndex": 0,
+    "hint": "(\\lambda - 5)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 6,\\ 4 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 77,
+    "chapter": 13,
+    "title": "第13章-5：2次形式と対称行列の固有値 (5)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 6x^2 + 2xy + 6y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "6,\\ 6",
+      "8,\\ 4",
+      "12,\\ 0",
+      "7,\\ 5"
+    ],
+    "correctIndex": 3,
+    "hint": "(\\lambda - 6)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 7,\\ 5 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 78,
+    "chapter": 13,
+    "title": "第13章-6：2次形式と対称行列の固有値 (6)",
+    "field": "第13章 内積",
+    "difficulty": "STANDARD",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "2次形式 Q(x, y) = 7x^2 + 2xy + 7y^2 に対応する対称行列の固有値を求めよ。",
+    "choices": [
+      "9,\\ 5",
+      "14,\\ 0",
+      "8,\\ 6",
+      "7,\\ 7"
+    ],
+    "correctIndex": 2,
+    "hint": "(\\lambda - 7)^2 - 1 = 0 を解こう。",
+    "explanation": "固有値は 8,\\ 6 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 79,
+    "chapter": 14,
+    "title": "第14章-1：ベイズの定理と条件付き確率 (1)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率2%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{2}{3}",
+      "\\frac{2}{25}",
+      "\\frac{3}{7}",
+      "\\frac{4}{7}"
+    ],
+    "correctIndex": 3,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{8}{14} = \\frac{4}{7}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 80,
+    "chapter": 14,
+    "title": "第14章-2：ベイズの定理と条件付き確率 (2)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率3%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{3}{25}",
+      "\\frac{1}{3}",
+      "\\frac{2}{3}",
+      "\\frac{3}{4}"
+    ],
+    "correctIndex": 2,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{12}{18} = \\frac{2}{3}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 81,
+    "chapter": 14,
+    "title": "第14章-3：ベイズの定理と条件付き確率 (3)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率4%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{3}{11}",
+      "\\frac{8}{11}",
+      "\\frac{4}{5}",
+      "\\frac{4}{25}"
+    ],
+    "correctIndex": 1,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{16}{22} = \\frac{8}{11}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 82,
+    "chapter": 14,
+    "title": "第14章-4：ベイズの定理と条件付き確率 (4)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率5%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{10}{13}",
+      "\\frac{5}{6}",
+      "\\frac{1}{5}",
+      "\\frac{3}{13}"
+    ],
+    "correctIndex": 0,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{20}{26} = \\frac{10}{13}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 83,
+    "chapter": 14,
+    "title": "第14章-5：ベイズの定理と条件付き確率 (5)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率6%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{6}{7}",
+      "\\frac{6}{25}",
+      "\\frac{1}{5}",
+      "\\frac{4}{5}"
+    ],
+    "correctIndex": 3,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{24}{30} = \\frac{4}{5}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 84,
+    "chapter": 14,
+    "title": "第14章-6：ベイズの定理と条件付き確率 (6)",
+    "field": "第14章 確率",
+    "difficulty": "STANDARD",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "工場A（生産40%, 不良率7%）と工場B（生産60%, 不良率1%）から選んだ1個が不良品のとき、工場A製である確率を求めよ。",
+    "choices": [
+      "\\frac{7}{25}",
+      "\\frac{3}{17}",
+      "\\frac{14}{17}",
+      "\\frac{7}{8}"
+    ],
+    "correctIndex": 2,
+    "hint": "ベイズの定理を適用しよう。",
+    "explanation": "\\frac{28}{34} = \\frac{14}{17}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 101,
+    "chapter": 1,
+    "title": "第1章-7：三角関数の極限 (7)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{\\sin(4x) - 4x}{x^3}",
+    "choices": [
+      "\\frac{64}{3}",
+      "-\\frac{32}{3}",
+      "8",
+      "-4"
+    ],
+    "correctIndex": 1,
+    "hint": "\\sin(4x) = 4x - \\frac{(4x)^3}{3!} + \\cdots を代入しよう。",
+    "explanation": "\\sin(4x) - 4x = -\\frac{4^3}{6}x^3 + O(x^5) より極限値は -\\frac{32}{3}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 102,
+    "chapter": 1,
+    "title": "第1章-8：三角関数の極限 (8)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{\\sin(5x) - 5x}{x^3}",
+    "choices": [
+      "-\\frac{125}{6}",
+      "\\frac{25}{2}",
+      "-5",
+      "\\frac{125}{3}"
+    ],
+    "correctIndex": 0,
+    "hint": "\\sin(5x) = 5x - \\frac{(5x)^3}{3!} + \\cdots を代入しよう。",
+    "explanation": "\\sin(5x) - 5x = -\\frac{5^3}{6}x^3 + O(x^5) より極限値は -\\frac{125}{6}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 103,
+    "chapter": 1,
+    "title": "第1章-9：三角関数の極限 (9)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{\\sin(6x) - 6x}{x^3}",
+    "choices": [
+      "18",
+      "-6",
+      "72",
+      "-36"
+    ],
+    "correctIndex": 3,
+    "hint": "\\sin(6x) = 6x - \\frac{(6x)^3}{3!} + \\cdots を代入しよう。",
+    "explanation": "\\sin(6x) - 6x = -\\frac{6^3}{6}x^3 + O(x^5) より極限値は -36。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 104,
+    "chapter": 1,
+    "title": "第1章-10：三角関数の極限 (10)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の極限値を求めよ。\n\\lim_{x\\to 0} \\frac{\\sin(7x) - 7x}{x^3}",
+    "choices": [
+      "-7",
+      "\\frac{343}{3}",
+      "-\\frac{343}{6}",
+      "\\frac{49}{2}"
+    ],
+    "correctIndex": 2,
+    "hint": "\\sin(7x) = 7x - \\frac{(7x)^3}{3!} + \\cdots を代入しよう。",
+    "explanation": "\\sin(7x) - 7x = -\\frac{7^3}{6}x^3 + O(x^5) より極限値は -\\frac{343}{6}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 105,
+    "chapter": 1,
+    "title": "第1章-11：ライプニッツの公式 (11)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "関数 f(x) = x e^{2x} の第 5 次導関数 f^{(5)}(x) を求めよ。",
+    "choices": [
+      "(80x + 32)e^{2x}",
+      "(32x + 80)e^{2x}",
+      "(32x + 32)e^{2x}",
+      "32x e^{2x}"
+    ],
+    "correctIndex": 1,
+    "hint": "(uv)^{(5)} = u^{(5)}v + 5u^{(4)}v' + \\cdots を使おう。",
+    "explanation": "f^{(5)}(x) = (32x + 80)e^{2x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 106,
+    "chapter": 1,
+    "title": "第1章-12：ライプニッツの公式 (12)",
+    "field": "第1章 微分法",
+    "difficulty": "ADVANCED",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "関数 f(x) = x e^{3x} の第 3 次導関数 f^{(3)}(x) を求めよ。",
+    "choices": [
+      "(27x + 27)e^{3x}",
+      "27x e^{3x}",
+      "8",
+      "9"
+    ],
+    "correctIndex": 0,
+    "hint": "(uv)^{(3)} = u^{(3)}v + 3u^{(2)}v' + \\cdots を使おう。",
+    "explanation": "f^{(3)}(x) = (27x + 27)e^{3x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 107,
+    "chapter": 2,
+    "title": "第2章-7：部分積分法（指数×多項式） (7)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{2x} \\, dx",
+    "choices": [
+      "\\frac{2x - 1}{4}e^{2x} + C",
+      "\\frac{2x + 1}{4}e^{2x} + C",
+      "\\frac{x - 1}{2}e^{2x} + C",
+      "(2x - 1)e^{2x} + C"
+    ],
+    "correctIndex": 0,
+    "hint": "f(x)=x, g'(x)=e^{2x} として部分積分しよう。",
+    "explanation": "\\frac{2x - 1}{4}e^{2x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 108,
+    "chapter": 2,
+    "title": "第2章-8：部分積分法（指数×多項式） (8)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{3x} \\, dx",
+    "choices": [
+      "\\frac{3x + 1}{9}e^{3x} + C",
+      "\\frac{x - 1}{3}e^{3x} + C",
+      "(3x - 1)e^{3x} + C",
+      "\\frac{3x - 1}{9}e^{3x} + C"
+    ],
+    "correctIndex": 3,
+    "hint": "f(x)=x, g'(x)=e^{3x} として部分積分しよう。",
+    "explanation": "\\frac{3x - 1}{9}e^{3x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 109,
+    "chapter": 2,
+    "title": "第2章-9：部分積分法（指数×多項式） (9)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{4x} \\, dx",
+    "choices": [
+      "\\frac{x - 1}{4}e^{4x} + C",
+      "(4x - 1)e^{4x} + C",
+      "\\frac{4x - 1}{16}e^{4x} + C",
+      "\\frac{4x + 1}{16}e^{4x} + C"
+    ],
+    "correctIndex": 2,
+    "hint": "f(x)=x, g'(x)=e^{4x} として部分積分しよう。",
+    "explanation": "\\frac{4x - 1}{16}e^{4x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 110,
+    "chapter": 2,
+    "title": "第2章-10：部分積分法（指数×多項式） (10)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{5x} \\, dx",
+    "choices": [
+      "(5x - 1)e^{5x} + C",
+      "\\frac{5x - 1}{25}e^{5x} + C",
+      "\\frac{5x + 1}{25}e^{5x} + C",
+      "\\frac{x - 1}{5}e^{5x} + C"
+    ],
+    "correctIndex": 1,
+    "hint": "f(x)=x, g'(x)=e^{5x} として部分積分しよう。",
+    "explanation": "\\frac{5x - 1}{25}e^{5x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 111,
+    "chapter": 2,
+    "title": "第2章-11：部分積分法（指数×多項式） (11)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{6x} \\, dx",
+    "choices": [
+      "\\frac{6x - 1}{36}e^{6x} + C",
+      "\\frac{6x + 1}{36}e^{6x} + C",
+      "\\frac{x - 1}{6}e^{6x} + C",
+      "(6x - 1)e^{6x} + C"
+    ],
+    "correctIndex": 0,
+    "hint": "f(x)=x, g'(x)=e^{6x} として部分積分しよう。",
+    "explanation": "\\frac{6x - 1}{36}e^{6x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 112,
+    "chapter": 2,
+    "title": "第2章-12：部分積分法（指数×多項式） (12)",
+    "field": "第2章 不定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int x e^{7x} \\, dx",
+    "choices": [
+      "\\frac{7x + 1}{49}e^{7x} + C",
+      "\\frac{x - 1}{7}e^{7x} + C",
+      "(7x - 1)e^{7x} + C",
+      "\\frac{7x - 1}{49}e^{7x} + C"
+    ],
+    "correctIndex": 3,
+    "hint": "f(x)=x, g'(x)=e^{7x} として部分積分しよう。",
+    "explanation": "\\frac{7x - 1}{49}e^{7x} + C となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 113,
+    "chapter": 3,
+    "title": "第3章-7：置換による定積分（arctan型） (7)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{2} \\frac{1}{x^2 + 4} \\, dx",
+    "choices": [
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{2}",
+      "8",
+      "\\frac{\\pi}{8}"
+    ],
+    "correctIndex": 3,
+    "hint": "x = 2\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{2}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{8}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 114,
+    "chapter": 3,
+    "title": "第3章-8：置換による定積分（arctan型） (8)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{3} \\frac{1}{x^2 + 9} \\, dx",
+    "choices": [
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{3}",
+      "\\frac{\\pi}{12}",
+      "\\frac{\\pi}{6}"
+    ],
+    "correctIndex": 2,
+    "hint": "x = 3\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{3}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{12}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 115,
+    "chapter": 3,
+    "title": "第3章-9：置換による定積分（arctan型） (9)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{4} \\frac{1}{x^2 + 16} \\, dx",
+    "choices": [
+      "\\frac{1}{4}",
+      "\\frac{\\pi}{16}",
+      "\\frac{\\pi}{8}",
+      "\\frac{\\pi}{4}"
+    ],
+    "correctIndex": 1,
+    "hint": "x = 4\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{4}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{16}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 116,
+    "chapter": 3,
+    "title": "第3章-10：置換による定積分（arctan型） (10)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{5} \\frac{1}{x^2 + 25} \\, dx",
+    "choices": [
+      "\\frac{\\pi}{20}",
+      "\\frac{\\pi}{10}",
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{5}"
+    ],
+    "correctIndex": 0,
+    "hint": "x = 5\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{5}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{20}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 117,
+    "chapter": 3,
+    "title": "第3章-11：置換による定積分（arctan型） (11)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{6} \\frac{1}{x^2 + 36} \\, dx",
+    "choices": [
+      "\\frac{\\pi}{12}",
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{6}",
+      "\\frac{\\pi}{24}"
+    ],
+    "correctIndex": 3,
+    "hint": "x = 6\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{6}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{24}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 118,
+    "chapter": 3,
+    "title": "第3章-12：置換による定積分（arctan型） (12)",
+    "field": "第3章 定積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{7} \\frac{1}{x^2 + 49} \\, dx",
+    "choices": [
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{7}",
+      "\\frac{\\pi}{28}",
+      "\\frac{\\pi}{14}"
+    ],
+    "correctIndex": 2,
+    "hint": "x = 7\\tan\\theta と置換しよう。",
+    "explanation": "\\frac{1}{7}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{28}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 119,
+    "chapter": 4,
+    "title": "第4章-7：曲線の長さ（弧長積分） (7)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 2 の部分の長さ L を求めよ。",
+    "choices": [
+      "(3)^{3/2} - 1",
+      "\\frac{4}{3}(2^{3/2} - 1)",
+      "\\frac{2}{3}\\left((3)^{3/2} - 1\\right)",
+      "\\frac{2}{3}(3)^{3/2}"
+    ],
+    "correctIndex": 2,
+    "hint": "L = \\int_{0}^{2} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((3)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 120,
+    "chapter": 4,
+    "title": "第4章-8：曲線の長さ（弧長積分） (8)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 3 の部分の長さ L を求めよ。",
+    "choices": [
+      "\\frac{4}{3}(3^{3/2} - 1)",
+      "\\frac{2}{3}\\left((4)^{3/2} - 1\\right)",
+      "\\frac{2}{3}(4)^{3/2}",
+      "(4)^{3/2} - 1"
+    ],
+    "correctIndex": 1,
+    "hint": "L = \\int_{0}^{3} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((4)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 121,
+    "chapter": 4,
+    "title": "第4章-9：曲線の長さ（弧長積分） (9)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 4 の部分の長さ L を求めよ。",
+    "choices": [
+      "\\frac{2}{3}\\left((5)^{3/2} - 1\\right)",
+      "\\frac{2}{3}(5)^{3/2}",
+      "(5)^{3/2} - 1",
+      "\\frac{4}{3}(4^{3/2} - 1)"
+    ],
+    "correctIndex": 0,
+    "hint": "L = \\int_{0}^{4} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((5)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 122,
+    "chapter": 4,
+    "title": "第4章-10：曲線の長さ（弧長積分） (10)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 5 の部分の長さ L を求めよ。",
+    "choices": [
+      "\\frac{2}{3}(6)^{3/2}",
+      "(6)^{3/2} - 1",
+      "\\frac{4}{3}(5^{3/2} - 1)",
+      "\\frac{2}{3}\\left((6)^{3/2} - 1\\right)"
+    ],
+    "correctIndex": 3,
+    "hint": "L = \\int_{0}^{5} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((6)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 123,
+    "chapter": 4,
+    "title": "第4章-11：曲線の長さ（弧長積分） (11)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "東北大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 6 の部分の長さ L を求めよ。",
+    "choices": [
+      "(7)^{3/2} - 1",
+      "\\frac{4}{3}(6^{3/2} - 1)",
+      "\\frac{2}{3}\\left((7)^{3/2} - 1\\right)",
+      "\\frac{2}{3}(7)^{3/2}"
+    ],
+    "correctIndex": 2,
+    "hint": "L = \\int_{0}^{6} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((7)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 124,
+    "chapter": 4,
+    "title": "第4章-12：曲線の長さ（弧長積分） (12)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "大阪大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "曲線 y = \\frac{2}{3}x^{3/2} の 0 \\le x \\le 7 の部分の長さ L を求めよ。",
+    "choices": [
+      "\\frac{4}{3}(7^{3/2} - 1)",
+      "\\frac{2}{3}\\left((8)^{3/2} - 1\\right)",
+      "\\frac{2}{3}(8)^{3/2}",
+      "(8)^{3/2} - 1"
+    ],
+    "correctIndex": 1,
+    "hint": "L = \\int_{0}^{7} \\sqrt{1 + (y')^2} dx を計算しよう。",
+    "explanation": "L = \\frac{2}{3}\\left((8)^{3/2} - 1\\right) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 125,
+    "chapter": 5,
+    "title": "第5章-7：無限等比級数の和 (7)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{2}{3^n} の和を求めよ。",
+    "choices": [
+      "\\frac{2}{3}",
+      "3",
+      "1",
+      "6"
+    ],
+    "correctIndex": 1,
+    "hint": "\\frac{a}{1 - r} に初項 2、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{2}{2/3} = 3。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 126,
+    "chapter": 5,
+    "title": "第5章-8：無限等比級数の和 (8)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{3}{3^n} の和を求めよ。",
+    "choices": [
+      "\\frac{9}{2}",
+      "\\frac{3}{2}",
+      "9",
+      "1"
+    ],
+    "correctIndex": 0,
+    "hint": "\\frac{a}{1 - r} に初項 3、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{3}{2/3} = \\frac{9}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 127,
+    "chapter": 5,
+    "title": "第5章-9：無限等比級数の和 (9)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{4}{3^n} の和を求めよ。",
+    "choices": [
+      "2",
+      "12",
+      "\\frac{4}{3}",
+      "6"
+    ],
+    "correctIndex": 3,
+    "hint": "\\frac{a}{1 - r} に初項 4、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{4}{2/3} = 6。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 128,
+    "chapter": 5,
+    "title": "第5章-10：無限等比級数の和 (10)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{5}{3^n} の和を求めよ。",
+    "choices": [
+      "15",
+      "\\frac{5}{3}",
+      "\\frac{15}{2}",
+      "\\frac{5}{2}"
+    ],
+    "correctIndex": 2,
+    "hint": "\\frac{a}{1 - r} に初項 5、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{5}{2/3} = \\frac{15}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 129,
+    "chapter": 5,
+    "title": "第5章-11：無限等比級数の和 (11)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "電気通信大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{6}{3^n} の和を求めよ。",
+    "choices": [
+      "2",
+      "9",
+      "3",
+      "18"
+    ],
+    "correctIndex": 1,
+    "hint": "\\frac{a}{1 - r} に初項 6、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{6}{2/3} = 9。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 130,
+    "chapter": 5,
+    "title": "第5章-12：無限等比級数の和 (12)",
+    "field": "第5章 級数",
+    "difficulty": "ADVANCED",
+    "universityTag": "横浜国立大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "無限級数 \\sum_{n=0}^{\\infty} \\frac{7}{3^n} の和を求めよ。",
+    "choices": [
+      "\\frac{21}{2}",
+      "\\frac{7}{2}",
+      "21",
+      "\\frac{7}{3}"
+    ],
+    "correctIndex": 0,
+    "hint": "\\frac{a}{1 - r} に初項 7、公比 1/3 を代入しよう。",
+    "explanation": "\\frac{7}{2/3} = \\frac{21}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 131,
+    "chapter": 6,
+    "title": "第6章-7：合成関数の偏微分（連鎖律） (7)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "神戸大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{2x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "2",
+      "4",
+      "0",
+      "8"
+    ],
+    "correctIndex": 0,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 132,
+    "chapter": 6,
+    "title": "第6章-8：合成関数の偏微分（連鎖律） (8)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "名古屋工業大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{3x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "3",
+      "5",
+      "0",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 133,
+    "chapter": 6,
+    "title": "第6章-9：合成関数の偏微分（連鎖律） (9)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "千葉大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{4x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "6",
+      "0",
+      "2",
+      "4"
+    ],
+    "correctIndex": 2,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 134,
+    "chapter": 6,
+    "title": "第6章-10：合成関数の偏微分（連鎖律） (10)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "筑波大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{5x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "0",
+      "2",
+      "5",
+      "7"
+    ],
+    "correctIndex": 1,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 135,
+    "chapter": 6,
+    "title": "第6章-11：合成関数の偏微分（連鎖律） (11)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "東京農工大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{6x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "2",
+      "6",
+      "8",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 136,
+    "chapter": 6,
+    "title": "第6章-12：合成関数の偏微分（連鎖律） (12)",
+    "field": "第6章 偏微分",
+    "difficulty": "ADVANCED",
+    "universityTag": "金沢大学 出題傾向問題（参考：磐氷軽井沢IC数学教育研究所）",
+    "question": "z = e^{7x + y},\\ x = t^2,\\ y = 2t のとき、t = 0 における \\frac{dz}{dt} を求めよ。",
+    "choices": [
+      "7",
+      "9",
+      "0",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "連鎖律 z_x x'(t) + z_y y'(t) を使おう。",
+    "explanation": "t=0 で \\frac{dz}{dt} = 0 + 2 = 2。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 137,
+    "chapter": 7,
+    "title": "第7章-7：長方形領域の累次積分 (7)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 2] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "6",
+      "4",
+      "9",
+      "8"
+    ],
+    "correctIndex": 3,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{2} (2x + 2) dx = 8。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 138,
+    "chapter": 7,
+    "title": "第7章-8：長方形領域の累次積分 (8)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 3] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "6",
+      "13",
+      "15",
+      "12"
+    ],
+    "correctIndex": 2,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{3} (2x + 2) dx = 15。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 139,
+    "chapter": 7,
+    "title": "第7章-9：長方形領域の累次積分 (9)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 4] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "9",
+      "24",
+      "20",
+      "8"
+    ],
+    "correctIndex": 1,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{4} (2x + 2) dx = 24。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 140,
+    "chapter": 7,
+    "title": "第7章-10：長方形領域の累次積分 (10)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 5] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "35",
+      "30",
+      "10",
+      "29"
+    ],
+    "correctIndex": 0,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{5} (2x + 2) dx = 35。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 141,
+    "chapter": 7,
+    "title": "第7章-11：長方形領域の累次積分 (11)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 6] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "42",
+      "12",
+      "40",
+      "48"
+    ],
+    "correctIndex": 3,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{6} (2x + 2) dx = 48。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 142,
+    "chapter": 7,
+    "title": "第7章-12：長方形領域の累次積分 (12)",
+    "field": "第7章 重積分",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "D = [0, 7] \\times [0, 2] 上の重積分 \\iint_D (x + y) dxdy を求めよ。",
+    "choices": [
+      "14",
+      "53",
+      "63",
+      "56"
+    ],
+    "correctIndex": 2,
+    "hint": "y で 0 から 2 まで積分した後、x で積分しよう。",
+    "explanation": "\\int_{0}^{7} (2x + 2) dx = 63。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 143,
+    "chapter": 8,
+    "title": "第8章-7：2階定数係数同次微分方程式 (7)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 4y' + 3y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = (C_1 + C_2 x)e^{3x}",
+      "y = C_1 \\cos x + C_2 \\sin 3x",
+      "y = C_1 e^x + C_2 e^{3x}",
+      "y = C_1 e^{-x} + C_2 e^{-3x}"
+    ],
+    "correctIndex": 2,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 3) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{3x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 144,
+    "chapter": 8,
+    "title": "第8章-8：2階定数係数同次微分方程式 (8)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 5y' + 4y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = C_1 \\cos x + C_2 \\sin 4x",
+      "y = C_1 e^x + C_2 e^{4x}",
+      "y = C_1 e^{-x} + C_2 e^{-4x}",
+      "y = (C_1 + C_2 x)e^{4x}"
+    ],
+    "correctIndex": 1,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 4) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{4x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 145,
+    "chapter": 8,
+    "title": "第8章-9：2階定数係数同次微分方程式 (9)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 6y' + 5y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = C_1 e^x + C_2 e^{5x}",
+      "y = C_1 e^{-x} + C_2 e^{-5x}",
+      "y = (C_1 + C_2 x)e^{5x}",
+      "y = C_1 \\cos x + C_2 \\sin 5x"
+    ],
+    "correctIndex": 0,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 5) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{5x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 146,
+    "chapter": 8,
+    "title": "第8章-10：2階定数係数同次微分方程式 (10)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 7y' + 6y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = C_1 e^{-x} + C_2 e^{-6x}",
+      "y = (C_1 + C_2 x)e^{6x}",
+      "y = C_1 \\cos x + C_2 \\sin 6x",
+      "y = C_1 e^x + C_2 e^{6x}"
+    ],
+    "correctIndex": 3,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 6) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{6x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 147,
+    "chapter": 8,
+    "title": "第8章-11：2階定数係数同次微分方程式 (11)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 8y' + 7y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = (C_1 + C_2 x)e^{7x}",
+      "y = C_1 \\cos x + C_2 \\sin 7x",
+      "y = C_1 e^x + C_2 e^{7x}",
+      "y = C_1 e^{-x} + C_2 e^{-7x}"
+    ],
+    "correctIndex": 2,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 7) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{7x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 148,
+    "chapter": 8,
+    "title": "第8章-12：2階定数係数同次微分方程式 (12)",
+    "field": "第8章 微分方程式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "微分方程式 y'' - 9y' + 8y = 0 の一般解を求めよ。",
+    "choices": [
+      "y = C_1 \\cos x + C_2 \\sin 8x",
+      "y = C_1 e^x + C_2 e^{8x}",
+      "y = C_1 e^{-x} + C_2 e^{-8x}",
+      "y = (C_1 + C_2 x)e^{8x}"
+    ],
+    "correctIndex": 1,
+    "hint": "特性方程式 (\\lambda - 1)(\\lambda - 8) = 0 を解こう。",
+    "explanation": "y = C_1 e^x + C_2 e^{8x} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 149,
+    "chapter": 9,
+    "title": "第9章-7：行列のべき乗 (7)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{4} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 0 \\\\ 4 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 3 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 4 & 1 \\\\ 0 & 4 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 4 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 150,
+    "chapter": 9,
+    "title": "第9章-8：行列のべき乗 (8)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{5} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 5 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 5 & 1 \\\\ 0 & 5 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 0 \\\\ 5 & 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 0,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 5 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 151,
+    "chapter": 9,
+    "title": "第9章-9：行列のべき乗 (9)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{6} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 5 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 6 & 1 \\\\ 0 & 6 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 0 \\\\ 6 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 6 \\\\ 0 & 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 3,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 6 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 152,
+    "chapter": 9,
+    "title": "第9章-10：行列のべき乗 (10)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{7} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 7 & 1 \\\\ 0 & 7 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 0 \\\\ 7 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 7 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 6 \\\\ 0 & 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 7 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 153,
+    "chapter": 9,
+    "title": "第9章-11：行列のべき乗 (11)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{8} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 0 \\\\ 8 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 8 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 7 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 8 & 1 \\\\ 0 & 8 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 8 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 154,
+    "chapter": 9,
+    "title": "第9章-12：行列のべき乗 (12)",
+    "field": "第9章 行列",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} に対して A^{9} を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 9 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 8 \\\\ 0 & 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 9 & 1 \\\\ 0 & 9 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 0 \\\\ 9 & 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 0,
+    "hint": "A^m = \\begin{pmatrix} 1 & m \\\\ 0 & 1 \\end{pmatrix} を利用しよう。",
+    "explanation": "右上成分が 9 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 155,
+    "chapter": 10,
+    "title": "第10章-7：2次行列式の計算 (7)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 3 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "6",
+      "18",
+      "-6",
+      "8"
+    ],
+    "correctIndex": 0,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(3) - 6 = 6。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 156,
+    "chapter": 10,
+    "title": "第10章-8：2次行列式の計算 (8)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 4 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "22",
+      "-4",
+      "-10",
+      "10"
+    ],
+    "correctIndex": 3,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(4) - 6 = 10。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 157,
+    "chapter": 10,
+    "title": "第10章-9：2次行列式の計算 (9)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 5 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "-2",
+      "-14",
+      "14",
+      "26"
+    ],
+    "correctIndex": 2,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(5) - 6 = 14。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 158,
+    "chapter": 10,
+    "title": "第10章-10：2次行列式の計算 (10)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 6 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "-18",
+      "18",
+      "30",
+      "0"
+    ],
+    "correctIndex": 1,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(6) - 6 = 18。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 159,
+    "chapter": 10,
+    "title": "第10章-11：2次行列式の計算 (11)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 7 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "22",
+      "34",
+      "2",
+      "-22"
+    ],
+    "correctIndex": 0,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(7) - 6 = 22。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 160,
+    "chapter": 10,
+    "title": "第10章-12：2次行列式の計算 (12)",
+    "field": "第10章 行列式",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\det \\begin{pmatrix} 8 & 2 \\\\ 3 & 4 \\end{pmatrix} の値を求めよ。",
+    "choices": [
+      "38",
+      "4",
+      "-26",
+      "26"
+    ],
+    "correctIndex": 3,
+    "hint": "ad - bc を計算しよう。",
+    "explanation": "4(8) - 6 = 26。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 161,
+    "chapter": 11,
+    "title": "第11章-7：ベクトルの1次従属条件 (7)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "2",
+      "0",
+      "8",
+      "4"
+    ],
+    "correctIndex": 3,
+    "hint": "2k - 4(2) = 0 を解こう。",
+    "explanation": "k = 4 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 162,
+    "chapter": 11,
+    "title": "第11章-8：ベクトルの1次従属条件 (8)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "5",
+      "0",
+      "6",
+      "3"
+    ],
+    "correctIndex": 2,
+    "hint": "2k - 4(3) = 0 を解こう。",
+    "explanation": "k = 6 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 163,
+    "chapter": 11,
+    "title": "第11章-9：ベクトルの1次従属条件 (9)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "0",
+      "8",
+      "4",
+      "6"
+    ],
+    "correctIndex": 1,
+    "hint": "2k - 4(4) = 0 を解こう。",
+    "explanation": "k = 8 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 164,
+    "chapter": 11,
+    "title": "第11章-10：ベクトルの1次従属条件 (10)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "10",
+      "5",
+      "7",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "2k - 4(5) = 0 を解こう。",
+    "explanation": "k = 10 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 165,
+    "chapter": 11,
+    "title": "第11章-11：ベクトルの1次従属条件 (11)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "6",
+      "8",
+      "0",
+      "12"
+    ],
+    "correctIndex": 3,
+    "hint": "2k - 4(6) = 0 を解こう。",
+    "explanation": "k = 12 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 166,
+    "chapter": 11,
+    "title": "第11章-12：ベクトルの1次従属条件 (12)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\begin{pmatrix} 2 \\\\ 7 \\end{pmatrix} と \\begin{pmatrix} 4 \\\\ k \\end{pmatrix} が1次従属となる k を求めよ。",
+    "choices": [
+      "9",
+      "0",
+      "14",
+      "7"
+    ],
+    "correctIndex": 2,
+    "hint": "2k - 4(7) = 0 を解こう。",
+    "explanation": "k = 14 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 167,
+    "chapter": 12,
+    "title": "第12章-7：固有ベクトルの計算 (7)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 4 & 1 \\\\ 0 & 2 \\end{pmatrix} の固有値 \\lambda = 4 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "(A - (4)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 168,
+    "chapter": 12,
+    "title": "第12章-8：固有ベクトルの計算 (8)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 5 & 1 \\\\ 0 & 3 \\end{pmatrix} の固有値 \\lambda = 5 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "(A - (5)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 169,
+    "chapter": 12,
+    "title": "第12章-9：固有ベクトルの計算 (9)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 6 & 1 \\\\ 0 & 4 \\end{pmatrix} の固有値 \\lambda = 6 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 0,
+    "hint": "(A - (6)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 170,
+    "chapter": 12,
+    "title": "第12章-10：固有ベクトルの計算 (10)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 7 & 1 \\\\ 0 & 5 \\end{pmatrix} の固有値 \\lambda = 7 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}"
+    ],
+    "correctIndex": 3,
+    "hint": "(A - (7)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 171,
+    "chapter": 12,
+    "title": "第12章-11：固有ベクトルの計算 (11)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 8 & 1 \\\\ 0 & 6 \\end{pmatrix} の固有値 \\lambda = 8 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "(A - (8)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 172,
+    "chapter": 12,
+    "title": "第12章-12：固有ベクトルの計算 (12)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 9 & 1 \\\\ 0 & 7 \\end{pmatrix} の固有値 \\lambda = 9 に属する固有ベクトルを選べ。",
+    "choices": [
+      "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}",
+      "\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "(A - (9)E)\\mathbf{x} = \\mathbf{0} を解こう。",
+    "explanation": "y = 0 より \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 173,
+    "chapter": 13,
+    "title": "第13章-7：ベクトルの直交条件 (7)",
+    "field": "第13章 内積",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix} と \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix} が直交する k を求めよ。",
+    "choices": [
+      "9",
+      "4",
+      "0",
+      "8"
+    ],
+    "correctIndex": 1,
+    "hint": "内積 2 + 2 - k = 0 を解こう。",
+    "explanation": "k = 4 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 174,
+    "chapter": 13,
+    "title": "第13章-8：ベクトルの直交条件 (8)",
+    "field": "第13章 内積",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 3 \\\\ -1 \\end{pmatrix} と \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix} が直交する k を求めよ。",
+    "choices": [
+      "5",
+      "-1",
+      "1",
+      "6"
+    ],
+    "correctIndex": 0,
+    "hint": "内積 2 + 3 - k = 0 を解こう。",
+    "explanation": "k = 5 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 175,
+    "chapter": 13,
+    "title": "第13章-9：ベクトルの直交条件 (9)",
+    "field": "第13章 内積",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 4 \\\\ -1 \\end{pmatrix} と \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix} が直交する k を求めよ。",
+    "choices": [
+      "-2",
+      "2",
+      "8",
+      "6"
+    ],
+    "correctIndex": 3,
+    "hint": "内積 2 + 4 - k = 0 を解こう。",
+    "explanation": "k = 6 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 176,
+    "chapter": 13,
+    "title": "第13章-10：ベクトルの直交条件 (10)",
+    "field": "第13章 内積",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 5 \\\\ -1 \\end{pmatrix} と \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix} が直交する k を求めよ。",
+    "choices": [
+      "3",
+      "10",
+      "7",
+      "-3"
+    ],
+    "correctIndex": 2,
+    "hint": "内積 2 + 5 - k = 0 を解こう。",
+    "explanation": "k = 7 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 177,
+    "chapter": 13,
+    "title": "第13章-11：ベクトルの直交条件 (11)",
+    "field": "第13章 内積",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 6 \\\\ -1 \\end{pmatrix} と \\mathbf{v} = \\begin{pmatrix} 2 \\\\ 1 \\\\ k \\end{pmatrix} が直交する k を求めよ。",
+    "choices": [
+      "12",
+      "8",
+      "-4",
+      "4"
+    ],
+    "correctIndex": 1,
+    "hint": "内積 2 + 6 - k = 0 を解こう。",
+    "explanation": "k = 8 となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 178,
+    "chapter": 14,
+    "title": "第14章-7：ポアソン分布の2次モーメント (7)",
+    "field": "第14章 確率",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "パラメータ \\lambda = 2 のポアソン分布に従う X の E[X^2] を求めよ。",
+    "choices": [
+      "8",
+      "6",
+      "4",
+      "3"
+    ],
+    "correctIndex": 1,
+    "hint": "E[X^2] = V(X) + (E[X])^2 = \\lambda + \\lambda^2 を使おう。",
+    "explanation": "2 + 2^2 = 6。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 179,
+    "chapter": 14,
+    "title": "第14章-8：ポアソン分布の2次モーメント (8)",
+    "field": "第14章 確率",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "パラメータ \\lambda = 3 のポアソン分布に従う X の E[X^2] を求めよ。",
+    "choices": [
+      "12",
+      "9",
+      "6",
+      "4"
+    ],
+    "correctIndex": 0,
+    "hint": "E[X^2] = V(X) + (E[X])^2 = \\lambda + \\lambda^2 を使おう。",
+    "explanation": "3 + 3^2 = 12。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 180,
+    "chapter": 14,
+    "title": "第14章-9：ポアソン分布の2次モーメント (9)",
+    "field": "第14章 確率",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "パラメータ \\lambda = 4 のポアソン分布に従う X の E[X^2] を求めよ。",
+    "choices": [
+      "16",
+      "8",
+      "5",
+      "20"
+    ],
+    "correctIndex": 3,
+    "hint": "E[X^2] = V(X) + (E[X])^2 = \\lambda + \\lambda^2 を使おう。",
+    "explanation": "4 + 4^2 = 20。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 181,
+    "chapter": 14,
+    "title": "第14章-10：ポアソン分布の2次モーメント (10)",
+    "field": "第14章 確率",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "パラメータ \\lambda = 5 のポアソン分布に従う X の E[X^2] を求めよ。",
+    "choices": [
+      "10",
+      "6",
+      "30",
+      "25"
+    ],
+    "correctIndex": 2,
+    "hint": "E[X^2] = V(X) + (E[X])^2 = \\lambda + \\lambda^2 を使おう。",
+    "explanation": "5 + 5^2 = 30。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 182,
+    "chapter": 14,
+    "title": "第14章-11：ポアソン分布の2次モーメント (11)",
+    "field": "第14章 確率",
+    "difficulty": "ADVANCED",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "パラメータ \\lambda = 6 のポアソン分布に従う X の E[X^2] を求めよ。",
+    "choices": [
+      "7",
+      "42",
+      "36",
+      "12"
+    ],
+    "correctIndex": 1,
+    "hint": "E[X^2] = V(X) + (E[X])^2 = \\lambda + \\lambda^2 を使おう。",
+    "explanation": "6 + 6^2 = 42。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 201,
+    "chapter": 1,
+    "title": "第1章-13：ライプニッツの公式 (13)",
+    "field": "第1章 微分法",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "関数 f(x) = x e^{4x} の第 4 次導関数 f^{(4)}(x) を求めよ。",
+    "choices": [
+      "256x e^{4x}",
+      "8",
+      "9",
+      "(256x + 256)e^{4x}"
+    ],
+    "correctIndex": 3,
+    "hint": "(uv)^{(4)} = u^{(4)}v + 4u^{(3)}v' + \\cdots を使おう。",
+    "explanation": "f^{(4)}(x) = (256x + 256)e^{4x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 202,
+    "chapter": 1,
+    "title": "第1章-14：ライプニッツの公式 (14)",
+    "field": "第1章 微分法",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "関数 f(x) = x e^{5x} の第 5 次導関数 f^{(5)}(x) を求めよ。",
+    "choices": [
+      "8",
+      "9",
+      "(3125x + 3125)e^{5x}",
+      "3125x e^{5x}"
+    ],
+    "correctIndex": 2,
+    "hint": "(uv)^{(5)} = u^{(5)}v + 5u^{(4)}v' + \\cdots を使おう。",
+    "explanation": "f^{(5)}(x) = (3125x + 3125)e^{5x} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 203,
+    "chapter": 1,
+    "title": "第1章-15：逆三角関数の微分 (15)",
+    "field": "第1章 微分法",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "関数 y = \\arctan\\left(\\frac{x}{3}\\right) の導関数 \\frac{dy}{dx} を求めよ。",
+    "choices": [
+      "\\frac{1}{x^2 + 3}",
+      "\\frac{3}{x^2 + 9}",
+      "\\frac{1}{x^2 + 9}",
+      "\\frac{3}{\\sqrt{9 - x^2}}"
+    ],
+    "correctIndex": 1,
+    "hint": "(\\arctan u)' = \\frac{u'}{1 + u^2} を使おう。",
+    "explanation": "\\frac{dy}{dx} = \\frac{3}{x^2 + 9} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 204,
+    "chapter": 1,
+    "title": "第1章-16：逆三角関数の微分 (16)",
+    "field": "第1章 微分法",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "関数 y = \\arctan\\left(\\frac{x}{4}\\right) の導関数 \\frac{dy}{dx} を求めよ。",
+    "choices": [
+      "\\frac{4}{x^2 + 16}",
+      "\\frac{1}{x^2 + 16}",
+      "\\frac{4}{\\sqrt{16 - x^2}}",
+      "\\frac{1}{x^2 + 4}"
+    ],
+    "correctIndex": 0,
+    "hint": "(\\arctan u)' = \\frac{u'}{1 + u^2} を使おう。",
+    "explanation": "\\frac{dy}{dx} = \\frac{4}{x^2 + 16} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 205,
+    "chapter": 1,
+    "title": "第1章-17：逆三角関数の微分 (17)",
+    "field": "第1章 微分法",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "関数 y = \\arctan\\left(\\frac{x}{5}\\right) の導関数 \\frac{dy}{dx} を求めよ。",
+    "choices": [
+      "\\frac{1}{x^2 + 25}",
+      "\\frac{5}{\\sqrt{25 - x^2}}",
+      "\\frac{1}{x^2 + 5}",
+      "\\frac{5}{x^2 + 25}"
+    ],
+    "correctIndex": 3,
+    "hint": "(\\arctan u)' = \\frac{u'}{1 + u^2} を使おう。",
+    "explanation": "\\frac{dy}{dx} = \\frac{5}{x^2 + 25} である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 206,
+    "chapter": 2,
+    "title": "第2章-13：無理関数の置換積分 (13)",
+    "field": "第2章 不定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{x}{\\sqrt{x^2 + 9}} \\, dx",
+    "choices": [
+      "\\frac{1}{2}\\sqrt{x^2 + 9} + C",
+      "\\log(x + \\sqrt{x^2 + 9}) + C",
+      "\\sqrt{x^2 + 9} + C",
+      "2\\sqrt{x^2 + 9} + C"
+    ],
+    "correctIndex": 2,
+    "hint": "t = x^2 + 9 と置換しよう。",
+    "explanation": "\\sqrt{x^2 + 9} + C である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 207,
+    "chapter": 2,
+    "title": "第2章-14：無理関数の置換積分 (14)",
+    "field": "第2章 不定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{x}{\\sqrt{x^2 + 16}} \\, dx",
+    "choices": [
+      "\\log(x + \\sqrt{x^2 + 16}) + C",
+      "\\sqrt{x^2 + 16} + C",
+      "2\\sqrt{x^2 + 16} + C",
+      "\\frac{1}{2}\\sqrt{x^2 + 16} + C"
+    ],
+    "correctIndex": 1,
+    "hint": "t = x^2 + 16 と置換しよう。",
+    "explanation": "\\sqrt{x^2 + 16} + C である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 208,
+    "chapter": 2,
+    "title": "第2章-15：無理関数の置換積分 (15)",
+    "field": "第2章 不定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{x}{\\sqrt{x^2 + 25}} \\, dx",
+    "choices": [
+      "\\sqrt{x^2 + 25} + C",
+      "2\\sqrt{x^2 + 25} + C",
+      "\\frac{1}{2}\\sqrt{x^2 + 25} + C",
+      "\\log(x + \\sqrt{x^2 + 25}) + C"
+    ],
+    "correctIndex": 0,
+    "hint": "t = x^2 + 25 と置換しよう。",
+    "explanation": "\\sqrt{x^2 + 25} + C である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 209,
+    "chapter": 2,
+    "title": "第2章-16：無理関数の置換積分 (16)",
+    "field": "第2章 不定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{x}{\\sqrt{x^2 + 36}} \\, dx",
+    "choices": [
+      "2\\sqrt{x^2 + 36} + C",
+      "\\frac{1}{2}\\sqrt{x^2 + 36} + C",
+      "\\log(x + \\sqrt{x^2 + 36}) + C",
+      "\\sqrt{x^2 + 36} + C"
+    ],
+    "correctIndex": 3,
+    "hint": "t = x^2 + 36 と置換しよう。",
+    "explanation": "\\sqrt{x^2 + 36} + C である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 210,
+    "chapter": 2,
+    "title": "第2章-17：無理関数の置換積分 (17)",
+    "field": "第2章 不定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の不定積分を求めよ（C は積分定数）。\n\\int \\frac{x}{\\sqrt{x^2 + 49}} \\, dx",
+    "choices": [
+      "\\frac{1}{2}\\sqrt{x^2 + 49} + C",
+      "\\log(x + \\sqrt{x^2 + 49}) + C",
+      "\\sqrt{x^2 + 49} + C",
+      "2\\sqrt{x^2 + 49} + C"
+    ],
+    "correctIndex": 2,
+    "hint": "t = x^2 + 49 と置換しよう。",
+    "explanation": "\\sqrt{x^2 + 49} + C である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 211,
+    "chapter": 3,
+    "title": "第3章-13：ウォリス積分 (13)",
+    "field": "第3章 定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{\\pi/2} \\sin^{2} x \\, dx",
+    "choices": [
+      "\\frac{1}{3}",
+      "\\frac{\\pi}{4}",
+      "\\frac{\\pi}{3}",
+      "\\frac{1}{2}"
+    ],
+    "correctIndex": 1,
+    "hint": "ウォリス積分の漸化式 I_n = \\frac{n - 1}{n} I_{n - 2} を使おう。",
+    "explanation": "I_{2} = \\frac{\\pi}{4} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 212,
+    "chapter": 3,
+    "title": "第3章-14：ウォリス積分 (14)",
+    "field": "第3章 定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{\\pi/2} \\sin^{3} x \\, dx",
+    "choices": [
+      "\\frac{2}{3}",
+      "\\frac{\\pi}{4}",
+      "\\frac{1}{3}",
+      "\\frac{2}{4}"
+    ],
+    "correctIndex": 0,
+    "hint": "ウォリス積分の漸化式 I_n = \\frac{n - 1}{n} I_{n - 2} を使おう。",
+    "explanation": "I_{3} = \\frac{2}{3} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 213,
+    "chapter": 3,
+    "title": "第3章-15：ウォリス積分 (15)",
+    "field": "第3章 定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{\\pi/2} \\sin^{4} x \\, dx",
+    "choices": [
+      "\\frac{\\pi}{5}",
+      "\\frac{1}{4}",
+      "\\frac{3}{5}",
+      "\\frac{3\\pi}{16}"
+    ],
+    "correctIndex": 3,
+    "hint": "ウォリス積分の漸化式 I_n = \\frac{n - 1}{n} I_{n - 2} を使おう。",
+    "explanation": "I_{4} = \\frac{3\\pi}{16} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 214,
+    "chapter": 3,
+    "title": "第3章-16：ウォリス積分 (16)",
+    "field": "第3章 定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{\\pi/2} \\sin^{5} x \\, dx",
+    "choices": [
+      "\\frac{1}{5}",
+      "\\frac{4}{6}",
+      "\\frac{8}{15}",
+      "\\frac{\\pi}{6}"
+    ],
+    "correctIndex": 2,
+    "hint": "ウォリス積分の漸化式 I_n = \\frac{n - 1}{n} I_{n - 2} を使おう。",
+    "explanation": "I_{5} = \\frac{8}{15} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 215,
+    "chapter": 3,
+    "title": "第3章-17：ウォリス積分 (17)",
+    "field": "第3章 定積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "次の定積分の値を求めよ。\n\\int_{0}^{\\pi/2} \\sin^{6} x \\, dx",
+    "choices": [
+      "\\frac{5}{7}",
+      "\\frac{5\\pi}{32}",
+      "\\frac{\\pi}{7}",
+      "\\frac{1}{6}"
+    ],
+    "correctIndex": 1,
+    "hint": "ウォリス積分の漸化式 I_n = \\frac{n - 1}{n} I_{n - 2} を使おう。",
+    "explanation": "I_{6} = \\frac{5\\pi}{32} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 216,
+    "chapter": 4,
+    "title": "第4章-13：2曲線で囲まれた面積 (13)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "放物線 y = x^2 と直線 y = 2x で囲まれた図形の面積 S を求めよ。",
+    "choices": [
+      "\\frac{4}{3}",
+      "2",
+      "\\frac{8}{3}",
+      "\\frac{2}{3}"
+    ],
+    "correctIndex": 0,
+    "hint": "1/6 公式 \\frac{1}{6}(2 - 0)^3 が使える。",
+    "explanation": "S = \\frac{2^3}{6} = \\frac{4}{3}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 217,
+    "chapter": 4,
+    "title": "第4章-14：2曲線で囲まれた面積 (14)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "放物線 y = x^2 と直線 y = 3x で囲まれた図形の面積 S を求めよ。",
+    "choices": [
+      "9",
+      "\\frac{9}{4}",
+      "8",
+      "\\frac{9}{2}"
+    ],
+    "correctIndex": 3,
+    "hint": "1/6 公式 \\frac{1}{6}(3 - 0)^3 が使える。",
+    "explanation": "S = \\frac{3^3}{6} = \\frac{9}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 218,
+    "chapter": 4,
+    "title": "第4章-15：2曲線で囲まれた面積 (15)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "放物線 y = x^2 と直線 y = 4x で囲まれた図形の面積 S を求めよ。",
+    "choices": [
+      "\\frac{64}{3}",
+      "\\frac{16}{3}",
+      "\\frac{32}{3}",
+      "8"
+    ],
+    "correctIndex": 2,
+    "hint": "1/6 公式 \\frac{1}{6}(4 - 0)^3 が使える。",
+    "explanation": "S = \\frac{4^3}{6} = \\frac{32}{3}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 219,
+    "chapter": 4,
+    "title": "第4章-16：2曲線で囲まれた面積 (16)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "放物線 y = x^2 と直線 y = 5x で囲まれた図形の面積 S を求めよ。",
+    "choices": [
+      "\\frac{125}{12}",
+      "\\frac{125}{6}",
+      "\\frac{25}{2}",
+      "\\frac{125}{3}"
+    ],
+    "correctIndex": 1,
+    "hint": "1/6 公式 \\frac{1}{6}(5 - 0)^3 が使える。",
+    "explanation": "S = \\frac{5^3}{6} = \\frac{125}{6}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 220,
+    "chapter": 4,
+    "title": "第4章-17：2曲線で囲まれた面積 (17)",
+    "field": "第4章 定積分の応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "放物線 y = x^2 と直線 y = 6x で囲まれた図形の面積 S を求めよ。",
+    "choices": [
+      "36",
+      "18",
+      "72",
+      "8"
+    ],
+    "correctIndex": 0,
+    "hint": "1/6 公式 \\frac{1}{6}(6 - 0)^3 が使える。",
+    "explanation": "S = \\frac{6^3}{6} = 36。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 221,
+    "chapter": 5,
+    "title": "第5章-13：p-級数の収束判定 (13)",
+    "field": "第5章 級数",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "無限級数 \\sum_{n=1}^{\\infty} \\frac{1}{n^{2/3}} の収束・発散として正しいものを選べ。",
+    "choices": [
+      "p = 2/3 \\le 1 より収束する",
+      "一般項が0に行くため常に収束する",
+      "条件収束する",
+      "p = 2/3 \\le 1 より発散する"
+    ],
+    "correctIndex": 3,
+    "hint": "p-級数は p > 1 で収束、p \\le 1 で発散する。",
+    "explanation": "p = 2/3 のため発散する。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 222,
+    "chapter": 5,
+    "title": "第5章-14：p-級数の収束判定 (14)",
+    "field": "第5章 級数",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "無限級数 \\sum_{n=1}^{\\infty} \\frac{1}{n^{3/3}} の収束・発散として正しいものを選べ。",
+    "choices": [
+      "一般項が0に行くため常に収束する",
+      "条件収束する",
+      "p = 3/3 \\le 1 より発散する",
+      "p = 3/3 \\le 1 より収束する"
+    ],
+    "correctIndex": 2,
+    "hint": "p-級数は p > 1 で収束、p \\le 1 で発散する。",
+    "explanation": "p = 3/3 のため発散する。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 223,
+    "chapter": 5,
+    "title": "第5章-15：p-級数の収束判定 (15)",
+    "field": "第5章 級数",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "無限級数 \\sum_{n=1}^{\\infty} \\frac{1}{n^{4/3}} の収束・発散として正しいものを選べ。",
+    "choices": [
+      "条件収束する",
+      "p = 4/3 > 1 より収束する",
+      "p = 4/3 > 1 より発散する",
+      "一般項が0に行くため常に収束する"
+    ],
+    "correctIndex": 1,
+    "hint": "p-級数は p > 1 で収束、p \\le 1 で発散する。",
+    "explanation": "p = 4/3 のため収束する。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 224,
+    "chapter": 5,
+    "title": "第5章-16：p-級数の収束判定 (16)",
+    "field": "第5章 級数",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "無限級数 \\sum_{n=1}^{\\infty} \\frac{1}{n^{5/3}} の収束・発散として正しいものを選べ。",
+    "choices": [
+      "p = 5/3 > 1 より収束する",
+      "p = 5/3 > 1 より発散する",
+      "一般項が0に行くため常に収束する",
+      "条件収束する"
+    ],
+    "correctIndex": 0,
+    "hint": "p-級数は p > 1 で収束、p \\le 1 で発散する。",
+    "explanation": "p = 5/3 のため収束する。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 225,
+    "chapter": 5,
+    "title": "第5章-17：p-級数の収束判定 (17)",
+    "field": "第5章 級数",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "無限級数 \\sum_{n=1}^{\\infty} \\frac{1}{n^{6/3}} の収束・発散として正しいものを選べ。",
+    "choices": [
+      "p = 6/3 > 1 より発散する",
+      "一般項が0に行くため常に収束する",
+      "条件収束する",
+      "p = 6/3 > 1 より収束する"
+    ],
+    "correctIndex": 3,
+    "hint": "p-級数は p > 1 で収束、p \\le 1 で発散する。",
+    "explanation": "p = 6/3 のため収束する。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 226,
+    "chapter": 6,
+    "title": "第6章-13：2変数関数の極値判定 (13)",
+    "field": "第6章 偏微分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "f(x, y) = x^2 + 2xy + y^2 の原点 (0, 0) におけるヘッシアン H = f_{xx}f_{yy} - (f_{xy})^2 の値を求めよ。",
+    "choices": [
+      "9",
+      "10",
+      "0",
+      "8"
+    ],
+    "correctIndex": 2,
+    "hint": "f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=2 を代入しよう。",
+    "explanation": "H = 2\\cdot 2 - 2^2 = 0。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 227,
+    "chapter": 6,
+    "title": "第6章-14：2変数関数の極値判定 (14)",
+    "field": "第6章 偏微分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "f(x, y) = x^2 + 3xy + y^2 の原点 (0, 0) におけるヘッシアン H = f_{xx}f_{yy} - (f_{xy})^2 の値を求めよ。",
+    "choices": [
+      "5",
+      "-5",
+      "13",
+      "-1"
+    ],
+    "correctIndex": 1,
+    "hint": "f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=3 を代入しよう。",
+    "explanation": "H = 2\\cdot 2 - 3^2 = -5。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 228,
+    "chapter": 6,
+    "title": "第6章-15：2変数関数の極値判定 (15)",
+    "field": "第6章 偏微分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "f(x, y) = x^2 + 4xy + y^2 の原点 (0, 0) におけるヘッシアン H = f_{xx}f_{yy} - (f_{xy})^2 の値を求めよ。",
+    "choices": [
+      "-12",
+      "20",
+      "-2",
+      "12"
+    ],
+    "correctIndex": 0,
+    "hint": "f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=4 を代入しよう。",
+    "explanation": "H = 2\\cdot 2 - 4^2 = -12。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 229,
+    "chapter": 6,
+    "title": "第6章-16：2変数関数の極値判定 (16)",
+    "field": "第6章 偏微分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "f(x, y) = x^2 + 5xy + y^2 の原点 (0, 0) におけるヘッシアン H = f_{xx}f_{yy} - (f_{xy})^2 の値を求めよ。",
+    "choices": [
+      "29",
+      "-3",
+      "21",
+      "-21"
+    ],
+    "correctIndex": 3,
+    "hint": "f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=5 を代入しよう。",
+    "explanation": "H = 2\\cdot 2 - 5^2 = -21。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 230,
+    "chapter": 6,
+    "title": "第6章-17：2変数関数の極値判定 (17)",
+    "field": "第6章 偏微分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "f(x, y) = x^2 + 6xy + y^2 の原点 (0, 0) におけるヘッシアン H = f_{xx}f_{yy} - (f_{xy})^2 の値を求めよ。",
+    "choices": [
+      "-4",
+      "32",
+      "-32",
+      "40"
+    ],
+    "correctIndex": 2,
+    "hint": "f_{xx}=2,\\ f_{yy}=2,\\ f_{xy}=6 を代入しよう。",
+    "explanation": "H = 2\\cdot 2 - 6^2 = -32。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 231,
+    "chapter": 7,
+    "title": "第7章-13：積分順序の交換 (13)",
+    "field": "第7章 重積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "累次積分 \\int_{0}^{2} \\left(\\int_{y}^{2} e^{x^2} dx\\right) dy の値を求めよ。",
+    "choices": [
+      "2e^{4}",
+      "\\frac{e^{4} - 1}{2}",
+      "e^{4} - 1",
+      "\\frac{e^{2} - 1}{2}"
+    ],
+    "correctIndex": 1,
+    "hint": "0 \\le y \\le x \\le 2 として積分順序を交換しよう。",
+    "explanation": "\\int_{0}^{2} x e^{x^2} dx = \\frac{e^{4} - 1}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 232,
+    "chapter": 7,
+    "title": "第7章-14：積分順序の交換 (14)",
+    "field": "第7章 重積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "累次積分 \\int_{0}^{3} \\left(\\int_{y}^{3} e^{x^2} dx\\right) dy の値を求めよ。",
+    "choices": [
+      "\\frac{e^{9} - 1}{2}",
+      "e^{9} - 1",
+      "\\frac{e^{3} - 1}{2}",
+      "3e^{9}"
+    ],
+    "correctIndex": 0,
+    "hint": "0 \\le y \\le x \\le 3 として積分順序を交換しよう。",
+    "explanation": "\\int_{0}^{3} x e^{x^2} dx = \\frac{e^{9} - 1}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 233,
+    "chapter": 7,
+    "title": "第7章-15：積分順序の交換 (15)",
+    "field": "第7章 重積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "累次積分 \\int_{0}^{4} \\left(\\int_{y}^{4} e^{x^2} dx\\right) dy の値を求めよ。",
+    "choices": [
+      "e^{16} - 1",
+      "\\frac{e^{4} - 1}{2}",
+      "4e^{16}",
+      "\\frac{e^{16} - 1}{2}"
+    ],
+    "correctIndex": 3,
+    "hint": "0 \\le y \\le x \\le 4 として積分順序を交換しよう。",
+    "explanation": "\\int_{0}^{4} x e^{x^2} dx = \\frac{e^{16} - 1}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 234,
+    "chapter": 7,
+    "title": "第7章-16：積分順序の交換 (16)",
+    "field": "第7章 重積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "累次積分 \\int_{0}^{5} \\left(\\int_{y}^{5} e^{x^2} dx\\right) dy の値を求めよ。",
+    "choices": [
+      "\\frac{e^{5} - 1}{2}",
+      "5e^{25}",
+      "\\frac{e^{25} - 1}{2}",
+      "e^{25} - 1"
+    ],
+    "correctIndex": 2,
+    "hint": "0 \\le y \\le x \\le 5 として積分順序を交換しよう。",
+    "explanation": "\\int_{0}^{5} x e^{x^2} dx = \\frac{e^{25} - 1}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 235,
+    "chapter": 7,
+    "title": "第7章-17：積分順序の交換 (17)",
+    "field": "第7章 重積分",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "累次積分 \\int_{0}^{6} \\left(\\int_{y}^{6} e^{x^2} dx\\right) dy の値を求めよ。",
+    "choices": [
+      "6e^{36}",
+      "\\frac{e^{36} - 1}{2}",
+      "e^{36} - 1",
+      "\\frac{e^{6} - 1}{2}"
+    ],
+    "correctIndex": 1,
+    "hint": "0 \\le y \\le x \\le 6 として積分順序を交換しよう。",
+    "explanation": "\\int_{0}^{6} x e^{x^2} dx = \\frac{e^{36} - 1}{2}。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 236,
+    "chapter": 8,
+    "title": "第8章-13：単振動の微分方程式 (13)",
+    "field": "第8章 微分方程式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "y'' + 4y = 0,\\ y(0) = 2,\\ y'(0) = 0 の解を求めよ。",
+    "choices": [
+      "y = 2\\cos(2x)",
+      "y = 2\\sin(2x)",
+      "y = 2e^{-2x}",
+      "y = \\cos(2x) + \\sin(2x)"
+    ],
+    "correctIndex": 0,
+    "hint": "y = C_1\\cos(2x) + C_2\\sin(2x) に初期条件を代入しよう。",
+    "explanation": "y = 2\\cos(2x) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 237,
+    "chapter": 8,
+    "title": "第8章-14：単振動の微分方程式 (14)",
+    "field": "第8章 微分方程式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "y'' + 9y = 0,\\ y(0) = 2,\\ y'(0) = 0 の解を求めよ。",
+    "choices": [
+      "y = 2\\sin(3x)",
+      "y = 2e^{-3x}",
+      "y = \\cos(3x) + \\sin(3x)",
+      "y = 2\\cos(3x)"
+    ],
+    "correctIndex": 3,
+    "hint": "y = C_1\\cos(3x) + C_2\\sin(3x) に初期条件を代入しよう。",
+    "explanation": "y = 2\\cos(3x) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 238,
+    "chapter": 8,
+    "title": "第8章-15：単振動の微分方程式 (15)",
+    "field": "第8章 微分方程式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "y'' + 16y = 0,\\ y(0) = 2,\\ y'(0) = 0 の解を求めよ。",
+    "choices": [
+      "y = 2e^{-4x}",
+      "y = \\cos(4x) + \\sin(4x)",
+      "y = 2\\cos(4x)",
+      "y = 2\\sin(4x)"
+    ],
+    "correctIndex": 2,
+    "hint": "y = C_1\\cos(4x) + C_2\\sin(4x) に初期条件を代入しよう。",
+    "explanation": "y = 2\\cos(4x) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 239,
+    "chapter": 8,
+    "title": "第8章-16：単振動の微分方程式 (16)",
+    "field": "第8章 微分方程式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "y'' + 25y = 0,\\ y(0) = 2,\\ y'(0) = 0 の解を求めよ。",
+    "choices": [
+      "y = \\cos(5x) + \\sin(5x)",
+      "y = 2\\cos(5x)",
+      "y = 2\\sin(5x)",
+      "y = 2e^{-5x}"
+    ],
+    "correctIndex": 1,
+    "hint": "y = C_1\\cos(5x) + C_2\\sin(5x) に初期条件を代入しよう。",
+    "explanation": "y = 2\\cos(5x) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 240,
+    "chapter": 8,
+    "title": "第8章-17：単振動の微分方程式 (17)",
+    "field": "第8章 微分方程式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "y'' + 36y = 0,\\ y(0) = 2,\\ y'(0) = 0 の解を求めよ。",
+    "choices": [
+      "y = 2\\cos(6x)",
+      "y = 2\\sin(6x)",
+      "y = 2e^{-6x}",
+      "y = \\cos(6x) + \\sin(6x)"
+    ],
+    "correctIndex": 0,
+    "hint": "y = C_1\\cos(6x) + C_2\\sin(6x) に初期条件を代入しよう。",
+    "explanation": "y = 2\\cos(6x) となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 241,
+    "chapter": 9,
+    "title": "第9章-13：行列の階数（ランク） (13)",
+    "field": "第9章 行列",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "B = \\begin{pmatrix} 1 & 2 & 2 \\\\ 2 & 4 & 4 \\\\ 0 & 1 & 3 \\end{pmatrix} の階数 \\mathrm{rank}(B) を求めよ。",
+    "choices": [
+      "3",
+      "1",
+      "0",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "第2行が第1行の2倍になっている点に注目しよう。",
+    "explanation": "\\mathrm{rank}(B) = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 242,
+    "chapter": 9,
+    "title": "第9章-14：行列の階数（ランク） (14)",
+    "field": "第9章 行列",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "B = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 0 & 1 & 3 \\end{pmatrix} の階数 \\mathrm{rank}(B) を求めよ。",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "correctIndex": 2,
+    "hint": "第2行が第1行の2倍になっている点に注目しよう。",
+    "explanation": "\\mathrm{rank}(B) = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 243,
+    "chapter": 9,
+    "title": "第9章-15：行列の階数（ランク） (15)",
+    "field": "第9章 行列",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "B = \\begin{pmatrix} 1 & 2 & 4 \\\\ 2 & 4 & 8 \\\\ 0 & 1 & 3 \\end{pmatrix} の階数 \\mathrm{rank}(B) を求めよ。",
+    "choices": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "correctIndex": 1,
+    "hint": "第2行が第1行の2倍になっている点に注目しよう。",
+    "explanation": "\\mathrm{rank}(B) = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 244,
+    "chapter": 9,
+    "title": "第9章-16：行列の階数（ランク） (16)",
+    "field": "第9章 行列",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "B = \\begin{pmatrix} 1 & 2 & 5 \\\\ 2 & 4 & 10 \\\\ 0 & 1 & 3 \\end{pmatrix} の階数 \\mathrm{rank}(B) を求めよ。",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "correctIndex": 0,
+    "hint": "第2行が第1行の2倍になっている点に注目しよう。",
+    "explanation": "\\mathrm{rank}(B) = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 245,
+    "chapter": 9,
+    "title": "第9章-17：行列の階数（ランク） (17)",
+    "field": "第9章 行列",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "B = \\begin{pmatrix} 1 & 2 & 6 \\\\ 2 & 4 & 12 \\\\ 0 & 1 & 3 \\end{pmatrix} の階数 \\mathrm{rank}(B) を求めよ。",
+    "choices": [
+      "3",
+      "1",
+      "0",
+      "2"
+    ],
+    "correctIndex": 3,
+    "hint": "第2行が第1行の2倍になっている点に注目しよう。",
+    "explanation": "\\mathrm{rank}(B) = 2 である。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 246,
+    "chapter": 10,
+    "title": "第10章-13：行列式のスカラー倍 (13)",
+    "field": "第10章 行列式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "3次正方行列 A で \\det(A) = 2 のとき、\\det(2A) を求めよ。",
+    "choices": [
+      "8",
+      "12",
+      "16",
+      "4"
+    ],
+    "correctIndex": 2,
+    "hint": "3次正方行列なので 2^3 倍になる。",
+    "explanation": "2^3 \\times 2 = 16。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 247,
+    "chapter": 10,
+    "title": "第10章-14：行列式のスカラー倍 (14)",
+    "field": "第10章 行列式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "3次正方行列 A で \\det(A) = 3 のとき、\\det(2A) を求めよ。",
+    "choices": [
+      "18",
+      "24",
+      "6",
+      "12"
+    ],
+    "correctIndex": 1,
+    "hint": "3次正方行列なので 2^3 倍になる。",
+    "explanation": "2^3 \\times 3 = 24。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 248,
+    "chapter": 10,
+    "title": "第10章-15：行列式のスカラー倍 (15)",
+    "field": "第10章 行列式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "3次正方行列 A で \\det(A) = 4 のとき、\\det(2A) を求めよ。",
+    "choices": [
+      "32",
+      "8",
+      "16",
+      "24"
+    ],
+    "correctIndex": 0,
+    "hint": "3次正方行列なので 2^3 倍になる。",
+    "explanation": "2^3 \\times 4 = 32。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 249,
+    "chapter": 10,
+    "title": "第10章-16：行列式のスカラー倍 (16)",
+    "field": "第10章 行列式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "3次正方行列 A で \\det(A) = 5 のとき、\\det(2A) を求めよ。",
+    "choices": [
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "correctIndex": 3,
+    "hint": "3次正方行列なので 2^3 倍になる。",
+    "explanation": "2^3 \\times 5 = 40。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 250,
+    "chapter": 10,
+    "title": "第10章-17：行列式のスカラー倍 (17)",
+    "field": "第10章 行列式",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "3次正方行列 A で \\det(A) = 6 のとき、\\det(2A) を求めよ。",
+    "choices": [
+      "24",
+      "36",
+      "48",
+      "12"
+    ],
+    "correctIndex": 2,
+    "hint": "3次正方行列なので 2^3 倍になる。",
+    "explanation": "2^3 \\times 6 = 48。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 251,
+    "chapter": 11,
+    "title": "第11章-13：線形写像の表現行列 (13)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 2x + y \\\\ 2x - 3y \\end{pmatrix} の表現行列を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 2 & 1 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & 1 \\\\ 2 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 2 & 2 \\\\ 1 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 2 \\\\ -3 & 2 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "T(\\mathbf{e}_1), T(\\mathbf{e}_2) を列に並べよう。",
+    "explanation": "\\begin{pmatrix} 2 & 1 \\\\ 2 & -3 \\end{pmatrix} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 252,
+    "chapter": 11,
+    "title": "第11章-14：線形写像の表現行列 (14)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 3x + y \\\\ 2x - 3y \\end{pmatrix} の表現行列を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 3 & 1 \\\\ 2 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 3 & 2 \\\\ 1 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 3 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 3 & 1 \\\\ -3 & 2 \\end{pmatrix}"
+    ],
+    "correctIndex": 0,
+    "hint": "T(\\mathbf{e}_1), T(\\mathbf{e}_2) を列に並べよう。",
+    "explanation": "\\begin{pmatrix} 3 & 1 \\\\ 2 & -3 \\end{pmatrix} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 253,
+    "chapter": 11,
+    "title": "第11章-15：線形写像の表現行列 (15)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 4x + y \\\\ 2x - 3y \\end{pmatrix} の表現行列を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 4 & 2 \\\\ 1 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 4 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 4 & 1 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 4 & 1 \\\\ 2 & -3 \\end{pmatrix}"
+    ],
+    "correctIndex": 3,
+    "hint": "T(\\mathbf{e}_1), T(\\mathbf{e}_2) を列に並べよう。",
+    "explanation": "\\begin{pmatrix} 4 & 1 \\\\ 2 & -3 \\end{pmatrix} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 254,
+    "chapter": 11,
+    "title": "第11章-16：線形写像の表現行列 (16)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 5x + y \\\\ 2x - 3y \\end{pmatrix} の表現行列を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 1 & 5 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 5 & 1 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 5 & 1 \\\\ 2 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 5 & 2 \\\\ 1 & -3 \\end{pmatrix}"
+    ],
+    "correctIndex": 2,
+    "hint": "T(\\mathbf{e}_1), T(\\mathbf{e}_2) を列に並べよう。",
+    "explanation": "\\begin{pmatrix} 5 & 1 \\\\ 2 & -3 \\end{pmatrix} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 255,
+    "chapter": 11,
+    "title": "第11章-17：線形写像の表現行列 (17)",
+    "field": "第11章 ベクトル空間と線形写像",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 6x + y \\\\ 2x - 3y \\end{pmatrix} の表現行列を求めよ。",
+    "choices": [
+      "\\begin{pmatrix} 6 & 1 \\\\ -3 & 2 \\end{pmatrix}",
+      "\\begin{pmatrix} 6 & 1 \\\\ 2 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 6 & 2 \\\\ 1 & -3 \\end{pmatrix}",
+      "\\begin{pmatrix} 1 & 6 \\\\ -3 & 2 \\end{pmatrix}"
+    ],
+    "correctIndex": 1,
+    "hint": "T(\\mathbf{e}_1), T(\\mathbf{e}_2) を列に並べよう。",
+    "explanation": "\\begin{pmatrix} 6 & 1 \\\\ 2 & -3 \\end{pmatrix} となる。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 256,
+    "chapter": 12,
+    "title": "第12章-13：ケイリー・ハミルトンの定理 (13)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 2 & 1 \\\\ 2 & 3 \\end{pmatrix} が満たすケイリー・ハミルトンの式を選べ。",
+    "choices": [
+      "A^2 - 5A + 4E = O",
+      "A^2 + 5A + 4E = O",
+      "A^2 - 5A - 4E = O",
+      "A^2 - 4A + 5E = O"
+    ],
+    "correctIndex": 0,
+    "hint": "A^2 - (a+d)A + (ad-bc)E = O を使おう。",
+    "explanation": "A^2 - 5A + 4E = O。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 257,
+    "chapter": 12,
+    "title": "第12章-14：ケイリー・ハミルトンの定理 (14)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 3 \\end{pmatrix} が満たすケイリー・ハミルトンの式を選べ。",
+    "choices": [
+      "A^2 + 6A + 7E = O",
+      "A^2 - 6A - 7E = O",
+      "A^2 - 7A + 6E = O",
+      "A^2 - 6A + 7E = O"
+    ],
+    "correctIndex": 3,
+    "hint": "A^2 - (a+d)A + (ad-bc)E = O を使おう。",
+    "explanation": "A^2 - 6A + 7E = O。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 258,
+    "chapter": 12,
+    "title": "第12章-15：ケイリー・ハミルトンの定理 (15)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix} が満たすケイリー・ハミルトンの式を選べ。",
+    "choices": [
+      "A^2 - 7A - 10E = O",
+      "A^2 - 10A + 7E = O",
+      "A^2 - 7A + 10E = O",
+      "A^2 + 7A + 10E = O"
+    ],
+    "correctIndex": 2,
+    "hint": "A^2 - (a+d)A + (ad-bc)E = O を使おう。",
+    "explanation": "A^2 - 7A + 10E = O。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 259,
+    "chapter": 12,
+    "title": "第12章-16：ケイリー・ハミルトンの定理 (16)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 5 & 1 \\\\ 2 & 3 \\end{pmatrix} が満たすケイリー・ハミルトンの式を選べ。",
+    "choices": [
+      "A^2 - 13A + 8E = O",
+      "A^2 - 8A + 13E = O",
+      "A^2 + 8A + 13E = O",
+      "A^2 - 8A - 13E = O"
+    ],
+    "correctIndex": 1,
+    "hint": "A^2 - (a+d)A + (ad-bc)E = O を使おう。",
+    "explanation": "A^2 - 8A + 13E = O。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 260,
+    "chapter": 12,
+    "title": "第12章-17：ケイリー・ハミルトンの定理 (17)",
+    "field": "第12章 固有値とその応用",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "A = \\begin{pmatrix} 6 & 1 \\\\ 2 & 3 \\end{pmatrix} が満たすケイリー・ハミルトンの式を選べ。",
+    "choices": [
+      "A^2 - 9A + 16E = O",
+      "A^2 + 9A + 16E = O",
+      "A^2 - 9A - 16E = O",
+      "A^2 - 16A + 9E = O"
+    ],
+    "correctIndex": 0,
+    "hint": "A^2 - (a+d)A + (ad-bc)E = O を使おう。",
+    "explanation": "A^2 - 9A + 16E = O。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 261,
+    "chapter": 13,
+    "title": "第13章-12：ベクトルのノルムと正規化 (12)",
+    "field": "第13章 内積",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "ベクトル \\mathbf{a} = \\begin{pmatrix} 32 \\\\ 42 \\end{pmatrix} のノルム \\|\\mathbf{a}\\| を求めよ。",
+    "choices": [
+      "10",
+      "14",
+      "50",
+      "20"
+    ],
+    "correctIndex": 0,
+    "hint": "\\sqrt{(32)^2 + (42)^2} を計算しよう。",
+    "explanation": "\\|\\mathbf{a}\\| = 5 \\times 2 = 10。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 262,
+    "chapter": 13,
+    "title": "第13章-13：ベクトルのノルムと正規化 (13)",
+    "field": "第13章 内積",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "ベクトル \\mathbf{a} = \\begin{pmatrix} 33 \\\\ 43 \\end{pmatrix} のノルム \\|\\mathbf{a}\\| を求めよ。",
+    "choices": [
+      "21",
+      "75",
+      "45",
+      "15"
+    ],
+    "correctIndex": 3,
+    "hint": "\\sqrt{(33)^2 + (43)^2} を計算しよう。",
+    "explanation": "\\|\\mathbf{a}\\| = 5 \\times 3 = 15。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 263,
+    "chapter": 13,
+    "title": "第13章-14：ベクトルのノルムと正規化 (14)",
+    "field": "第13章 内積",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "ベクトル \\mathbf{a} = \\begin{pmatrix} 34 \\\\ 44 \\end{pmatrix} のノルム \\|\\mathbf{a}\\| を求めよ。",
+    "choices": [
+      "100",
+      "80",
+      "20",
+      "28"
+    ],
+    "correctIndex": 2,
+    "hint": "\\sqrt{(34)^2 + (44)^2} を計算しよう。",
+    "explanation": "\\|\\mathbf{a}\\| = 5 \\times 4 = 20。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 264,
+    "chapter": 13,
+    "title": "第13章-15：ベクトルのノルムと正規化 (15)",
+    "field": "第13章 内積",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "ベクトル \\mathbf{a} = \\begin{pmatrix} 35 \\\\ 45 \\end{pmatrix} のノルム \\|\\mathbf{a}\\| を求めよ。",
+    "choices": [
+      "8",
+      "25",
+      "35",
+      "125"
+    ],
+    "correctIndex": 1,
+    "hint": "\\sqrt{(35)^2 + (45)^2} を計算しよう。",
+    "explanation": "\\|\\mathbf{a}\\| = 5 \\times 5 = 25。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 265,
+    "chapter": 13,
+    "title": "第13章-16：ベクトルのノルムと正規化 (16)",
+    "field": "第13章 内積",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "ベクトル \\mathbf{a} = \\begin{pmatrix} 36 \\\\ 46 \\end{pmatrix} のノルム \\|\\mathbf{a}\\| を求めよ。",
+    "choices": [
+      "30",
+      "42",
+      "150",
+      "180"
+    ],
+    "correctIndex": 0,
+    "hint": "\\sqrt{(36)^2 + (46)^2} を計算しよう。",
+    "explanation": "\\|\\mathbf{a}\\| = 5 \\times 6 = 30。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 266,
+    "chapter": 14,
+    "title": "第14章-12：二項分布の分散 (12)",
+    "field": "第14章 確率",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "二項分布 B\\left(36, \\frac{1}{3}\\right) の分散 V(X) を求めよ。",
+    "choices": [
+      "8",
+      "12",
+      "4",
+      "18"
+    ],
+    "correctIndex": 0,
+    "hint": "V(X) = np(1 - p) を計算しよう。",
+    "explanation": "36 \\times \\frac{1}{3} \\times \\frac{2}{3} = 8。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 267,
+    "chapter": 14,
+    "title": "第14章-13：二項分布の分散 (13)",
+    "field": "第14章 確率",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "二項分布 B\\left(54, \\frac{1}{3}\\right) の分散 V(X) を求めよ。",
+    "choices": [
+      "18",
+      "6",
+      "27",
+      "12"
+    ],
+    "correctIndex": 3,
+    "hint": "V(X) = np(1 - p) を計算しよう。",
+    "explanation": "54 \\times \\frac{1}{3} \\times \\frac{2}{3} = 12。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 268,
+    "chapter": 14,
+    "title": "第14章-14：二項分布の分散 (14)",
+    "field": "第14章 確率",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "二項分布 B\\left(72, \\frac{1}{3}\\right) の分散 V(X) を求めよ。",
+    "choices": [
+      "8",
+      "36",
+      "16",
+      "24"
+    ],
+    "correctIndex": 2,
+    "hint": "V(X) = np(1 - p) を計算しよう。",
+    "explanation": "72 \\times \\frac{1}{3} \\times \\frac{2}{3} = 16。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 269,
+    "chapter": 14,
+    "title": "第14章-15：二項分布の分散 (15)",
+    "field": "第14章 確率",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "二項分布 B\\left(90, \\frac{1}{3}\\right) の分散 V(X) を求めよ。",
+    "choices": [
+      "45",
+      "20",
+      "30",
+      "10"
+    ],
+    "correctIndex": 1,
+    "hint": "V(X) = np(1 - p) を計算しよう。",
+    "explanation": "90 \\times \\frac{1}{3} \\times \\frac{2}{3} = 20。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  },
+  {
+    "stage": 270,
+    "chapter": 14,
+    "title": "第14章-16：二項分布の分散 (16)",
+    "field": "第14章 確率",
+    "difficulty": "MASTER",
+    "universityTag": "編入数学 頻出テーマ（オリジナル演習）",
+    "question": "二項分布 B\\left(108, \\frac{1}{3}\\right) の分散 V(X) を求めよ。",
+    "choices": [
+      "24",
+      "36",
+      "12",
+      "54"
+    ],
+    "correctIndex": 0,
+    "hint": "V(X) = np(1 - p) を計算しよう。",
+    "explanation": "108 \\times \\frac{1}{3} \\times \\frac{2}{3} = 24。",
+    "referenceUrl": "https://usuikaruizawaic.com/index.html"
+  }
+]
