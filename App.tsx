@@ -1111,7 +1111,7 @@ export default function App() {
   }, []);
 
   // ローカル同梱記事＋リモート自動取得記事を統合した全記事（体験記タブ表示用）
-  const liveArticles = useMemo<Article[]>(() => {
+  const articles = useMemo<Article[]>(() => {
     if (remoteRawArticles.length === 0) return articles;
     const seenUrls = new Set(articles.map((a) => String(a.url || '').trim()).filter(Boolean));
     const extras: Article[] = [];
@@ -1143,14 +1143,14 @@ export default function App() {
   }, [remoteRawArticles]);
 
   // TOEICスコア分布・合格目安・大学別カウント用の重複排除済み記事
-  const liveDeduplicatedArticles = useMemo<Article[]>(() => {
+  const deduplicatedArticles = useMemo<Article[]>(() => {
     if (remoteRawArticles.length === 0) return deduplicatedArticles;
-    return deduplicateExperiences(liveArticles) as Article[];
-  }, [liveArticles, remoteRawArticles.length]);
+    return deduplicateExperiences(articles) as Article[];
+  }, [articles, remoteRawArticles.length]);
 
-  const liveUniversityCandidates = useMemo(() => {
-    if (remoteRawArticles.length === 0) return liveUniversityCandidates;
-    const counts = liveDeduplicatedArticles.reduce<Record<string, number>>((acc, art) => {
+  const universityCandidates = useMemo(() => {
+    if (remoteRawArticles.length === 0) return universityCandidates;
+    const counts = deduplicatedArticles.reduce<Record<string, number>>((acc, art) => {
       const uni = art.university.trim();
       if (uni) acc[uni] = (acc[uni] ?? 0) + 1;
       return acc;
@@ -1158,7 +1158,7 @@ export default function App() {
     return Object.entries(counts)
       .map(([university, count]) => ({ university, count }))
       .sort((a, b) => b.count - a.count || a.university.localeCompare(b.university, 'ja'));
-  }, [liveDeduplicatedArticles, remoteRawArticles.length]);
+  }, [deduplicatedArticles, remoteRawArticles.length]);
 
   return (
     <SafeAreaProvider>
@@ -1168,6 +1168,8 @@ export default function App() {
 }
 
 const MATH_VIDEO_LESSONS: any[] = [];
+
+const normalizeUniversityName = (name) => String(name || "").trim().replace(/\s+/g, "");
 
 function AppContent() {
   const insets = useSafeAreaInsets();
@@ -1316,7 +1318,7 @@ function AppContent() {
           if (!Array.isArray(parsed) || parsed.some((id) => typeof id !== 'string')) {
             throw new Error('お気に入り体験記データの形式が正しくありません。');
           }
-          const knownArticleIds = new Set(liveArticles.map((article) => article.id));
+          const knownArticleIds = new Set(articles.map((article) => article.id));
           const validIds = [...new Set(parsed)].filter((id) => knownArticleIds.has(id));
           if (isMounted) {
             setFavoriteArticleIds(validIds);
@@ -1517,7 +1519,7 @@ function AppContent() {
   const filteredArticles = useMemo(() => {
     const query = searchQuery.trim().toLocaleLowerCase();
 
-    return liveArticles
+    return articles
       .filter((article) => (
         (articleListMode === 'all' || favoriteArticleIdSet.has(article.id)) &&
         (sourceFilter === 'all' || article.source === sourceFilter) &&
@@ -1528,7 +1530,7 @@ function AppContent() {
 
   const targetUniversitySummaries = useMemo(
     () => targetUniversities.map((university) => {
-      const universityArticles = (() => { const norm = normalizeUniversityName(university); return liveDeduplicatedArticles.filter((a) => normalizeUniversityName(a.university) === norm || a.university.includes(university)); })();
+      const universityArticles = (() => { const norm = normalizeUniversityName(university); return deduplicatedArticles.filter((a) => normalizeUniversityName(a.university) === norm || a.university.includes(university)); })();
       return {
         articleCount: universityArticles.length,
         ...getScoreSummary(universityArticles),
@@ -1593,7 +1595,7 @@ function AppContent() {
 
   const filteredUniversityCandidates = useMemo(() => {
     const countMap = new Map<string, number>();
-    liveUniversityCandidates.forEach((item) => {
+    universityCandidates.forEach((item) => {
       countMap.set(item.university, item.count);
     });
     const catalogList = KOSEN_TRANSFER_CATALOG.map((entry) => ({
@@ -1608,12 +1610,12 @@ function AppContent() {
         item.university.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
     );
-  }, [liveUniversityCandidates, universityPickerQuery]);
+  }, [universityCandidates, universityPickerQuery]);
   const researchQuickUniversities = useMemo(() => {
     const savedUniversities = targetUniversities.filter((university) => university.trim());
     return savedUniversities.length
       ? savedUniversities
-      : liveUniversityCandidates.slice(0, 5).map(({ university }) => university);
+      : universityCandidates.slice(0, 5).map(({ university }) => university);
   }, [targetUniversities]);
   const resolvedCurrentWebUrl = getGuidelineTargetUrl(currentWebUrl) ?? currentWebUrl;
   const canSaveCurrentGuideline = /^https?:\/\//i.test(resolvedCurrentWebUrl) &&
@@ -1724,7 +1726,7 @@ function AppContent() {
   const openResearchModal = () => {
     setResearchUniversity(
       targetUniversities.find((university) => university.trim()) ??
-        liveUniversityCandidates[0]?.university ??
+        universityCandidates[0]?.university ??
         '',
     );
     setResearchLibrarySection(
@@ -1952,10 +1954,10 @@ function AppContent() {
 
     return () => clearTimeout(timeout);
   }, [currentScoreValue, isAnalyzing, targetUniversities]);
-  const overallToeicScores = useMemo(() => getScoreSummary(liveDeduplicatedArticles), [liveDeduplicatedArticles]);
-  const zenpenArticleCount = liveArticles.filter((article) => article.source === 'ZENPEN').length;
-  const noteArticleCount = liveArticles.filter((article) => article.source === 'note').length;
-  const onlineArticleCount = liveArticles.filter(
+  const overallToeicScores = useMemo(() => getScoreSummary(deduplicatedArticles), [deduplicatedArticles]);
+  const zenpenArticleCount = articles.filter((article) => article.source === 'ZENPEN').length;
+  const noteArticleCount = articles.filter((article) => article.source === 'note').length;
+  const onlineArticleCount = articles.filter(
     (article) => article.source === 'オンライン編入学院',
   ).length;
 
@@ -2260,7 +2262,7 @@ function AppContent() {
               ]}
             >
               {([
-                { value: 'all', label: `すべて (${liveArticles.length})` },
+                { value: 'all', label: `すべて (${articles.length})` },
                 { value: 'favorites', label: `お気に入り (${favoriteArticleIds.length})` },
               ] as const).map((segment) => {
                 const isSelected = articleListMode === segment.value;
@@ -3139,7 +3141,7 @@ function AppContent() {
               <View style={styles.summaryDivider} />
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>全収録体験記</Text>
-                <Text style={styles.summaryValue}>{liveArticles.length}件</Text>
+                <Text style={styles.summaryValue}>{articles.length}件</Text>
               </View>
               <Text style={styles.summaryDetail}>
                 ZENPEN {zenpenArticleCount}件  ・  note {noteArticleCount}件  ・  オンライン編入学院 {onlineArticleCount}件 ・ その他 {otherArticles.length}件
