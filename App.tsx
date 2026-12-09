@@ -373,23 +373,14 @@ const rawArticlesForApp: any[] = [
   })),
 ];
 
-const seenArticleUrls = new Set<string>();
-const articles: Article[] = rawArticlesForApp
-  .filter((a: any) => {
-    const u = String(a?.url || '').trim();
-    if (!u) return true;
-    if (seenArticleUrls.has(u)) return false;
-    seenArticleUrls.add(u);
-    return true;
-  })
-  .map((a: any) => ({
+const baseArticles: Article[] = rawArticlesForApp.map((a: any) => ({
   ...a,
   id: String(a.id || Math.random()),
   title: String(a.title || ''),
   university: String(a.university || ''),
-  url: String(a.url || ''),
+  url: String(a.url || a.articleUrl || ''),
   source: (() => {
-    const u = String(a.url || '').toLowerCase();
+    const u = String(a.url || a.articleUrl || '').toLowerCase();
     if (u.includes('note.com') || u.includes('note.mu')) return 'note';
     if (u.includes('zenpen-kosen.com') || u.includes('zenpen')) return 'ZENPEN';
     if (u.includes('hennyu-online.com')) return 'オンライン編入学院';
@@ -398,8 +389,7 @@ const articles: Article[] = rawArticlesForApp
   })() as ArticleSource,
 }));
 
-
-const deduplicatedArticles: Article[] = deduplicateExperiences(articles) as Article[];
+const deduplicatedArticles: Article[] = deduplicateExperiences(baseArticles) as Article[];
 
 const universityArticleCounts = deduplicatedArticles.reduce<Record<string, number>>((counts, article) => {
   const university = article.university.trim();
@@ -1112,8 +1102,8 @@ export default function App() {
 
   // ローカル同梱記事＋リモート自動取得記事を統合した全記事（体験記タブ表示用）
   const articles = useMemo<Article[]>(() => {
-    if (remoteRawArticles.length === 0) return articles;
-    const seenUrls = new Set(articles.map((a) => String(a.url || '').trim()).filter(Boolean));
+    if (remoteRawArticles.length === 0) return baseArticles;
+    const seenUrls = new Set(baseArticles.map((a) => String(a.url || '').trim()).filter(Boolean));
     const extras: Article[] = [];
     for (const raw of remoteRawArticles) {
       const u = String(raw?.url || '').trim();
@@ -1139,17 +1129,15 @@ export default function App() {
         source: src,
       });
     }
-    return extras.length > 0 ? [...extras, ...articles] : articles;
+    return extras.length > 0 ? [...extras, ...baseArticles] : baseArticles;
   }, [remoteRawArticles]);
 
   // TOEICスコア分布・合格目安・大学別カウント用の重複排除済み記事
   const deduplicatedArticles = useMemo<Article[]>(() => {
-    if (remoteRawArticles.length === 0) return deduplicatedArticles;
     return deduplicateExperiences(articles) as Article[];
-  }, [articles, remoteRawArticles.length]);
+  }, [articles]);
 
   const universityCandidates = useMemo(() => {
-    if (remoteRawArticles.length === 0) return universityCandidates;
     const counts = deduplicatedArticles.reduce<Record<string, number>>((acc, art) => {
       const uni = art.university.trim();
       if (uni) acc[uni] = (acc[uni] ?? 0) + 1;
@@ -1162,7 +1150,9 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <AppContent />
+      <AppContent
+        deduplicatedArticles={deduplicatedArticles}
+        articles={articles} />
     </SafeAreaProvider>
   );
 }
@@ -1171,7 +1161,15 @@ const MATH_VIDEO_LESSONS: any[] = [];
 
 const normalizeUniversityName = (name) => String(name || "").trim().replace(/\s+/g, "");
 
-function AppContent() {
+function AppContent({
+  articles: propArticles,
+  deduplicatedArticles: propDeduplicatedArticles,
+}: {
+  articles?: Article[];
+  deduplicatedArticles?: Article[];
+} = {}) {
+  const articles = propArticles ?? baseArticles;
+  const deduplicatedArticles = propDeduplicatedArticles ?? deduplicateExperiences(articles) as Article[];
   const insets = useSafeAreaInsets();
   const isDarkTheme = useAutoTimeTheme();
   const [selectedVideoCategory, setSelectedVideoCategory] = useState<'すべて' | '微分積分' | '線形代数' | '微分方程式' | '確率統計'>('すべて');
