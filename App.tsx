@@ -1286,6 +1286,9 @@ function AppContent({
   const [todayDateKey, setTodayDateKey] = useState(getLocalDateKey);
   const [currentBestScore, setCurrentBestScore] = useState('730');
   const [targetScore, setTargetScore] = useState('800');
+  const [toeicGoalDate, setToeicGoalDate] = useState('2027-03-11');
+  const [isEditingToeicGoalDate, setIsEditingToeicGoalDate] = useState(false);
+  const [toeicGoalDateDraft, setToeicGoalDateDraft] = useState('2027-03-11');
   const [targetUniversities, setTargetUniversities] = useState<string[]>([]);
   const [examSchedules, setExamSchedules] = useState<ExamScheduleMap>({});
   const [isLoadingExamSchedules, setIsLoadingExamSchedules] = useState(true);
@@ -2837,51 +2840,51 @@ function AppContent({
               const hoursPerPoint = benchmarkScore >= 820 ? 3.0 : benchmarkScore >= 730 ? 2.4 : 1.9;
               const totalNeededHours = Math.round(gap * hoursPerPoint);
 
-              let daysLeft = null;
-              if (firstUniv && typeof examSchedules === "object" && examSchedules) {
-                const matchedEntry = Object.entries(examSchedules).find(([k, v]) =>
-                  k.includes(firstUniv) || String((v && v.university) || "").includes(firstUniv)
-                );
-                const entryVal = matchedEntry ? matchedEntry[1] : null;
-                const dateStr = entryVal && (entryVal.examDate || entryVal.date);
-                if (dateStr) {
-                  const targetDate = new Date(dateStr);
-                  if (!Number.isNaN(targetDate.getTime())) {
-                    const diffDays = Math.ceil((targetDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-                    if (diffDays > 0) daysLeft = diffDays;
-                  }
-                }
-              }
-              const effectiveDays = daysLeft || 120;
-              const dailyHours = gap > 0 ? totalNeededHours / effectiveDays : 0;
+              const parsedGoal = new Date(`${toeicGoalDate}T23:59:59`);
+              const rawDays = !Number.isNaN(parsedGoal.getTime())
+                ? Math.ceil((parsedGoal.getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+                : 90;
+              const daysLeft = Math.max(1, rawDays);
+              const dailyHours = gap > 0 ? totalNeededHours / daysLeft : 0;
               const dailyMinutes = Math.round(dailyHours * 60);
+
               const isUrgent = dailyHours >= 2.0;
               const isModerate = dailyHours >= 1.0 && dailyHours < 2.0;
-              const accentColor = gap === 0 ? "#059669" : isUrgent ? "#DC2626" : isModerate ? "#D97706" : "#0F766E";
-              const cardBg = isDarkTheme
-                ? gap === 0 ? "#0B2922" : isUrgent ? "#2A1215" : isModerate ? "#271E11" : "#112229"
-                : gap === 0 ? "#ECFDF5" : isUrgent ? "#FEF2F2" : isModerate ? "#FFFBEB" : "#F0FDFA";
+              const badgeColor = gap === 0 ? "#0D9488" : isUrgent ? "#E11D48" : isModerate ? "#D97706" : "#0F766E";
+              const innerBoxBg = isDarkTheme ? "#162232" : "#F4F7FA";
+              const innerBorderColor = isDarkTheme ? "#263547" : "#E2E8F0";
+
+              const applyPresetMonths = (months: number) => {
+                const d = new Date();
+                d.setMonth(d.getMonth() + months);
+                const iso = d.toISOString().slice(0, 10);
+                setToeicGoalDate(iso);
+                setToeicGoalDateDraft(iso);
+                setIsEditingToeicGoalDate(false);
+                void AsyncStorage.setItem('hennyu_toeic_goal_date', iso);
+              };
+
+              const saveCustomGoalDate = () => {
+                const trimmed = toeicGoalDateDraft.trim().replace(/\//g, '-');
+                if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed) && !Number.isNaN(new Date(`${trimmed}T00:00:00`).getTime())) {
+                  setToeicGoalDate(trimmed);
+                  setToeicGoalDateDraft(trimmed);
+                  setIsEditingToeicGoalDate(false);
+                  void AsyncStorage.setItem('hennyu_toeic_goal_date', trimmed);
+                }
+              };
 
               return (
-                <View
-                  style={{
-                    marginBottom: 14,
-                    padding: 16,
-                    borderRadius: 16,
-                    backgroundColor: cardBg,
-                    borderWidth: 1.5,
-                    borderColor: accentColor,
-                  }}
-                >
-                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12, gap: 8 }}>
+                <View style={[styles.scoreCard, { marginBottom: 14 }]}>
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
-                      <Ionicons name={gap === 0 ? "checkmark-circle" : "flame"} size={19} color={accentColor} />
-                      <Text style={{ fontSize: 14, fontWeight: "800", color: accentColor, flexShrink: 1 }} numberOfLines={1}>
-                        {firstUniv ? "第1志望（" + firstUniv + "）とのリアル差" : "目標ラインとのリアル差"}
+                      <Ionicons name={gap === 0 ? "checkmark-circle" : "flame"} size={18} color={badgeColor} />
+                      <Text style={[styles.scoreCardTitle, { flexShrink: 1 }]} numberOfLines={1}>
+                        {firstUniv ? `${firstUniv} 合格ラインとの差` : "目標スコアとのリアル差"}
                       </Text>
                     </View>
-                    <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: accentColor }}>
-                      <Text style={{ fontSize: 11, fontWeight: "800", color: "#FFFFFF" }}>
+                    <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: badgeColor }}>
+                      <Text style={{ fontSize: 11, fontWeight: "700", color: "#FFFFFF" }}>
                         {gap === 0 ? "合格圏クリア" : isUrgent ? "今すぐ着手必須" : isModerate ? "毎日コツコツ圏" : "射程圏内"}
                       </Text>
                     </View>
@@ -2889,45 +2892,149 @@ function AppContent({
 
                   {gap > 0 ? (
                     <>
-                      <View style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}>
-                        <View style={{ flex: 1, padding: 12, borderRadius: 12, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.8)" : "#FFFFFF" }}>
+                      <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
+                        <View
+                          style={{
+                            flex: 1,
+                            padding: 12,
+                            borderRadius: 12,
+                            backgroundColor: innerBoxBg,
+                            borderWidth: 1,
+                            borderColor: innerBorderColor,
+                          }}
+                        >
                           <Text style={{ fontSize: 11, fontWeight: "600", color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 4 }}>
                             目安（{benchmarkScore}点）まで
                           </Text>
-                          <Text style={{ fontSize: 22, fontWeight: "900", color: accentColor }}>
+                          <Text style={{ fontSize: 22, fontWeight: "800", color: isDarkTheme ? "#38BDF8" : "#0F766E" }}>
                             あと {gap}点
                           </Text>
                         </View>
-                        <View style={{ flex: 1, padding: 12, borderRadius: 12, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.8)" : "#FFFFFF" }}>
+
+                        <View
+                          style={{
+                            flex: 1,
+                            padding: 12,
+                            borderRadius: 12,
+                            backgroundColor: innerBoxBg,
+                            borderWidth: 1,
+                            borderColor: innerBorderColor,
+                          }}
+                        >
                           <Text style={{ fontSize: 11, fontWeight: "600", color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 4 }}>
                             必要勉強時間の目安
                           </Text>
-                          <Text style={{ fontSize: 22, fontWeight: "900", color: isDarkTheme ? "#F8FAFC" : "#0F172A" }}>
+                          <Text style={{ fontSize: 22, fontWeight: "800", color: isDarkTheme ? "#F8FAFC" : "#0F172A" }}>
                             約 {totalNeededHours}時間
                           </Text>
                         </View>
                       </View>
+
                       <View
                         style={{
-                          paddingVertical: 10,
+                          marginTop: 10,
+                          paddingVertical: 11,
                           paddingHorizontal: 12,
                           borderRadius: 12,
-                          backgroundColor: isDarkTheme ? "rgba(15,23,42,0.95)" : "#FFFFFF",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "space-between",
+                          backgroundColor: innerBoxBg,
+                          borderWidth: 1,
+                          borderColor: innerBorderColor,
                         }}
                       >
-                        <Text style={{ fontSize: 12, fontWeight: "700", color: isDarkTheme ? "#CBD5E1" : "#475569" }}>
-                          {daysLeft ? "試験日まであと " + daysLeft + "日" : "120日計画での目安"}
+                        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                          <TouchableOpacity
+                            accessibilityRole="button"
+                            onPress={() => {
+                              setToeicGoalDateDraft(toeicGoalDate);
+                              setIsEditingToeicGoalDate((prev) => !prev);
+                            }}
+                            style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
+                          >
+                            <Ionicons name="calendar-outline" size={14} color={isDarkTheme ? "#94A3B8" : "#475569"} />
+                            <Text style={{ fontSize: 12, fontWeight: "700", color: isDarkTheme ? "#CBD5E1" : "#334155" }}>
+                              目標日まであと {daysLeft}日
+                            </Text>
+                            <Text style={{ fontSize: 11, fontWeight: "700", color: isDarkTheme ? "#38BDF8" : "#0F766E", marginLeft: 2 }}>
+                              [変更]
+                            </Text>
+                          </TouchableOpacity>
+
+                          <Text style={{ fontSize: 13, fontWeight: "800", color: isDarkTheme ? "#38BDF8" : "#0F766E" }}>
+                            1日 約{dailyHours.toFixed(1)}時間（{dailyMinutes}分）
+                          </Text>
+                        </View>
+
+                        <Text style={{ fontSize: 11, color: isDarkTheme ? "#94A3B8" : "#64748B", marginTop: 4 }}>
+                          設定中の達成目標日：{toeicGoalDate.replace(/-/g, '/')}
                         </Text>
-                        <Text style={{ fontSize: 13, fontWeight: "800", color: accentColor }}>
-                          1日 約{dailyHours.toFixed(1)}時間（{dailyMinutes}分）
-                        </Text>
+
+                        {isEditingToeicGoalDate && (
+                          <View style={{ marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: innerBorderColor }}>
+                            <Text style={{ fontSize: 11, fontWeight: "700", color: isDarkTheme ? "#CBD5E1" : "#475569", marginBottom: 6 }}>
+                              目標日を選択または入力（例: 2027-03-15）
+                            </Text>
+                            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                              {[
+                                { label: "+1ヶ月後", months: 1 },
+                                { label: "+2ヶ月後", months: 2 },
+                                { label: "+3ヶ月後", months: 3 },
+                                { label: "+6ヶ月後", months: 6 },
+                              ].map((preset) => (
+                                <TouchableOpacity
+                                  key={preset.months}
+                                  onPress={() => applyPresetMonths(preset.months)}
+                                  style={{
+                                    paddingHorizontal: 10,
+                                    paddingVertical: 6,
+                                    borderRadius: 8,
+                                    backgroundColor: isDarkTheme ? "#223246" : "#E2E8F0",
+                                  }}
+                                >
+                                  <Text style={{ fontSize: 11, fontWeight: "700", color: isDarkTheme ? "#F8FAFC" : "#1E293B" }}>
+                                    {preset.label}
+                                  </Text>
+                                </TouchableOpacity>
+                              ))}
+                            </View>
+                            <View style={{ flexDirection: "row", gap: 8 }}>
+                              <TextInput
+                                value={toeicGoalDateDraft}
+                                onChangeText={setToeicGoalDateDraft}
+                                placeholder="YYYY-MM-DD"
+                                placeholderTextColor={isDarkTheme ? "#64748B" : "#94A3B8"}
+                                style={{
+                                  flex: 1,
+                                  height: 36,
+                                  paddingHorizontal: 10,
+                                  borderRadius: 8,
+                                  borderWidth: 1,
+                                  borderColor: innerBorderColor,
+                                  backgroundColor: isDarkTheme ? "#0F172A" : "#FFFFFF",
+                                  color: isDarkTheme ? "#F8FAFC" : "#0F172A",
+                                  fontSize: 13,
+                                  fontWeight: "600",
+                                }}
+                              />
+                              <TouchableOpacity
+                                onPress={saveCustomGoalDate}
+                                style={{
+                                  paddingHorizontal: 14,
+                                  height: 36,
+                                  borderRadius: 8,
+                                  backgroundColor: "#2C6E6B",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                }}
+                              >
+                                <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>決定</Text>
+                              </TouchableOpacity>
+                            </View>
+                          </View>
+                        )}
                       </View>
                     </>
                   ) : (
-                    <Text style={{ fontSize: 13, fontWeight: "700", color: accentColor, lineHeight: 20 }}>
+                    <Text style={{ marginTop: 12, fontSize: 13, fontWeight: "700", color: isDarkTheme ? "#34D399" : "#059669", lineHeight: 20 }}>
                       現在 {currentScoreValue}点 で目安ライン（{benchmarkScore}点）に到達しています。数学・専門科目の過去問演習に時間を全振りできます！
                     </Text>
                   )}
@@ -2935,7 +3042,7 @@ function AppContent({
               );
             })()}
 
-            <View style={styles.scoreCard}>
+            <View style={[styles.scoreCard, { marginBottom: 14 }]}>
               <Text style={styles.scoreCardTitle}>スコアトラッカー</Text>
               <View style={styles.scoreFields}>
                 <View style={styles.scoreField}>
