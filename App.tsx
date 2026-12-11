@@ -3919,6 +3919,7 @@ const styles = createAutoDarkStyleSheet({
   },
   studySegments: {
     marginBottom: 0,
+    paddingRight: 64,
   },
   studyPane: {
     flex: 1,

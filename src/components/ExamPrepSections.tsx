@@ -1,4 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Print from 'expo-print';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Alert,
@@ -50,6 +52,85 @@ const getPalette = (isDarkTheme: boolean): PrepPalette => isDarkTheme
 const INTERVIEW_CHECKLIST_KEY = '@exam_prep_interview_checklist_v1';
 const ESSAY_CHECKLIST_KEY = '@exam_prep_essay_checklist_v1';
 const INTERVIEW_NOTES_KEY = '@exam_prep_interview_notes_v1';
+const INTERVIEW_ANSWERS_KEY = '@exam_prep_interview_answers_v1';
+const ORAL_DRILL_CHECKED_KEY = '@exam_prep_oral_drill_checked_v1';
+
+type OralDrillItem = {
+  id: string;
+  subject: string;
+  prompt: string;
+  keyPoints: string[];
+  ngPoint: string;
+};
+
+const oralDrillItems: OralDrillItem[] = [
+  {
+    id: 'eigenvalue',
+    subject: '線形代数',
+    prompt: '固有値・固有ベクトルとは何か、図形的な意味も含めて説明してください。',
+    keyPoints: [
+      '定義式 Av = λv（零ベクトルでない v に対し、行列 A を掛けても向きが変わらず長さだけが λ 倍になるベクトル）。',
+      '図形的意味：線形変換によって方向が保たれる軸が固有ベクトル、その伸縮率が固有値。',
+      '応用例：主成分分析（PCA）、振動解析の固有振動数、対角化による行列のべき乗計算。',
+    ],
+    ngPoint: '「det(A - λI) = 0 を解いて出る値です」と計算手順だけを答えて意味を言えない。',
+  },
+  {
+    id: 'taylor',
+    subject: '微分積分',
+    prompt: 'テイラー展開とは何か、なぜ工学で重要なのか説明してください。',
+    keyPoints: [
+      '滑らかな関数を、ある点の周りの多項式（べき級数）で近似する手法。',
+      'f(x) = f(a) + f\'(a)(x-a) + f\'\'(a)/2!(x-a)^2 + ... の形で、高次項を切ることで線形近似や2次近似ができる。',
+      '工学的意義：非線形な運動方程式や回路方程式を微小変位の周りで線形化し、解析しやすくする。',
+    ],
+    ngPoint: '式の暗唱だけで「なぜ多項式に直すのか（線形化・数値計算の利点）」に触れない。',
+  },
+  {
+    id: 'total-derivative',
+    subject: '微分積分',
+    prompt: '偏微分と全微分の違いを分かりやすく説明してください。',
+    keyPoints: [
+      '偏微分：多変数関数で「他の変数をすべて定数とみなして」1つの変数だけで微分すること（座標軸方向の変化率）。',
+      '全微分：すべての変数が同時に微小変化したときの、関数全体の変化量の一次近似（dz = (∂z/∂x)dx + (∂z/∂y)dy）。',
+      '幾何学的には、曲面上の点における接平面の傾きを表す。',
+    ],
+    ngPoint: '「∂ を使うか d を使うかの違い」と記号の話だけで終わる。',
+  },
+  {
+    id: 'laplace',
+    subject: '応用数学・制御',
+    prompt: 'ラプラス変換を使うメリットは何ですか？',
+    keyPoints: [
+      '時間領域の複雑な微分方程式を、s領域（複素周波数領域）の単純な代数方程式（四則演算）に変換できること。',
+      '初期値（t=0 の状態）を変換の過程で自然に組み込める点（フーリエ変換との違い）。',
+      '伝達関数 G(s) を定義でき、システムの安定性や過渡応答を解析しやすくなる。',
+    ],
+    ngPoint: '定義積分の式だけを書き、微分が掛け算になる便利さを説明できない。',
+  },
+  {
+    id: 'thermo-laws',
+    subject: '物理・熱力学',
+    prompt: '熱力学第一法則と第二法則の違いを説明してください。',
+    keyPoints: [
+      '第一法則（エネルギー保存則）：内部エネルギーの変化 ΔU = Q - W で、熱と仕事を含む総エネルギーは保存される。',
+      '第二法則（不可逆性・エントロピー増大則）：熱は高温から低温へ自発的に移動し、熱を100%仕事に変える機関は作れない。',
+      '第一法則は「量の保存」、第二法則は「変化の方向と質の劣化」を規定している。',
+    ],
+    ngPoint: '第一法則の式だけ述べて、なぜ第二法則が必要なのか（不可逆性）を言えない。',
+  },
+  {
+    id: 'gradient-div',
+    subject: 'ベクトル解析・電磁気',
+    prompt: '勾配（grad）・発散（div）・回転（rot）の物理的イメージを説明してください。',
+    keyPoints: [
+      '勾配 grad φ：スカラー場が最も急激に増加する方向と傾きを表すベクトル（例：電位から電場を求める E = -grad V）。',
+      '発散 div E：微小領域からベクトル場がどれだけ湧き出し・吸い込んでいるかを表すスカラー（例：ガウスの法則）。',
+      '回転 rot B：その点でのベクトル場の渦の強さと回転軸の向きを表すベクトル（例：アンペールの法則）。',
+    ],
+    ngPoint: '偏微分の成分式を並べるだけで、「スカラーかベクトルか」「湧き出し・渦のイメージ」がない。',
+  },
+];
 
 const interviewChecklistItems = [
   { id: 'outfit', label: '服装・髪型・靴を整え、清潔感を確認した' },
@@ -348,69 +429,106 @@ export function InterviewPrepSection({
   onOpenMyPage: () => void;
 }) {
   const palette = getPalette(isDarkTheme);
+  const allQuestions = interviewQuestionGroups.flatMap((group) =>
+    group.questions.map((q) => ({ ...q, category: group.category }))
+  );
+
   const [expandedQuestion, setExpandedQuestion] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, InterviewNote>>({});
   const [isNotesLoaded, setIsNotesLoaded] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [isAnswersLoaded, setIsAnswersLoaded] = useState(false);
+  const [mockIndex, setMockIndex] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(60);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [showMockHint, setShowMockHint] = useState(false);
+  const [expandedDrillId, setExpandedDrillId] = useState<string | null>(null);
+  const [masteredDrillIds, setMasteredDrillIds] = useState<string[]>([]);
+  const [isDrillsLoaded, setIsDrillsLoaded] = useState(false);
+  const [isPrinting, setIsPrinting] = useState(false);
+
   const preferredUniversities = targetUniversities
     .map((university, index) => ({ university: university.trim(), rank: index + 1 }))
     .filter((item) => item.university.length > 0);
 
   useEffect(() => {
+    if (!isTimerRunning) return;
+    const timer = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isTimerRunning]);
+
+  useEffect(() => {
     let isMounted = true;
-    const loadNotes = async () => {
+    const loadAllData = async () => {
       try {
-        const storedValue = await AsyncStorage.getItem(INTERVIEW_NOTES_KEY);
-        if (storedValue !== null) {
-          const parsed: unknown = JSON.parse(storedValue);
-          if (!isRecord(parsed)) {
-            throw new Error('志望校メモの形式が正しくありません。');
-          }
-          const restored: Record<string, InterviewNote> = {};
-          for (const [university, value] of Object.entries(parsed)) {
-            if (
-              !isRecord(value)
-              || typeof value.motivation !== 'string'
-              || typeof value.research !== 'string'
-            ) {
-              throw new Error('志望校メモの形式が正しくありません。');
+        const [storedNotes, storedAnswers, storedDrills] = await Promise.all([
+          AsyncStorage.getItem(INTERVIEW_NOTES_KEY),
+          AsyncStorage.getItem(INTERVIEW_ANSWERS_KEY),
+          AsyncStorage.getItem(ORAL_DRILL_CHECKED_KEY),
+        ]);
+        if (storedNotes !== null && isMounted) {
+          const parsed: unknown = JSON.parse(storedNotes);
+          if (isRecord(parsed)) {
+            const restored: Record<string, InterviewNote> = {};
+            for (const [university, value] of Object.entries(parsed)) {
+              if (isRecord(value) && typeof value.motivation === 'string' && typeof value.research === 'string') {
+                restored[university] = { motivation: value.motivation, research: value.research };
+              }
             }
-            restored[university] = {
-              motivation: value.motivation,
-              research: value.research,
-            };
-          }
-          if (isMounted) {
             setNotes(restored);
           }
         }
+        if (storedAnswers !== null && isMounted) {
+          const parsedAns: unknown = JSON.parse(storedAnswers);
+          if (isRecord(parsedAns)) {
+            const restoredAns: Record<string, string> = {};
+            for (const [qid, val] of Object.entries(parsedAns)) {
+              if (typeof val === 'string') restoredAns[qid] = val;
+            }
+            setAnswers(restoredAns);
+          }
+        }
+        if (storedDrills !== null && isMounted) {
+          const parsedDrills = parseStringArray(JSON.parse(storedDrills));
+          const validIds = new Set(oralDrillItems.map((d) => d.id));
+          setMasteredDrillIds(parsedDrills.filter((id) => validIds.has(id)));
+        }
       } catch (error) {
-        Alert.alert(
-          '志望校メモを読み込めません',
-          getErrorMessage(error, '保存済みメモを読み込めませんでした。'),
-        );
+        Alert.alert('読み込みエラー', getErrorMessage(error, '保存済みデータを読み込めませんでした。'));
       } finally {
         if (isMounted) {
           setIsNotesLoaded(true);
+          setIsAnswersLoaded(true);
+          setIsDrillsLoaded(true);
         }
       }
     };
-    void loadNotes();
-    return () => {
-      isMounted = false;
-    };
+    void loadAllData();
+    return () => { isMounted = false; };
   }, []);
 
   useEffect(() => {
-    if (!isNotesLoaded) {
-      return;
-    }
-    void AsyncStorage.setItem(INTERVIEW_NOTES_KEY, JSON.stringify(notes)).catch((error: unknown) => {
-      Alert.alert(
-        '志望校メモを保存できません',
-        getErrorMessage(error, '志望校メモを保存できませんでした。'),
-      );
-    });
+    if (!isNotesLoaded) return;
+    void AsyncStorage.setItem(INTERVIEW_NOTES_KEY, JSON.stringify(notes));
   }, [isNotesLoaded, notes]);
+
+  useEffect(() => {
+    if (!isAnswersLoaded) return;
+    void AsyncStorage.setItem(INTERVIEW_ANSWERS_KEY, JSON.stringify(answers));
+  }, [isAnswersLoaded, answers]);
+
+  useEffect(() => {
+    if (!isDrillsLoaded) return;
+    void AsyncStorage.setItem(ORAL_DRILL_CHECKED_KEY, JSON.stringify(masteredDrillIds));
+  }, [isDrillsLoaded, masteredDrillIds]);
 
   const updateNote = (university: string, field: keyof InterviewNote, value: string) => {
     setNotes((current) => ({
@@ -423,6 +541,81 @@ export function InterviewPrepSection({
     }));
   };
 
+  const updateAnswer = (questionId: string, value: string) => {
+    setAnswers((current) => ({ ...current, [questionId]: value }));
+  };
+
+  const toggleDrillMastered = (id: string) => {
+    setMasteredDrillIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const nextRandomMockQuestion = () => {
+    setIsTimerRunning(false);
+    setSecondsLeft(60);
+    setShowMockHint(false);
+    if (allQuestions.length <= 1) return;
+    let next = Math.floor(Math.random() * allQuestions.length);
+    if (next === mockIndex) next = (mockIndex + 1) % allQuestions.length;
+    setMockIndex(next);
+  };
+
+  const escapeHtml = (str: string) =>
+    str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '<br/>');
+
+  const handlePrintSheet = async () => {
+    if (isPrinting) return;
+    setIsPrinting(true);
+    try {
+      const todayStr = new Date().toLocaleDateString('ja-JP');
+      const univHtml = preferredUniversities.length > 0
+        ? preferredUniversities.map(({ university, rank }) => {
+            const m = notes[university]?.motivation?.trim() || '（未入力）';
+            const r = notes[university]?.research?.trim() || '（未入力）';
+            return '<div class="box"><div class="box-title">第' + rank + '希望：' + escapeHtml(university) + '</div><div class="sub"><strong>志望動機：</strong>' + escapeHtml(m) + '</div><div class="sub"><strong>研究室・キーワード：</strong>' + escapeHtml(r) + '</div></div>';
+          }).join('')
+        : '<p class="muted">志望校メモは未登録です。</p>';
+
+      const qaHtml = interviewQuestionGroups.map((group) => {
+        const itemsHtml = group.questions.map((q) => {
+          const userAns = (answers[q.id] || '').trim();
+          const displayAns = userAns ? escapeHtml(userAns) : '<span class="placeholder">（未記入）ポイント：' + escapeHtml(q.framework.join(' ／ ')) + '</span>';
+          return '<div class="qa-item"><div class="q-text">Q. ' + escapeHtml(q.question) + '</div><div class="a-text">' + displayAns + '</div></div>';
+        }).join('');
+        return '<h3>' + escapeHtml(group.category) + '</h3>' + itemsHtml;
+      }).join('');
+
+      const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
+        'body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; color: #0f172a; padding: 20px 26px; font-size: 11.5px; line-height: 1.55; }' +
+        '.header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0f766e; padding-bottom: 6px; margin-bottom: 14px; }' +
+        'h1 { font-size: 17px; margin: 0; color: #0f766e; } .date { font-size: 10px; color: #64748b; }' +
+        'h2 { font-size: 13.5px; background: #f1f5f9; border-left: 4px solid #0f766e; padding: 4px 8px; margin: 14px 0 8px; }' +
+        'h3 { font-size: 12px; color: #0f766e; margin: 10px 0 4px; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; }' +
+        '.box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }' +
+        '.box-title { font-weight: 700; font-size: 12px; margin-bottom: 4px; color: #0f172a; } .sub { margin-top: 3px; }' +
+        '.qa-item { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0; page-break-inside: avoid; }' +
+        '.q-text { font-weight: 700; color: #1e293b; margin-bottom: 2px; } .a-text { padding-left: 10px; color: #0f172a; }' +
+        '.placeholder { color: #64748b; font-style: italic; } .muted { color: #64748b; }' +
+        '</style></head><body>' +
+        '<div class="header"><h1>大学編入 面接直前確認シート</h1><span class="date">作成日：' + todayStr + '</span></div>' +
+        '<h2>1. 志望校別 志望動機・研究室キーワード</h2>' + univHtml +
+        '<h2>2. 頻出質問と自分の回答メモ</h2>' + qaHtml +
+        '</body></html>';
+
+      await Print.printAsync({ html });
+    } catch (error) {
+      Alert.alert('印刷できませんでした', getErrorMessage(error, '印刷プレビューを開けませんでした。'));
+    } finally {
+      setIsPrinting(false);
+    }
+  };
+
+  const currentMock = allQuestions[mockIndex] ?? allQuestions[0];
+  const currentMockAnswer = currentMock ? (answers[currentMock.id] || '').trim() : '';
+  const isTimerDanger = secondsLeft <= 15;
+  const timerColor = secondsLeft === 0 ? '#E11D48' : isTimerDanger ? '#D97706' : palette.accent;
+
   return (
     <ScrollView
       contentContainerStyle={styles.content}
@@ -430,54 +623,145 @@ export function InterviewPrepSection({
       showsVerticalScrollIndicator={false}
       style={[styles.scroll, { backgroundColor: palette.background }]}
     >
+      <PrepCard isDarkTheme={isDarkTheme} title="1問ランダム模擬面接（60秒タイマー）">
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+          <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: palette.accentBackground }}>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: palette.accent }}>{currentMock?.category}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Ionicons name="timer-outline" size={18} color={timerColor} />
+            <Text style={{ fontSize: 20, fontWeight: '800', color: timerColor, fontVariant: ['tabular-nums'] }}>
+              {String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:{String(secondsLeft % 60).padStart(2, '0')}
+            </Text>
+          </View>
+        </View>
+        <View style={{ padding: 14, borderRadius: 12, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.input, marginBottom: 12 }}>
+          <Text style={{ fontSize: 15, fontWeight: '700', lineHeight: 22, color: palette.text }}>「{currentMock?.question}」</Text>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => { if (secondsLeft === 0) setSecondsLeft(60); setIsTimerRunning((prev) => !prev); }}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 11, borderRadius: 10, backgroundColor: isTimerRunning ? '#D97706' : '#2C6E6B' }}
+          >
+            <Ionicons name={isTimerRunning ? 'pause' : 'play'} size={16} color="#FFFFFF" />
+            <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF' }}>
+              {isTimerRunning ? '一時停止' : secondsLeft === 0 ? 'もう一度60秒' : 'タイマー開始'}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => { setIsTimerRunning(false); setSecondsLeft(60); }}
+            style={{ paddingHorizontal: 14, paddingVertical: 11, borderRadius: 10, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.input, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Text style={{ fontSize: 13, fontWeight: '700', color: palette.muted }}>リセット</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={nextRandomMockQuestion}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 10, borderWidth: 1, borderColor: palette.accent, backgroundColor: palette.accentBackground }}
+          >
+            <Ionicons name="shuffle" size={16} color={palette.accent} />
+            <Text style={{ fontSize: 13, fontWeight: '700', color: palette.accent }}>次の質問</Text>
+          </TouchableOpacity>
+        </View>
+        <TouchableOpacity
+          accessibilityRole="button"
+          onPress={() => setShowMockHint((prev) => !prev)}
+          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 6 }}
+        >
+          <Ionicons name={showMockHint ? 'eye-off-outline' : 'eye-outline'} size={15} color={palette.accent} />
+          <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
+            {showMockHint ? 'カンペ・回答ポイントを隠す' : '自分の回答メモ・話す順番カンペを見る'}
+          </Text>
+        </TouchableOpacity>
+        {showMockHint && currentMock && (
+          <View style={{ marginTop: 8, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.input, gap: 8 }}>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>自分の回答メモ：</Text>
+            <Text style={{ fontSize: 13, lineHeight: 19, color: palette.text }}>
+              {currentMockAnswer || '（まだ下の質問欄に回答が入力されていません）'}
+            </Text>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent, marginTop: 4 }}>回答の組み立て：</Text>
+            {currentMock.framework.map((step, i) => (
+              <Text key={i} style={{ fontSize: 12.5, lineHeight: 18, color: palette.muted }}>{i + 1}. {step}</Text>
+            ))}
+          </View>
+        )}
+      </PrepCard>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="頻出質問と回答の考え方">
+      <PrepCard isDarkTheme={isDarkTheme} title="頻出質問と自分の回答メモ">
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
+          <Text style={[styles.helperText, { color: palette.muted, marginBottom: 0, flex: 1 }]}>
+            各質問をタップして自分の回答を保存できます（1分≒300字目安）。
+          </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={isPrinting}
+            onPress={() => void handlePrintSheet()}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: '#2C6E6B' }}
+          >
+            <Ionicons name="print-outline" size={15} color="#FFFFFF" />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>
+              {isPrinting ? '準備中...' : '回答一覧を印刷'}
+            </Text>
+          </TouchableOpacity>
+        </View>
         {interviewQuestionGroups.map((group) => (
           <View key={group.category} style={styles.questionGroup}>
             <Text style={[styles.groupTitle, { color: palette.accent }]}>{group.category}</Text>
             {group.questions.map((question) => {
               const isExpanded = expandedQuestion === question.id;
+              const savedAnswer = answers[question.id] ?? '';
+              const charCount = savedAnswer.trim().length;
+              const estSeconds = Math.round(charCount / 5);
               return (
-                <View
-                  key={question.id}
-                  style={[styles.questionCard, { borderColor: palette.border }]}
-                >
+                <View key={question.id} style={[styles.questionCard, { borderColor: palette.border }]}>
                   <TouchableOpacity
                     accessibilityRole="button"
                     accessibilityState={{ expanded: isExpanded }}
                     onPress={() => setExpandedQuestion(isExpanded ? null : question.id)}
                     style={styles.questionButton}
                   >
-                    <Text style={[styles.questionText, { color: palette.text }]}>
-                      {question.question}
-                    </Text>
-                    <Text style={[styles.expandMark, { color: palette.accent }]}>
-                      {isExpanded ? '−' : '+'}
-                    </Text>
+                    <View style={{ flex: 1, paddingRight: 8 }}>
+                      <Text style={[styles.questionText, { color: palette.text }]}>{question.question}</Text>
+                      {charCount > 0 && (
+                        <Text style={{ fontSize: 11, fontWeight: '600', color: palette.accent, marginTop: 4 }}>
+                          回答メモ保存済（{charCount}字 / 約{estSeconds}秒）
+                        </Text>
+                      )}
+                    </View>
+                    <Text style={[styles.expandMark, { color: palette.accent }]}>{isExpanded ? '−' : '+'}</Text>
                   </TouchableOpacity>
                   {isExpanded && (
                     <View style={[styles.questionDetails, { borderTopColor: palette.border }]}>
-                      <InfoLabel isDarkTheme={isDarkTheme} label="面接官の意図">
-                        {question.intent}
+                      <InfoLabel isDarkTheme={isDarkTheme} label="自分の回答メモ（印刷シートに反映）">
+                        <TextInput
+                          editable={isAnswersLoaded}
+                          maxLength={800}
+                          multiline
+                          onChangeText={(val) => updateAnswer(question.id, val)}
+                          placeholder="本番で話す内容をここにメモ（約300字＝1分目安）"
+                          placeholderTextColor="#94A3B8"
+                          style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text, minHeight: 96 }]}
+                          textAlignVertical="top"
+                          value={savedAnswer}
+                        />
+                        <Text style={{ fontSize: 11, color: palette.muted, textAlign: 'right', marginTop: 4 }}>
+                          現在 {charCount}字（話す目安：約{estSeconds}秒）
+                        </Text>
                       </InfoLabel>
+                      <InfoLabel isDarkTheme={isDarkTheme} label="面接官の意図">{question.intent}</InfoLabel>
                       <InfoLabel isDarkTheme={isDarkTheme} label="回答の組み立て">
                         <View style={styles.bulletList}>
                           {question.framework.map((step, index) => (
-                            <Text
-                              key={`${question.id}-step-${index}`}
-                              style={[styles.bodyText, { color: palette.text }]}
-                            >
+                            <Text key={question.id + '-step-' + index} style={[styles.bodyText, { color: palette.text }]}>
                               {index + 1}. {step}
                             </Text>
                           ))}
                         </View>
                       </InfoLabel>
-                      <InfoLabel isDarkTheme={isDarkTheme} label="避けたい回答">
-                        {question.ng}
-                      </InfoLabel>
-                      <InfoLabel isDarkTheme={isDarkTheme} label="改善のポイント">
-                        {question.improvement}
-                      </InfoLabel>
+                      <InfoLabel isDarkTheme={isDarkTheme} label="避けたい回答">{question.ng}</InfoLabel>
+                      <InfoLabel isDarkTheme={isDarkTheme} label="改善のポイント">{question.improvement}</InfoLabel>
                     </View>
                   )}
                 </View>
@@ -487,91 +771,111 @@ export function InterviewPrepSection({
         ))}
       </PrepCard>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="面接直前のマナーガイド">
-        <View style={styles.mannerList}>
-          {[
-            '入室：ドアをノックし、返事を待ってから入室。挨拶と一礼をして、促されてから着席。',
-            '姿勢・話し方：背筋を伸ばし、質問者を見て、結論から簡潔に話す。',
-            '1分スピーチ：約300字を目安に練習し、丸暗記ではなく要点で話す。',
-            '退室：お礼を伝えて一礼し、静かに退室する。最後まで落ち着いて行動。',
-          ].map((tip) => (
-            <Text key={tip} style={[styles.bodyText, { color: palette.text }]}>• {tip}</Text>
-          ))}
-        </View>
+      <PrepCard isDarkTheme={isDarkTheme} title="口頭試問・白紙説明ドリル（数学・専門）">
+        <Text style={[styles.helperText, { color: palette.muted }]}>
+          紙や黒板の前で概念を口頭説明する練習です。見ずに説明できたらチェックを入れてください（習得済 {masteredDrillIds.length}/{oralDrillItems.length}問）。
+        </Text>
+        {oralDrillItems.map((drill) => {
+          const isOpen = expandedDrillId === drill.id;
+          const isMastered = masteredDrillIds.includes(drill.id);
+          return (
+            <View key={drill.id} style={[styles.questionCard, { borderColor: palette.border, marginBottom: 8 }]}>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => setExpandedDrillId(isOpen ? null : drill.id)}
+                style={styles.questionButton}
+              >
+                <View style={{ flex: 1, paddingRight: 8 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+                    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: palette.accentBackground }}>
+                      <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.accent }}>{drill.subject}</Text>
+                    </View>
+                    {isMastered && <Text style={{ fontSize: 11, fontWeight: '700', color: '#10B981' }}>✓ 説明クリア</Text>}
+                  </View>
+                  <Text style={[styles.questionText, { color: palette.text }]}>{drill.prompt}</Text>
+                </View>
+                <Text style={[styles.expandMark, { color: palette.accent }]}>{isOpen ? '−' : '+'}</Text>
+              </TouchableOpacity>
+              {isOpen && (
+                <View style={[styles.questionDetails, { borderTopColor: palette.border }]}>
+                  <InfoLabel isDarkTheme={isDarkTheme} label="口頭で押さえる3ポイント">
+                    <View style={styles.bulletList}>
+                      {drill.keyPoints.map((pt, idx) => (
+                        <Text key={idx} style={[styles.bodyText, { color: palette.text }]}>{idx + 1}. {pt}</Text>
+                      ))}
+                    </View>
+                  </InfoLabel>
+                  <InfoLabel isDarkTheme={isDarkTheme} label="減点されるNG回答">{drill.ngPoint}</InfoLabel>
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    onPress={() => toggleDrillMastered(drill.id)}
+                    style={{ marginTop: 6, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: isMastered ? '#10B981' : palette.accent, backgroundColor: isMastered ? 'rgba(16, 185, 129, 0.14)' : palette.accentBackground, alignItems: 'center' }}
+                  >
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: isMastered ? '#10B981' : palette.accent }}>
+                      {isMastered ? '✓ 白紙で説明できた（解除する）' : '白紙で見ずに説明できたらタップ'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </View>
+          );
+        })}
       </PrepCard>
-
-      <Checklist
-        helper="タップすると状態が保存され、次回も続きから確認できます。"
-        isDarkTheme={isDarkTheme}
-        items={interviewChecklistItems}
-        storageKey={INTERVIEW_CHECKLIST_KEY}
-        title="面接直前チェックリスト"
-      />
 
       <PrepCard isDarkTheme={isDarkTheme} title="志望校ごとの準備メモ">
         <Text style={[styles.helperText, { color: palette.muted }]}>
-          志望動機と、調べておきたい研究室・キーワードを端末内に保存します。
+          志望動機と研究室キーワードを端末内に保存します（上の「回答一覧を印刷」にも自動でまとまります）。
         </Text>
         {preferredUniversities.length === 0 ? (
           <View style={styles.emptyNotes}>
-            <Text style={[styles.bodyText, { color: palette.muted }]}>
-              マイページで志望校を登録すると、大学ごとのメモを作成できます。
-            </Text>
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={onOpenMyPage}
-              style={[styles.actionButton, { backgroundColor: palette.accent }]}
-            >
+            <Text style={[styles.bodyText, { color: palette.muted }]}>マイページで志望校を登録すると、大学ごとのメモを作成できます。</Text>
+            <TouchableOpacity accessibilityRole="button" onPress={onOpenMyPage} style={[styles.actionButton, { backgroundColor: palette.accent }]}>
               <Text style={styles.actionButtonText}>マイページで志望校を登録</Text>
             </TouchableOpacity>
           </View>
         ) : preferredUniversities.map(({ university, rank }) => (
-          <View
-            key={`${rank}-${university}`}
-            style={[styles.universityNoteCard, { borderColor: palette.border }]}
-          >
-            <Text style={[styles.noteUniversity, { color: palette.text }]}>
-              第{rank}希望　{university}
-            </Text>
+          <View key={rank + '-' + university} style={[styles.universityNoteCard, { borderColor: palette.border }]}>
+            <Text style={[styles.noteUniversity, { color: palette.text }]}>第{rank}希望 {university}</Text>
             <Text style={[styles.inputLabel, { color: palette.muted }]}>志望動機メモ</Text>
             <TextInput
-              accessibilityLabel={`${university}の志望動機メモ`}
+              accessibilityLabel={university + 'の志望動機メモ'}
               editable={isNotesLoaded}
               maxLength={600}
               multiline
               onChangeText={(value) => updateNote(university, 'motivation', value)}
               placeholder="高専での経験と、本学で学びたいことをつなげる"
-              placeholderTextColor={isDarkTheme ? '#94A3B8' : '#94A3B8'}
-              style={[
-                styles.noteInput,
-                { backgroundColor: palette.input, borderColor: palette.border, color: palette.text },
-              ]}
+              placeholderTextColor="#94A3B8"
+              style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
               textAlignVertical="top"
               value={notes[university]?.motivation ?? ''}
             />
             <Text style={[styles.inputLabel, { color: palette.muted }]}>研究室・キーワード</Text>
             <TextInput
-              accessibilityLabel={`${university}で研究したい内容のメモ`}
+              accessibilityLabel={university + 'で研究したい内容のメモ'}
               editable={isNotesLoaded}
               maxLength={400}
               multiline
               onChangeText={(value) => updateNote(university, 'research', value)}
               placeholder="研究室名、教員名、興味のある技術・テーマなど"
-              placeholderTextColor={isDarkTheme ? '#94A3B8' : '#94A3B8'}
-              style={[
-                styles.noteInput,
-                { backgroundColor: palette.input, borderColor: palette.border, color: palette.text },
-              ]}
+              placeholderTextColor="#94A3B8"
+              style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
               textAlignVertical="top"
               value={notes[university]?.research ?? ''}
             />
           </View>
         ))}
       </PrepCard>
+
+      <Checklist
+        helper="入室ノック・1分300字スピーチ・持ち物など本番直前の最終確認です。"
+        isDarkTheme={isDarkTheme}
+        items={interviewChecklistItems}
+        storageKey={INTERVIEW_CHECKLIST_KEY}
+        title="面接直前チェックリスト"
+      />
     </ScrollView>
   );
 }
-
 type EssayTheme = {
   id: string;
   title: string;
