@@ -2823,6 +2823,118 @@ function AppContent({
             keyboardShouldPersistTaps="handled"
             style={styles.flexScrollView}
           >
+            {(() => {
+              const firstUniv = (targetUniversities.find((u) => u && u.trim()) || "").trim();
+              const firstIdx = targetUniversities.findIndex((u) => (u || "").trim() === firstUniv);
+              const firstSummary = firstUniv && firstIdx >= 0 ? targetUniversitySummaries[firstIdx] : null;
+              const benchmarkScore =
+                firstSummary && firstSummary.count > 0
+                  ? Math.round(firstSummary.average / 5) * 5
+                  : firstUniv
+                  ? Math.round(getUniversityPriorToeic(firstUniv) / 5) * 5
+                  : targetScoreValue || 750;
+              const gap = Math.max(0, benchmarkScore - currentScoreValue);
+              const hoursPerPoint = benchmarkScore >= 820 ? 3.0 : benchmarkScore >= 730 ? 2.4 : 1.9;
+              const totalNeededHours = Math.round(gap * hoursPerPoint);
+
+              let daysLeft = null;
+              if (firstUniv && typeof examSchedules === "object" && examSchedules) {
+                const matchedEntry = Object.entries(examSchedules).find(([k, v]) =>
+                  k.includes(firstUniv) || String((v && v.university) || "").includes(firstUniv)
+                );
+                const entryVal = matchedEntry ? matchedEntry[1] : null;
+                const dateStr = entryVal && (entryVal.examDate || entryVal.date);
+                if (dateStr) {
+                  const targetDate = new Date(dateStr);
+                  if (!Number.isNaN(targetDate.getTime())) {
+                    const diffDays = Math.ceil((targetDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+                    if (diffDays > 0) daysLeft = diffDays;
+                  }
+                }
+              }
+              const effectiveDays = daysLeft || 120;
+              const dailyHours = gap > 0 ? totalNeededHours / effectiveDays : 0;
+              const dailyMinutes = Math.round(dailyHours * 60);
+              const isUrgent = dailyHours >= 2.0;
+              const isModerate = dailyHours >= 1.0 && dailyHours < 2.0;
+              const accentColor = gap === 0 ? "#059669" : isUrgent ? "#DC2626" : isModerate ? "#D97706" : "#0F766E";
+              const cardBg = isDarkTheme
+                ? gap === 0 ? "#0B2922" : isUrgent ? "#2A1215" : isModerate ? "#271E11" : "#112229"
+                : gap === 0 ? "#ECFDF5" : isUrgent ? "#FEF2F2" : isModerate ? "#FFFBEB" : "#F0FDFA";
+
+              return (
+                <View
+                  style={{
+                    marginBottom: 14,
+                    padding: 16,
+                    borderRadius: 16,
+                    backgroundColor: cardBg,
+                    borderWidth: 1.5,
+                    borderColor: accentColor,
+                  }}
+                >
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12, gap: 8 }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
+                      <Ionicons name={gap === 0 ? "checkmark-circle" : "flame"} size={19} color={accentColor} />
+                      <Text style={{ fontSize: 14, fontWeight: "800", color: accentColor, flexShrink: 1 }} numberOfLines={1}>
+                        {firstUniv ? "第1志望（" + firstUniv + "）とのリアル差" : "目標ラインとのリアル差"}
+                      </Text>
+                    </View>
+                    <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: accentColor }}>
+                      <Text style={{ fontSize: 11, fontWeight: "800", color: "#FFFFFF" }}>
+                        {gap === 0 ? "合格圏クリア" : isUrgent ? "今すぐ着手必須" : isModerate ? "毎日コツコツ圏" : "射程圏内"}
+                      </Text>
+                    </View>
+                  </View>
+
+                  {gap > 0 ? (
+                    <>
+                      <View style={{ flexDirection: "row", gap: 10, marginBottom: 10 }}>
+                        <View style={{ flex: 1, padding: 12, borderRadius: 12, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.8)" : "#FFFFFF" }}>
+                          <Text style={{ fontSize: 11, fontWeight: "600", color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 4 }}>
+                            目安（{benchmarkScore}点）まで
+                          </Text>
+                          <Text style={{ fontSize: 22, fontWeight: "900", color: accentColor }}>
+                            あと {gap}点
+                          </Text>
+                        </View>
+                        <View style={{ flex: 1, padding: 12, borderRadius: 12, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.8)" : "#FFFFFF" }}>
+                          <Text style={{ fontSize: 11, fontWeight: "600", color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 4 }}>
+                            必要勉強時間の目安
+                          </Text>
+                          <Text style={{ fontSize: 22, fontWeight: "900", color: isDarkTheme ? "#F8FAFC" : "#0F172A" }}>
+                            約 {totalNeededHours}時間
+                          </Text>
+                        </View>
+                      </View>
+                      <View
+                        style={{
+                          paddingVertical: 10,
+                          paddingHorizontal: 12,
+                          borderRadius: 12,
+                          backgroundColor: isDarkTheme ? "rgba(15,23,42,0.95)" : "#FFFFFF",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <Text style={{ fontSize: 12, fontWeight: "700", color: isDarkTheme ? "#CBD5E1" : "#475569" }}>
+                          {daysLeft ? "試験日まであと " + daysLeft + "日" : "120日計画での目安"}
+                        </Text>
+                        <Text style={{ fontSize: 13, fontWeight: "800", color: accentColor }}>
+                          1日 約{dailyHours.toFixed(1)}時間（{dailyMinutes}分）
+                        </Text>
+                      </View>
+                    </>
+                  ) : (
+                    <Text style={{ fontSize: 13, fontWeight: "700", color: accentColor, lineHeight: 20 }}>
+                      現在 {currentScoreValue}点 で目安ライン（{benchmarkScore}点）に到達しています。数学・専門科目の過去問演習に時間を全振りできます！
+                    </Text>
+                  )}
+                </View>
+              );
+            })()}
+
             <View style={styles.scoreCard}>
               <Text style={styles.scoreCardTitle}>スコアトラッカー</Text>
               <View style={styles.scoreFields}>
@@ -2880,119 +2992,11 @@ function AppContent({
               <Text style={styles.progressCaption}>
                 {currentScoreValue} / {targetScoreValue || '—'} 点
               </Text>
-              {(() => {
-                const firstUniv = (targetUniversities.find((u) => u && u.trim()) || "").trim();
-                const firstIdx = targetUniversities.findIndex((u) => (u || "").trim() === firstUniv);
-                const firstSummary = firstUniv && firstIdx >= 0 ? targetUniversitySummaries[firstIdx] : null;
-                const benchmarkScore =
-                  firstSummary && firstSummary.count > 0
-                    ? Math.round(firstSummary.average / 5) * 5
-                    : firstUniv
-                    ? Math.round(getUniversityPriorToeic(firstUniv) / 5) * 5
-                    : targetScoreValue || 750;
-                const gap = Math.max(0, benchmarkScore - currentScoreValue);
-                const hoursPerPoint = benchmarkScore >= 820 ? 3.0 : benchmarkScore >= 730 ? 2.4 : 1.9;
-                const totalNeededHours = Math.round(gap * hoursPerPoint);
+              </View>
 
-                let daysLeft = null;
-                if (firstUniv && typeof examSchedules === "object" && examSchedules) {
-                  const matchedEntry = Object.entries(examSchedules).find(([k, v]) =>
-                    k.includes(firstUniv) || String((v && v.university) || "").includes(firstUniv)
-                  );
-                  const entryVal = matchedEntry ? matchedEntry[1] : null;
-                  const dateStr = entryVal && (entryVal.examDate || entryVal.date);
-                  if (dateStr) {
-                    const targetDate = new Date(dateStr);
-                    if (!Number.isNaN(targetDate.getTime())) {
-                      const diffDays = Math.ceil((targetDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-                      if (diffDays > 0) daysLeft = diffDays;
-                    }
-                  }
-                }
-                const effectiveDays = daysLeft || 120;
-                const dailyHours = gap > 0 ? totalNeededHours / effectiveDays : 0;
-                const dailyMinutes = Math.round(dailyHours * 60);
-                const isUrgent = dailyHours >= 2.0;
-                const isModerate = dailyHours >= 1.0 && dailyHours < 2.0;
-                const accentColor = gap === 0 ? "#059669" : isUrgent ? "#DC2626" : isModerate ? "#D97706" : "#0F766E";
-                const cardBg = isDarkTheme
-                  ? gap === 0 ? "rgba(5, 150, 105, 0.16)" : isUrgent ? "rgba(220, 38, 38, 0.16)" : "rgba(15, 118, 110, 0.16)"
-                  : gap === 0 ? "#ECFDF5" : isUrgent ? "#FEF2F2" : isModerate ? "#FFFBEB" : "#F0FDFA";
-
-                return (
-                  <View
-                    style={{
-                      marginTop: 14,
-                      marginBottom: 4,
-                      padding: 14,
-                      borderRadius: 14,
-                      backgroundColor: cardBg,
-                      borderWidth: 1,
-                      borderColor: accentColor,
-                    }}
-                  >
-                    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                      <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
-                        <Ionicons name={gap === 0 ? "checkmark-circle" : "flame"} size={18} color={accentColor} />
-                        <Text style={{ fontSize: 13, fontWeight: "800", color: accentColor }} numberOfLines={1}>
-                          {firstUniv ? "第1志望（" + firstUniv + "）とのリアル差" : "目標ラインとのリアル差"}
-                        </Text>
-                      </View>
-                      <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: accentColor }}>
-                        <Text style={{ fontSize: 11, fontWeight: "700", color: "#FFFFFF" }}>
-                          {gap === 0 ? "合格圏クリア" : isUrgent ? "今すぐ着手必須" : isModerate ? "毎日コツコツ圏" : "射程圏内"}
-                        </Text>
-                      </View>
-                    </View>
-
-                    {gap > 0 ? (
-                      <>
-                        <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
-                          <View style={{ flex: 1, padding: 10, borderRadius: 10, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.75)" : "#FFFFFF" }}>
-                            <Text style={{ fontSize: 11, color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 2 }}>
-                              目安ライン（{benchmarkScore}点）まで
-                            </Text>
-                            <Text style={{ fontSize: 20, fontWeight: "800", color: accentColor }}>
-                              あと {gap}点
-                            </Text>
-                          </View>
-                          <View style={{ flex: 1, padding: 10, borderRadius: 10, backgroundColor: isDarkTheme ? "rgba(15,23,42,0.75)" : "#FFFFFF" }}>
-                            <Text style={{ fontSize: 11, color: isDarkTheme ? "#94A3B8" : "#64748B", marginBottom: 2 }}>
-                              必要勉強時間の目安
-                            </Text>
-                            <Text style={{ fontSize: 20, fontWeight: "800", color: isDarkTheme ? "#F8FAFC" : "#0F172A" }}>
-                              約 {totalNeededHours}時間
-                            </Text>
-                          </View>
-                        </View>
-                        <View
-                          style={{
-                            paddingVertical: 9,
-                            paddingHorizontal: 12,
-                            borderRadius: 10,
-                            backgroundColor: isDarkTheme ? "rgba(15,23,42,0.9)" : "#FFFFFF",
-                            flexDirection: "row",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <Text style={{ fontSize: 12, fontWeight: "700", color: isDarkTheme ? "#E2E8F0" : "#334155" }}>
-                            {daysLeft ? "試験日まであと" + daysLeft + "日 → 1日ノルマ" : "120日計画での1日ノルマ"}
-                          </Text>
-                          <Text style={{ fontSize: 13, fontWeight: "800", color: accentColor }}>
-                            毎日 約{dailyHours.toFixed(1)}時間（{dailyMinutes}分）
-                          </Text>
-                        </View>
-                      </>
-                    ) : (
-                      <Text style={{ fontSize: 13, fontWeight: "700", color: accentColor, lineHeight: 19 }}>
-                        現在 {currentScoreValue}点 で目安ライン（{benchmarkScore}点）に到達しています。数学・専門科目の過去問演習に時間を全振りできます！
-                      </Text>
-                    )}
-                  </View>
-                );
-              })()}
-              <View style={styles.universityScoreBox}>
+            <View style={styles.scoreCard}>
+              <Text style={styles.scoreCardTitle}>志望校別 必要TOEICスコア分析</Text>
+              <View style={[styles.universityScoreBox, { marginTop: 0 }]}>
                 <Text style={styles.universityScoreLabel}>マイページで設定した志望校</Text>
                 {targetUniversities.some((university) => university.trim()) ? (
                   <View style={styles.toeicPreferenceList}>
