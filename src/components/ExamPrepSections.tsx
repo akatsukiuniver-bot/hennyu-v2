@@ -480,7 +480,7 @@ export function InterviewPrepSection({
         intent: '自分で追加した想定質問です。結論ファーストで簡潔に答える練習をしましょう。',
         framework: ['結論を最初に一言で述べる', '具体的な根拠・エピソードを添える', '志望大学での学び・研究につなげる'],
         ng: '前置きが長くなり、質問の答えが最後になってしまう。',
-        improvement: '1分（約300字）以内で要点をまとめて話せるように整理しましょう。',
+        improvement: '1分以内で要点をまとめて話せるように整理しましょう。',
         isCustom: true as const,
       })),
     ];
@@ -760,7 +760,7 @@ export function InterviewPrepSection({
     setIsPrinting(true);
     try {
       const todayStr = new Date().toLocaleDateString('ja-JP');
-      const univHeading = activeUniversity ? escapeHtml(activeUniversity) : '志望大学（未設定）';
+      const univHeading = activeUniversity ? escapeHtml(activeUniversity) : '志望大学';
 
       const qaHtml = allQuestions
         .map((q, idx) => {
@@ -859,7 +859,7 @@ export function InterviewPrepSection({
       showsVerticalScrollIndicator={false}
       style={[styles.scroll, { backgroundColor: palette.background }]}
     >
-      <PrepCard isDarkTheme={isDarkTheme} title="1問ランダム模擬面接（60秒タイマー）">
+      <PrepCard isDarkTheme={isDarkTheme} title="ランダム模擬面接">
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
           <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: palette.accentBackground }}>
             <Text style={{ fontSize: 11, fontWeight: '700', color: palette.accent }}>{currentMock?.category}</Text>
@@ -882,7 +882,7 @@ export function InterviewPrepSection({
           >
             <Ionicons name={isTimerRunning ? 'pause' : 'play'} size={16} color="#FFFFFF" />
             <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF' }}>
-              {isTimerRunning ? '一時停止' : secondsLeft === 0 ? 'もう一度60秒' : 'タイマー開始'}
+              {isTimerRunning ? '一時停止' : secondsLeft === 0 ? '再スタート' : 'タイマー開始'}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -908,25 +908,22 @@ export function InterviewPrepSection({
         >
           <Ionicons name={showMockHint ? 'eye-off-outline' : 'eye-outline'} size={15} color={palette.accent} />
           <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
-            {showMockHint ? 'カンペ・深掘り質問を隠す' : '自分の回答メモ・深掘り質問を見る'}
+            {showMockHint ? '回答メモを隠す' : '回答メモを見る'}
           </Text>
         </TouchableOpacity>
         {showMockHint && currentMock && (
           <View style={{ marginTop: 8, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.input, gap: 8 }}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
-              自分の回答メモ{activeUniversity ? `（${activeUniversity}）` : ''}：
-            </Text>
             <Text style={{ fontSize: 13, lineHeight: 19, color: palette.text }}>
-              {currentMockAnswer || '（まだ下の質問欄に回答が入力されていません）'}
+              {currentMockAnswer || '未入力'}
             </Text>
             {currentMockFollowUps.length > 0 && (
               <View style={{ marginTop: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: palette.border, gap: 6 }}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>想定される深掘り質問：</Text>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>深掘り質問</Text>
                 {currentMockFollowUps.map((fu) => (
                   <View key={fu.id} style={{ paddingLeft: 8, borderLeftWidth: 2, borderLeftColor: palette.accent }}>
-                    <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.text }}>・{fu.question}</Text>
+                    <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.text }}>{fu.question}</Text>
                     {fu.answer.trim().length > 0 && (
-                      <Text style={{ fontSize: 12, color: palette.muted, marginTop: 2 }}>→ {fu.answer}</Text>
+                      <Text style={{ fontSize: 12, color: palette.muted, marginTop: 2 }}>{fu.answer}</Text>
                     )}
                   </View>
                 ))}
@@ -936,8 +933,7 @@ export function InterviewPrepSection({
         )}
       </PrepCard>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="面接質問ノート＆回答作成">
-        {/* 志望大学タブ */}
+      <PrepCard isDarkTheme={isDarkTheme} title="面接質問ノート">
         {preferredUniversities.length > 0 && (
           <ScrollView
             horizontal
@@ -969,7 +965,6 @@ export function InterviewPrepSection({
           </ScrollView>
         )}
 
-        {/* 進捗サマリーバー */}
         <View
           style={{
             padding: 11,
@@ -983,7 +978,7 @@ export function InterviewPrepSection({
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <Text style={{ fontSize: 12, fontWeight: '700', color: palette.text }}>
-              回答作成の進捗：{answeredCount} / {allQuestions.length} 問
+              回答進捗：{answeredCount} / {allQuestions.length}
             </Text>
             <Text style={{ fontSize: 12, fontWeight: '800', color: palette.accent }}>{progressRatio}%</Text>
           </View>
@@ -999,7 +994,6 @@ export function InterviewPrepSection({
           </View>
         </View>
 
-        {/* 操作ツールバー（質問追加・並び替え・印刷） */}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 }}>
           <TouchableOpacity
             accessibilityRole="button"
@@ -1044,7 +1038,7 @@ export function InterviewPrepSection({
           >
             <Ionicons name="swap-vertical-outline" size={15} color={isReorderMode ? '#F59E0B' : palette.muted} />
             <Text style={{ fontSize: 11.5, fontWeight: '700', color: isReorderMode ? '#F59E0B' : palette.muted }}>
-              {isReorderMode ? '並び替え完了' : '順番変更'}
+              {isReorderMode ? '完了' : '順番変更'}
             </Text>
           </TouchableOpacity>
 
@@ -1070,7 +1064,6 @@ export function InterviewPrepSection({
           </TouchableOpacity>
         </View>
 
-        {/* オリジナル質問の追加フォーム（上部にも即座に表示） */}
         {isAddingQuestion && (
           <View
             style={{
@@ -1084,13 +1077,13 @@ export function InterviewPrepSection({
             }}
           >
             <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
-              オリジナル質問を追加
+              新しい質問
             </Text>
             <TextInput
               autoFocus
               maxLength={200}
               onChangeText={setNewQuestionText}
-              placeholder="例：サークルや部活動で学んだことは何ですか？"
+              placeholder="質問文を入力"
               placeholderTextColor="#94A3B8"
               style={[
                 styles.noteInput,
@@ -1114,31 +1107,12 @@ export function InterviewPrepSection({
                 onPress={handleAddCustomQuestion}
                 style={{ paddingHorizontal: 16, paddingVertical: 7, borderRadius: 8, backgroundColor: '#2C6E6B' }}
               >
-                <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>追加する</Text>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>追加</Text>
               </TouchableOpacity>
             </View>
           </View>
         )}
 
-        {isReorderMode && (
-          <View
-            style={{
-              marginBottom: 10,
-              paddingHorizontal: 12,
-              paddingVertical: 8,
-              borderRadius: 10,
-              backgroundColor: 'rgba(217, 119, 6, 0.12)',
-              borderWidth: 1,
-              borderColor: 'rgba(217, 119, 6, 0.35)',
-            }}
-          >
-            <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#F59E0B' }}>
-              右側の ↑ ↓ ボタンで質問の順番を入れ替えられます。終わったら「並び替え完了」を押してください。
-            </Text>
-          </View>
-        )}
-
-        {/* 質問リスト */}
         <View style={{ gap: 10 }}>
           {allQuestions.map((question, qIndex) => {
             const isExpanded = !isReorderMode && expandedQuestion === question.id;
@@ -1170,7 +1144,6 @@ export function InterviewPrepSection({
                   style={[styles.questionButton, { paddingVertical: 13, paddingHorizontal: 14 }]}
                 >
                   <View style={{ flex: 1, paddingRight: 10 }}>
-                    {/* 上段：Q番号バッジ + カテゴリ */}
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 5 }}>
                       <View
                         style={{
@@ -1195,12 +1168,10 @@ export function InterviewPrepSection({
                       </Text>
                     </View>
 
-                    {/* 中段：質問文（広々と読みやすく表示） */}
                     <Text style={[styles.questionText, { color: palette.text, fontSize: 14.5, lineHeight: 21 }]}>
                       {question.question}
                     </Text>
 
-                    {/* 下段：ステータスバッジ（回答済・深掘り件数） */}
                     {hasContent && (
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 7 }}>
                         {charCount > 0 && (
@@ -1217,7 +1188,7 @@ export function InterviewPrepSection({
                           >
                             <Ionicons name="checkmark-circle" size={12} color={palette.accent} />
                             <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.accent }}>
-                              回答済（{charCount}字・約{estSeconds}秒）
+                              回答済
                             </Text>
                           </View>
                         )}
@@ -1235,7 +1206,7 @@ export function InterviewPrepSection({
                           >
                             <Ionicons name="git-branch-outline" size={11} color={palette.muted} />
                             <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.muted }}>
-                              深掘り {followUps.length}問
+                              深掘り {followUps.length}
                             </Text>
                           </View>
                         )}
@@ -1243,7 +1214,6 @@ export function InterviewPrepSection({
                     )}
                   </View>
 
-                  {/* 右端：通常時は開閉アイコン、並び替えモード時のみ ↑↓ ボタン */}
                   {isReorderMode ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                       <TouchableOpacity
@@ -1303,17 +1273,15 @@ export function InterviewPrepSection({
                   )}
                 </TouchableOpacity>
 
-                {/* アコーディオン展開時の詳細エリア */}
                 {isExpanded && (
                   <View style={[styles.questionDetails, { borderTopColor: palette.border, backgroundColor: palette.background }]}>
-                    {/* 1. 自分の回答入力 */}
-                    <InfoLabel isDarkTheme={isDarkTheme} label="1. 自分の回答メモ（印刷ノートに反映）">
+                    <InfoLabel isDarkTheme={isDarkTheme} label="回答メモ">
                       <TextInput
                         editable={isAnswersLoaded}
                         maxLength={800}
                         multiline
                         onChangeText={(val) => updateAnswer(question.id, val)}
-                        placeholder="結論ファーストで本番話す内容をメモ（約300字＝1分目安）"
+                        placeholder="回答を入力"
                         placeholderTextColor="#94A3B8"
                         style={[
                           styles.noteInput,
@@ -1323,21 +1291,15 @@ export function InterviewPrepSection({
                         value={savedAnswer}
                       />
                       <Text style={{ fontSize: 11, color: palette.muted, textAlign: 'right', marginTop: 4 }}>
-                        現在 {charCount}字（話す目安：約{estSeconds}秒）
+                        {charCount}字 / 約{estSeconds}秒
                       </Text>
                     </InfoLabel>
 
-                    {/* 2. 深掘り質問セクション */}
                     <View style={{ marginTop: 4, paddingTop: 12, borderTopWidth: 1, borderTopColor: palette.border }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                        <View>
-                          <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
-                            2. 深掘り質問（面接官の追加質問対策）
-                          </Text>
-                          <Text style={{ fontSize: 10.5, color: palette.muted, marginTop: 1 }}>
-                            「なぜ？」「具体的には？」など続けて聞かれそうな質問を登録
-                          </Text>
-                        </View>
+                        <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
+                          深掘り質問
+                        </Text>
                         <TouchableOpacity
                           accessibilityRole="button"
                           onPress={() => {
@@ -1380,7 +1342,7 @@ export function InterviewPrepSection({
                             autoFocus
                             maxLength={200}
                             onChangeText={setNewFollowUpQ}
-                            placeholder="深掘り質問（例：なぜそのテーマに興味を持ったのですか？）"
+                            placeholder="深掘り質問を入力"
                             placeholderTextColor="#94A3B8"
                             style={[
                               styles.noteInput,
@@ -1392,7 +1354,7 @@ export function InterviewPrepSection({
                             maxLength={500}
                             multiline
                             onChangeText={setNewFollowUpA}
-                            placeholder="深掘りに対する回答メモ（あとから入力でもOK）"
+                            placeholder="回答を入力"
                             placeholderTextColor="#94A3B8"
                             style={[
                               styles.noteInput,
@@ -1414,16 +1376,10 @@ export function InterviewPrepSection({
                               onPress={() => handleAddFollowUp(question.id)}
                               style={{ paddingHorizontal: 14, paddingVertical: 6, borderRadius: 8, backgroundColor: '#2C6E6B' }}
                             >
-                              <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>保存する</Text>
+                              <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>保存</Text>
                             </TouchableOpacity>
                           </View>
                         </View>
-                      )}
-
-                      {followUps.length === 0 && addingFollowUpForId !== question.id && (
-                        <Text style={{ fontSize: 11.5, color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
-                          まだ深掘り質問は登録されていません。
-                        </Text>
                       )}
 
                       {followUps.map((fu, fuIdx) => (
@@ -1457,7 +1413,7 @@ export function InterviewPrepSection({
                             maxLength={500}
                             multiline
                             onChangeText={(text) => handleUpdateFollowUpAnswer(question.id, fu.id, text)}
-                            placeholder="この深掘り質問への回答を入力"
+                            placeholder="回答を入力"
                             placeholderTextColor="#94A3B8"
                             style={[
                               styles.noteInput,
@@ -1470,7 +1426,6 @@ export function InterviewPrepSection({
                       ))}
                     </View>
 
-                    {/* 3. 回答のヒント・構成ガイド */}
                     <View
                       style={{
                         marginTop: 6,
@@ -1483,7 +1438,7 @@ export function InterviewPrepSection({
                       }}
                     >
                       <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
-                        回答の組み立てヒント
+                        回答のポイント
                       </Text>
                       <Text style={[styles.bodyText, { color: palette.muted, fontSize: 12 }]}>
                         狙い：{question.intent}
@@ -1514,7 +1469,7 @@ export function InterviewPrepSection({
                         }}
                       >
                         <Text style={{ fontSize: 12.5, fontWeight: '700', color: '#E11D48' }}>
-                          このオリジナル質問を削除する
+                          この質問を削除
                         </Text>
                       </TouchableOpacity>
                     )}
@@ -1526,15 +1481,12 @@ export function InterviewPrepSection({
         </View>
       </PrepCard>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="志望校ごとの準備メモ">
-        <Text style={[styles.helperText, { color: palette.muted }]}>
-          志望動機と研究室キーワードを端末内に保存します。
-        </Text>
+      <PrepCard isDarkTheme={isDarkTheme} title="志望校メモ">
         {preferredUniversities.length === 0 ? (
           <View style={styles.emptyNotes}>
-            <Text style={[styles.bodyText, { color: palette.muted }]}>マイページで志望校を登録すると、大学ごとのメモを作成できます。</Text>
+            <Text style={[styles.bodyText, { color: palette.muted }]}>マイページで志望校を登録すると作成できます。</Text>
             <TouchableOpacity accessibilityRole="button" onPress={onOpenMyPage} style={[styles.actionButton, { backgroundColor: palette.accent }]}>
-              <Text style={styles.actionButtonText}>マイページで志望校を登録</Text>
+              <Text style={styles.actionButtonText}>志望校を登録</Text>
             </TouchableOpacity>
           </View>
         ) : preferredUniversities.map(({ university, rank }) => (
@@ -1547,7 +1499,7 @@ export function InterviewPrepSection({
               maxLength={600}
               multiline
               onChangeText={(value) => updateNote(university, 'motivation', value)}
-              placeholder="高専での経験と、本学で学びたいことをつなげる"
+              placeholder="志望動機を入力"
               placeholderTextColor="#94A3B8"
               style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
               textAlignVertical="top"
@@ -1560,7 +1512,7 @@ export function InterviewPrepSection({
               maxLength={400}
               multiline
               onChangeText={(value) => updateNote(university, 'research', value)}
-              placeholder="研究室名、教員名、興味のある技術・テーマなど"
+              placeholder="研究室名・教員名・キーワードを入力"
               placeholderTextColor="#94A3B8"
               style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
               textAlignVertical="top"
@@ -1571,7 +1523,7 @@ export function InterviewPrepSection({
       </PrepCard>
 
       <Checklist
-        helper="入室ノック・1分300字スピーチ・持ち物など本番直前の最終確認です。"
+        helper="入室・時間配分・持ち物の最終確認"
         isDarkTheme={isDarkTheme}
         items={interviewChecklistItems}
         storageKey={INTERVIEW_CHECKLIST_KEY}
