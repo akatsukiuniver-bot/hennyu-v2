@@ -343,7 +343,7 @@ const interviewQuestionGroups: { category: string; questions: InterviewQuestion[
     questions: [
       {
         id: 'research',
-        question: '卒業研究や実験・実習の内容を、分かりやすく説明してください。',
+        question: '卒業研究の内容を、分かりやすく説明してください。',
         intent: '専門知識を整理して伝える力、自分の担当と工夫、結果から学ぶ力を確認します。',
         framework: ['背景・目的：何を解決したかったか', '方法・自分の役割：何をどう工夫したか', '結果・学び：結果と次に深めたい点'],
         ng: '専門用語を並べるだけで、目的や自分の貢献が伝わらない。',
@@ -372,7 +372,7 @@ const interviewQuestionGroups: { category: string; questions: InterviewQuestion[
       },
       {
         id: 'strong-subject',
-        question: '高専で最も得意だった専門科目や実験テーマは何ですか？',
+        question: '高専で最も得意だった専門科目は何ですか？',
         intent: '基礎理解の深さと、学びを自分の言葉で分かりやすく伝える力を確認します。',
         framework: ['結論：科目・テーマを一つ選ぶ', '根拠：理解できている概念や工夫した経験', '展望：志望分野・研究での活用'],
         ng: '科目名だけを答える、または理解が曖昧な難しい用語を並べる。',
@@ -588,13 +588,13 @@ export function InterviewPrepSection({
           const numStr = String(globalQIndex).padStart(2, '0');
           const userAns = (answers[q.id] || '').trim();
           const answerBlock = userAns
-            ? '<div class="ans-box">' + escapeHtml(userAns) + '</div>'
-            : '<div class="ans-box empty"><div class="line"></div><div class="line"></div></div>';
+            ? '<div class="ans-area filled">' + escapeHtml(userAns) + '</div>'
+            : '<div class="ans-area empty"><div class="ruled-line"></div><div class="ruled-line"></div></div>';
 
-          return '<div class="q-item">' +
-            '<div class="q-row">' +
-              '<span class="q-num">Q' + numStr + '</span>' +
-              '<span class="q-text">' + escapeHtml(q.question) + '</span>' +
+          return '<div class="q-block">' +
+            '<div class="q-head">' +
+              '<span class="q-badge">Q' + numStr + '</span>' +
+              '<span class="q-title">' + escapeHtml(q.question) + '</span>' +
             '</div>' +
             answerBlock +
             '</div>';
@@ -603,26 +603,35 @@ export function InterviewPrepSection({
 
       const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
         '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
-        '@page { size: A4; margin: 11mm 12mm; }' +
-        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #334155; margin: 0; padding: 0; font-size: 11px; line-height: 1.55; background: #ffffff; }' +
-        '.header { display: flex; justify-content: space-between; align-items: flex-end; background: #f4f8f7; border: 1px solid #d5e3e0; border-bottom: 2px solid #9cc2bb; padding: 11px 16px; border-radius: 9px; margin-bottom: 11px; }' +
-        '.univ-name { font-size: 17px; font-weight: 800; color: #1e293b; margin: 0; letter-spacing: 0.03em; }' +
-        '.sub-title { font-size: 10px; font-weight: 600; color: #64748b; margin-top: 2px; }' +
-        '.date { font-size: 9.5px; color: #64748b; }' +
-        '.q-item { border: 1px solid #e2e8f0; border-left: 3px solid #9cc2bb; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; background: #fafcfb; page-break-inside: avoid; }' +
-        '.q-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 4px; }' +
-        '.q-num { background: #e6f0ee; color: #3b6e66; border: 1px solid #c3dcd7; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }' +
-        '.q-text { font-size: 11px; font-weight: 700; color: #1e293b; }' +
-        '.ans-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 9px; font-size: 10.5px; line-height: 1.6; color: #334155; }' +
-        '.ans-box.empty { padding: 5px 9px; }' +
-        '.line { height: 17px; border-bottom: 1px dashed #e2e8f0; }' +
-        '.line:last-child { border-bottom: none; }' +
+        '@page { size: A4; margin: 10mm 11mm; }' +
+        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #334155; margin: 0; padding: 0; font-size: 10.5px; line-height: 1.55; background: #ffffff; }' +
+        '.sheet { position: relative; border: 1px solid #dbe5e3; border-radius: 10px; background: #fdfefe; padding: 14px 18px 14px 36px; }' +
+        '.margin-line { position: absolute; top: 0; bottom: 0; left: 24px; width: 1px; background: #e8d5d8; }' +
+        '.holes { position: absolute; top: 36px; bottom: 36px; left: 7px; display: flex; flex-direction: column; justify-content: space-between; }' +
+        '.hole { width: 10px; height: 10px; border-radius: 50%; background: #f1f5f9; border: 1px solid #cbd5e1; }' +
+        '.header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid #a7ccc5; padding-bottom: 8px; margin-bottom: 10px; }' +
+        '.univ-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: #6b9e95; margin-bottom: 2px; }' +
+        '.univ-name { font-size: 18px; font-weight: 800; color: #1e293b; margin: 0; letter-spacing: 0.04em; }' +
+        '.date-pill { font-size: 9px; font-weight: 600; color: #64748b; background: #f4f8f7; border: 1px solid #dce8e6; padding: 2px 9px; border-radius: 999px; }' +
+        '.q-block { padding: 6px 2px 7px; border-bottom: 1px solid #edf2f2; page-break-inside: avoid; }' +
+        '.q-block:last-child { border-bottom: none; padding-bottom: 0; }' +
+        '.q-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }' +
+        '.q-badge { display: inline-block; background: #eaf3f1; color: #467a71; border: 1px solid #c6ded9; font-size: 8.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; letter-spacing: 0.04em; flex-shrink: 0; }' +
+        '.q-title { font-size: 11px; font-weight: 700; color: #1e293b; }' +
+        '.ans-area { margin-left: 6px; padding: 4px 10px; border-left: 2px solid #cbe0dc; background: #f9fbfb; border-radius: 0 6px 6px 0; font-size: 10.5px; line-height: 1.65; color: #334155; }' +
+        '.ans-area.empty { padding: 3px 10px; }' +
+        '.ruled-line { height: 16px; border-bottom: 1px dashed #dce6e5; }' +
+        '.ruled-line:last-child { border-bottom: none; }' +
         '</style></head><body>' +
-        '<div class="header">' +
-          '<div><h1 class="univ-name">' + univHeading + '</h1><div class="sub-title">面接 質問・回答ノート</div></div>' +
-          '<span class="date">' + todayStr + '</span>' +
+        '<div class="sheet">' +
+          '<div class="margin-line"></div>' +
+          '<div class="holes"><div class="hole"></div><div class="hole"></div><div class="hole"></div></div>' +
+          '<div class="header">' +
+            '<div><div class="univ-label">INTERVIEW NOTE</div><h1 class="univ-name">' + univHeading + '</h1></div>' +
+            '<span class="date-pill">' + todayStr + '</span>' +
+          '</div>' +
+          qaHtml +
         '</div>' +
-        qaHtml +
         '</body></html>';
 
       await Print.printAsync({ html });
