@@ -470,7 +470,7 @@ const librarySubjectColors: Record<string, string> = {
 const appTabs: { value: AppTab; label: string; icon: string }[] = [
   { value: 'home', label: 'ホーム', icon: '⌂' },
   { value: 'library', label: 'カレンダー', icon: '⧉' },
-  { value: 'articles', label: '体験記', icon: '▤' },
+  { value: 'articles', label: '体験記', icon: 'document-text-outline' },
   { value: 'study', label: '試験対策', icon: '✎' },
   { value: 'mypage', label: 'マイページ', icon: '◉' },
 ];
@@ -2350,6 +2350,10 @@ function AppContent({
             contentContainerStyle={styles.listContent}
             data={filteredArticles}
             keyExtractor={(item) => item.id}
+            initialNumToRender={12}
+            maxToRenderPerBatch={10}
+            windowSize={5}
+            removeClippedSubviews={true}
             keyboardShouldPersistTaps="handled"
             ListEmptyComponent={
               <View style={styles.emptyState}>
