@@ -52,7 +52,7 @@ const getPalette = (isDarkTheme: boolean): PrepPalette => isDarkTheme
 const INTERVIEW_CHECKLIST_KEY = '@exam_prep_interview_checklist_v1';
 const ESSAY_CHECKLIST_KEY = '@exam_prep_essay_checklist_v1';
 const INTERVIEW_NOTES_KEY = '@exam_prep_interview_notes_v1';
-const INTERVIEW_ANSWERS_KEY = '@exam_prep_interview_answers_v1';
+const INTERVIEW_ANSWERS_KEY = '@exam_prep_interview_answers_v2';
 const ORAL_DRILL_CHECKED_KEY = '@exam_prep_oral_drill_checked_v1';
 
 type OralDrillItem = {
@@ -436,7 +436,8 @@ export function InterviewPrepSection({
   const [expandedQuestion, setExpandedQuestion] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, InterviewNote>>({});
   const [isNotesLoaded, setIsNotesLoaded] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answersByUniv, setAnswersByUniv] = useState<Record<string, Record<string, string>>>({});
+  const [selectedUnivIndex, setSelectedUnivIndex] = useState(0);
   const [isAnswersLoaded, setIsAnswersLoaded] = useState(false);
   const [mockIndex, setMockIndex] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(60);
@@ -489,11 +490,17 @@ export function InterviewPrepSection({
         if (storedAnswers !== null && isMounted) {
           const parsedAns: unknown = JSON.parse(storedAnswers);
           if (isRecord(parsedAns)) {
-            const restoredAns: Record<string, string> = {};
-            for (const [qid, val] of Object.entries(parsedAns)) {
-              if (typeof val === 'string') restoredAns[qid] = val;
+            const restoredMap: Record<string, Record<string, string>> = {};
+            for (const [k, v] of Object.entries(parsedAns)) {
+              if (isRecord(v)) {
+                const inner: Record<string, string> = {};
+                for (const [qid, text] of Object.entries(v)) {
+                  if (typeof text === 'string') inner[qid] = text;
+                }
+                restoredMap[k] = inner;
+              }
             }
-            setAnswers(restoredAns);
+            setAnswersByUniv(restoredMap);
           }
         }
         if (storedDrills !== null && isMounted) {
@@ -522,8 +529,8 @@ export function InterviewPrepSection({
 
   useEffect(() => {
     if (!isAnswersLoaded) return;
-    void AsyncStorage.setItem(INTERVIEW_ANSWERS_KEY, JSON.stringify(answers));
-  }, [isAnswersLoaded, answers]);
+    void AsyncStorage.setItem(INTERVIEW_ANSWERS_KEY, JSON.stringify(answersByUniv));
+  }, [isAnswersLoaded, answersByUniv]);
 
   useEffect(() => {
     if (!isDrillsLoaded) return;
@@ -541,8 +548,19 @@ export function InterviewPrepSection({
     }));
   };
 
+  const safeUnivIdx = preferredUniversities.length > 0 ? Math.min(selectedUnivIndex, preferredUniversities.length - 1) : 0;
+  const activeUniversity = preferredUniversities[safeUnivIdx]?.university ?? '';
+  const activeUnivKey = activeUniversity || '__default__';
+  const answers = answersByUniv[activeUnivKey] ?? {};
+
   const updateAnswer = (questionId: string, value: string) => {
-    setAnswers((current) => ({ ...current, [questionId]: value }));
+    setAnswersByUniv((current) => ({
+      ...current,
+      [activeUnivKey]: {
+        ...(current[activeUnivKey] ?? {}),
+        [questionId]: value,
+      },
+    }));
   };
 
   const toggleDrillMastered = (id: string) => {
@@ -569,6 +587,7 @@ export function InterviewPrepSection({
     setIsPrinting(true);
     try {
       const todayStr = new Date().toLocaleDateString('ja-JP');
+      const univHeading = activeUniversity ? escapeHtml(activeUniversity) : '志望大学（未設定）';
       let globalQIndex = 0;
 
       const qaHtml = interviewQuestionGroups.flatMap((group) =>
@@ -593,20 +612,24 @@ export function InterviewPrepSection({
       const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
         '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
         '@page { size: A4; margin: 11mm 12mm; }' +
-        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #0f172a; margin: 0; padding: 0; font-size: 11px; line-height: 1.55; background: #ffffff; }' +
-        '.header { display: flex; justify-content: space-between; align-items: center; background: #134e4a; color: #ffffff; padding: 11px 16px; border-radius: 10px; border-bottom: 3.5px solid #f59e0b; margin-bottom: 12px; }' +
-        '.header h1 { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: 0.04em; }' +
-        '.header .date { font-size: 10px; font-weight: 700; color: #fde68a; }' +
-        '.q-item { border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 8px; padding: 8px 11px; margin-bottom: 8px; background: #f8fafc; page-break-inside: avoid; }' +
-        '.q-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }' +
-        '.q-num { background: #134e4a; color: #ffffff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }' +
-        '.q-text { font-size: 11.5px; font-weight: 800; color: #0f172a; }' +
-        '.ans-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 11px; line-height: 1.6; color: #1e293b; }' +
-        '.ans-box.empty { padding: 6px 10px; }' +
-        '.line { height: 18px; border-bottom: 1px dashed #cbd5e1; }' +
+        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #334155; margin: 0; padding: 0; font-size: 11px; line-height: 1.55; background: #ffffff; }' +
+        '.header { display: flex; justify-content: space-between; align-items: flex-end; background: #f4f8f7; border: 1px solid #d5e3e0; border-bottom: 2px solid #9cc2bb; padding: 11px 16px; border-radius: 9px; margin-bottom: 11px; }' +
+        '.univ-name { font-size: 17px; font-weight: 800; color: #1e293b; margin: 0; letter-spacing: 0.03em; }' +
+        '.sub-title { font-size: 10px; font-weight: 600; color: #64748b; margin-top: 2px; }' +
+        '.date { font-size: 9.5px; color: #64748b; }' +
+        '.q-item { border: 1px solid #e2e8f0; border-left: 3px solid #9cc2bb; border-radius: 7px; padding: 7px 10px; margin-bottom: 7px; background: #fafcfb; page-break-inside: avoid; }' +
+        '.q-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 4px; }' +
+        '.q-num { background: #e6f0ee; color: #3b6e66; border: 1px solid #c3dcd7; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }' +
+        '.q-text { font-size: 11px; font-weight: 700; color: #1e293b; }' +
+        '.ans-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 9px; font-size: 10.5px; line-height: 1.6; color: #334155; }' +
+        '.ans-box.empty { padding: 5px 9px; }' +
+        '.line { height: 17px; border-bottom: 1px dashed #e2e8f0; }' +
         '.line:last-child { border-bottom: none; }' +
         '</style></head><body>' +
-        '<div class="header"><h1>面接質問・回答ノート</h1><span class="date">' + todayStr + '</span></div>' +
+        '<div class="header">' +
+          '<div><h1 class="univ-name">' + univHeading + '</h1><div class="sub-title">面接 質問・回答ノート</div></div>' +
+          '<span class="date">' + todayStr + '</span>' +
+        '</div>' +
         qaHtml +
         '</body></html>';
 
@@ -697,6 +720,42 @@ export function InterviewPrepSection({
       </PrepCard>
 
       <PrepCard isDarkTheme={isDarkTheme} title="頻出質問と自分の回答メモ">
+        {preferredUniversities.length > 0 && (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 6, marginBottom: 10 }}
+          >
+            {preferredUniversities.map(({ university, rank }, idx) => {
+              const isSelected = idx === safeUnivIdx;
+              return (
+                <TouchableOpacity
+                  key={rank + '-' + university}
+                  accessibilityRole="button"
+                  onPress={() => setSelectedUnivIndex(idx)}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    borderRadius: 999,
+                    borderWidth: 1,
+                    borderColor: isSelected ? palette.accent : palette.border,
+                    backgroundColor: isSelected ? palette.accentBackground : palette.input,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 12,
+                      fontWeight: '700',
+                      color: isSelected ? palette.accent : palette.muted,
+                    }}
+                  >
+                    第{rank}希望：{university}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        )}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
           <Text style={[styles.helperText, { color: palette.muted, marginBottom: 0, flex: 1 }]}>
             各質問をタップして自分の回答を保存できます（1分≒300字目安）。
@@ -709,7 +768,7 @@ export function InterviewPrepSection({
           >
             <Ionicons name="print-outline" size={15} color="#FFFFFF" />
             <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>
-              {isPrinting ? '準備中...' : '回答一覧を印刷'}
+              {isPrinting ? '準備中...' : activeUniversity ? 'この大学で印刷' : '回答一覧を印刷'}
             </Text>
           </TouchableOpacity>
         </View>
