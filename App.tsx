@@ -495,9 +495,18 @@ function BottomTabBar({
             onPress={() => onTabChange(tab.value)}
             style={styles.bottomTab}
           >
-            <Text style={[styles.bottomTabIcon, isSelected && styles.bottomTabSelected]}>
-              {tab.icon}
-            </Text>
+            {tab.value === 'articles' ? (
+              <Ionicons
+                name={isSelected ? 'document-text' : 'document-text-outline'}
+                size={18}
+                color={isSelected ? '#0F766E' : '#64748B'}
+                style={{ marginBottom: 2 }}
+              />
+            ) : (
+              <Text style={[styles.bottomTabIcon, isSelected && styles.bottomTabSelected]}>
+                {tab.icon}
+              </Text>
+            )}
             <Text
               numberOfLines={1}
               adjustsFontSizeToFit
