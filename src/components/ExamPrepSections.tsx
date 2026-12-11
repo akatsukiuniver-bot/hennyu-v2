@@ -429,10 +429,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function InterviewPrepSection({
   isDarkTheme,
   targetUniversities,
-  onOpenMyPage,
 }: ThemeProps & {
   targetUniversities: string[];
-  onOpenMyPage: () => void;
+  onOpenMyPage?: () => void;
 }) {
   const palette = getPalette(isDarkTheme);
   const baseQuestions = interviewQuestionGroups.flatMap((group) =>
@@ -440,9 +439,6 @@ export function InterviewPrepSection({
   );
 
   const [expandedQuestion, setExpandedQuestion] = useState<string | null>(null);
-  const [notes, setNotes] = useState<Record<string, InterviewNote>>({});
-  const [isNotesLoaded, setIsNotesLoaded] = useState(false);
-
   const [answersByUniv, setAnswersByUniv] = useState<Record<string, Record<string, string>>>({});
   const [selectedUnivIndex, setSelectedUnivIndex] = useState(0);
   const [isAnswersLoaded, setIsAnswersLoaded] = useState(false);
@@ -511,26 +507,12 @@ export function InterviewPrepSection({
     let isMounted = true;
     const loadAllData = async () => {
       try {
-        const [storedNotes, storedAnswers, storedCustom, storedOrder, storedFollowUps] = await Promise.all([
-          AsyncStorage.getItem(INTERVIEW_NOTES_KEY),
+        const [storedAnswers, storedCustom, storedOrder, storedFollowUps] = await Promise.all([
           AsyncStorage.getItem(INTERVIEW_ANSWERS_KEY),
           AsyncStorage.getItem(INTERVIEW_CUSTOM_QUESTIONS_KEY),
           AsyncStorage.getItem(INTERVIEW_QUESTION_ORDER_KEY),
           AsyncStorage.getItem(INTERVIEW_FOLLOWUPS_KEY),
         ]);
-
-        if (storedNotes !== null && isMounted) {
-          const parsed: unknown = JSON.parse(storedNotes);
-          if (isRecord(parsed)) {
-            const restored: Record<string, InterviewNote> = {};
-            for (const [university, value] of Object.entries(parsed)) {
-              if (isRecord(value) && typeof value.motivation === 'string' && typeof value.research === 'string') {
-                restored[university] = { motivation: value.motivation, research: value.research };
-              }
-            }
-            setNotes(restored);
-          }
-        }
 
         if (storedAnswers !== null && isMounted) {
           const parsedAns: unknown = JSON.parse(storedAnswers);
@@ -592,7 +574,6 @@ export function InterviewPrepSection({
         Alert.alert('読み込みエラー', getErrorMessage(error, '保存済みデータを読み込めませんでした。'));
       } finally {
         if (isMounted) {
-          setIsNotesLoaded(true);
           setIsAnswersLoaded(true);
           setIsCustomLoaded(true);
         }
@@ -603,11 +584,6 @@ export function InterviewPrepSection({
       isMounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (!isNotesLoaded) return;
-    void AsyncStorage.setItem(INTERVIEW_NOTES_KEY, JSON.stringify(notes));
-  }, [isNotesLoaded, notes]);
 
   useEffect(() => {
     if (!isAnswersLoaded) return;
@@ -637,17 +613,6 @@ export function InterviewPrepSection({
 
   const answeredCount = allQuestions.filter((q) => (answers[q.id] ?? '').trim().length > 0).length;
   const progressRatio = allQuestions.length > 0 ? Math.round((answeredCount / allQuestions.length) * 100) : 0;
-
-  const updateNote = (university: string, field: keyof InterviewNote, value: string) => {
-    setNotes((current) => ({
-      ...current,
-      [university]: {
-        motivation: current[university]?.motivation ?? '',
-        research: current[university]?.research ?? '',
-        [field]: value,
-      },
-    }));
-  };
 
   const updateAnswer = (questionId: string, value: string) => {
     setAnswersByUniv((current) => ({
@@ -1480,55 +1445,6 @@ export function InterviewPrepSection({
           })}
         </View>
       </PrepCard>
-
-      <PrepCard isDarkTheme={isDarkTheme} title="志望校メモ">
-        {preferredUniversities.length === 0 ? (
-          <View style={styles.emptyNotes}>
-            <Text style={[styles.bodyText, { color: palette.muted }]}>マイページで志望校を登録すると作成できます。</Text>
-            <TouchableOpacity accessibilityRole="button" onPress={onOpenMyPage} style={[styles.actionButton, { backgroundColor: palette.accent }]}>
-              <Text style={styles.actionButtonText}>志望校を登録</Text>
-            </TouchableOpacity>
-          </View>
-        ) : preferredUniversities.map(({ university, rank }) => (
-          <View key={rank + '-' + university} style={[styles.universityNoteCard, { borderColor: palette.border }]}>
-            <Text style={[styles.noteUniversity, { color: palette.text }]}>第{rank}希望 {university}</Text>
-            <Text style={[styles.inputLabel, { color: palette.muted }]}>志望動機メモ</Text>
-            <TextInput
-              accessibilityLabel={university + 'の志望動機メモ'}
-              editable={isNotesLoaded}
-              maxLength={600}
-              multiline
-              onChangeText={(value) => updateNote(university, 'motivation', value)}
-              placeholder="志望動機を入力"
-              placeholderTextColor="#94A3B8"
-              style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
-              textAlignVertical="top"
-              value={notes[university]?.motivation ?? ''}
-            />
-            <Text style={[styles.inputLabel, { color: palette.muted }]}>研究室・キーワード</Text>
-            <TextInput
-              accessibilityLabel={university + 'で研究したい内容のメモ'}
-              editable={isNotesLoaded}
-              maxLength={400}
-              multiline
-              onChangeText={(value) => updateNote(university, 'research', value)}
-              placeholder="研究室名・教員名・キーワードを入力"
-              placeholderTextColor="#94A3B8"
-              style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text }]}
-              textAlignVertical="top"
-              value={notes[university]?.research ?? ''}
-            />
-          </View>
-        ))}
-      </PrepCard>
-
-      <Checklist
-        helper="入室・時間配分・持ち物の最終確認"
-        isDarkTheme={isDarkTheme}
-        items={interviewChecklistItems}
-        storageKey={INTERVIEW_CHECKLIST_KEY}
-        title="面接直前チェックリスト"
-      />
     </ScrollView>
   );
 }
