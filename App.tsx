@@ -2902,8 +2902,11 @@ function AppContent({
                   const entryVal = matchedEntry ? matchedEntry[1] : null;
                   const dateStr = entryVal && (entryVal.examDate || entryVal.date);
                   if (dateStr) {
-                    const d = getDaysUntil(dateStr);
-                    if (typeof d === "number" && d > 0) daysLeft = d;
+                    const targetDate = new Date(dateStr);
+                    if (!Number.isNaN(targetDate.getTime())) {
+                      const diffDays = Math.ceil((targetDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+                      if (diffDays > 0) daysLeft = diffDays;
+                    }
                   }
                 }
                 const effectiveDays = daysLeft || 120;
