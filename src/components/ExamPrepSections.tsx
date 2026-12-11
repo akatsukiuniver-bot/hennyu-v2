@@ -569,88 +569,45 @@ export function InterviewPrepSection({
     setIsPrinting(true);
     try {
       const todayStr = new Date().toLocaleDateString('ja-JP');
-      const univHtml = preferredUniversities.length > 0
-        ? preferredUniversities.map(({ university, rank }) => {
-            const m = notes[university]?.motivation?.trim() || '（未入力）';
-            const r = notes[university]?.research?.trim() || '（未入力）';
-            return '<div class="sticky-card">' +
-              '<div class="sticky-tab">TARGET 0' + rank + '</div>' +
-              '<div class="sticky-title">第' + rank + '希望 ' + escapeHtml(university) + '</div>' +
-              '<div class="sticky-row"><span class="tag">志望動機</span><div class="sticky-body">' + escapeHtml(m) + '</div></div>' +
-              '<div class="sticky-row"><span class="tag">研究室・KW</span><div class="sticky-body">' + escapeHtml(r) + '</div></div>' +
-              '</div>';
-          }).join('')
-        : '<div class="sticky-card"><div class="sticky-body muted">※ マイページで志望校を登録すると、ここに志望校カードが表示されます。</div></div>';
+      let globalQIndex = 0;
 
-      const qaHtml = interviewQuestionGroups.map((group) => {
-        const itemsHtml = group.questions.map((q, qIdx) => {
+      const qaHtml = interviewQuestionGroups.flatMap((group) =>
+        group.questions.map((q) => {
+          globalQIndex += 1;
+          const numStr = String(globalQIndex).padStart(2, '0');
           const userAns = (answers[q.id] || '').trim();
-          const charLen = userAns.length;
-          const secBadge = charLen > 0 ? '<span class="sec-badge">' + charLen + '字 / 約' + Math.round(charLen / 5) + '秒</span>' : '';
-          const displayAns = userAns
-            ? '<div class="ruled-paper">' + escapeHtml(userAns) + '</div>'
-            : '<div class="ruled-paper empty-note">構成ヒント：' + escapeHtml(q.framework.join(' → ')) + '</div>';
-          return '<div class="qa-note">' +
-            '<div class="q-header"><span class="q-num">Q' + (qIdx + 1) + '</span><span class="q-title">' + escapeHtml(q.question) + '</span>' + secBadge + '</div>' +
-            displayAns +
+          const answerBlock = userAns
+            ? '<div class="ans-box">' + escapeHtml(userAns) + '</div>'
+            : '<div class="ans-box empty"><div class="line"></div><div class="line"></div></div>';
+
+          return '<div class="q-item">' +
+            '<div class="q-row">' +
+              '<span class="q-num">Q' + numStr + '</span>' +
+              '<span class="q-text">' + escapeHtml(q.question) + '</span>' +
+            '</div>' +
+            answerBlock +
             '</div>';
-        }).join('');
-        return '<div class="cat-section"><div class="cat-badge">' + escapeHtml(group.category) + '</div>' + itemsHtml + '</div>';
-      }).join('');
+        })
+      ).join('');
 
       const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
-        '@page { size: A4; margin: 12mm; }' +
-        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #1e293b; margin: 0; padding: 0; font-size: 11px; line-height: 1.65;' +
-        '  background-color: #fcfbf7;' +
-        '  background-image: linear-gradient(to right, rgba(15, 118, 110, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 118, 110, 0.07) 1px, transparent 1px);' +
-        '  background-size: 18px 18px; }' +
-        '.notebook-page { position: relative; border: 1.5px solid #cbd5e1; border-radius: 10px; background: rgba(255, 255, 255, 0.86); padding: 18px 22px 20px 38px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }' +
-        '.margin-line { position: absolute; top: 0; bottom: 0; left: 26px; width: 1.5px; background: rgba(225, 29, 72, 0.32); }' +
-        '.holes { position: absolute; top: 24px; bottom: 24px; left: 8px; display: flex; flex-direction: column; justify-content: space-between; }' +
-        '.hole { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; border: 1px solid #cbd5e1; }' +
-        '.nb-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f766e; padding-bottom: 8px; margin-bottom: 14px; }' +
-        '.nb-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: #0f766e; text-transform: uppercase; }' +
-        'h1 { font-size: 18px; margin: 2px 0 0; color: #0f172a; letter-spacing: 0.03em; }' +
-        '.date-box { font-size: 10px; color: #475569; background: #f1f5f9; padding: 3px 9px; border-radius: 999px; border: 1px solid #cbd5e1; }' +
-        '.sec-heading { display: inline-block; font-size: 12.5px; font-weight: 800; color: #0f172a; background: linear-gradient(transparent 58%, #99f6e4 58%); padding: 0 4px; margin: 6px 0 10px; }' +
-        '.univ-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }' +
-        '.sticky-card { position: relative; background: #fffdf5; border: 1px solid #fde68a; border-left: 5px solid #0f766e; border-radius: 8px; padding: 9px 12px; page-break-inside: avoid; }' +
-        '.sticky-tab { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #0f766e; background: #ccfbf1; padding: 1px 7px; border-radius: 4px; margin-bottom: 3px; }' +
-        '.sticky-title { font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 5px; }' +
-        '.sticky-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }' +
-        '.tag { flex-shrink: 0; font-size: 9.5px; font-weight: 700; color: #0f766e; border: 1px solid #5eead4; background: #f0fdfa; border-radius: 4px; padding: 1px 6px; }' +
-        '.sticky-body { font-size: 11px; color: #1e293b; }' +
-        '.cat-section { margin-top: 10px; }' +
-        '.cat-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #ffffff; background: #0f766e; padding: 2px 10px; border-radius: 999px; margin-bottom: 7px; }' +
-        '.qa-note { margin-bottom: 9px; page-break-inside: avoid; }' +
-        '.q-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }' +
-        '.q-num { font-size: 10px; font-weight: 800; color: #0f766e; background: #e6fffa; border: 1px solid #99f6e4; border-radius: 5px; padding: 1px 6px; }' +
-        '.q-title { font-size: 11.5px; font-weight: 700; color: #0f172a; flex: 1; }' +
-        '.sec-badge { font-size: 9.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #cbd5e1; padding: 1px 6px; border-radius: 999px; }' +
-        '.ruled-paper { padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0; background-color: #ffffff;' +
-        '  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 17px, #e2e8f0 18px);' +
-        '  line-height: 18px; font-size: 11px; color: #0f172a; }' +
-        '.empty-note { color: #64748b; font-style: italic; }' +
-        '.muted { color: #64748b; }' +
-        '.footer-note { margin-top: 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 10px; color: #475569; }' +
+        '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
+        '@page { size: A4; margin: 11mm 12mm; }' +
+        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #0f172a; margin: 0; padding: 0; font-size: 11px; line-height: 1.55; background: #ffffff; }' +
+        '.header { display: flex; justify-content: space-between; align-items: center; background: #134e4a; color: #ffffff; padding: 11px 16px; border-radius: 10px; border-bottom: 3.5px solid #f59e0b; margin-bottom: 12px; }' +
+        '.header h1 { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: 0.04em; }' +
+        '.header .date { font-size: 10px; font-weight: 700; color: #fde68a; }' +
+        '.q-item { border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 8px; padding: 8px 11px; margin-bottom: 8px; background: #f8fafc; page-break-inside: avoid; }' +
+        '.q-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }' +
+        '.q-num { background: #134e4a; color: #ffffff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }' +
+        '.q-text { font-size: 11.5px; font-weight: 800; color: #0f172a; }' +
+        '.ans-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 11px; line-height: 1.6; color: #1e293b; }' +
+        '.ans-box.empty { padding: 6px 10px; }' +
+        '.line { height: 18px; border-bottom: 1px dashed #cbd5e1; }' +
+        '.line:last-child { border-bottom: none; }' +
         '</style></head><body>' +
-        '<div class="notebook-page">' +
-        '  <div class="margin-line"></div>' +
-        '  <div class="holes"><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div></div>' +
-        '  <div class="nb-header">' +
-        '    <div><div class="nb-sub">KOSEN TRANSFER INTERVIEW NOTE</div><h1>大学編入 面接直前まとめノート</h1></div>' +
-        '    <div class="date-box">DATE: ' + todayStr + '</div>' +
-        '  </div>' +
-        '  <div class="sec-heading">01. 志望校別 志望動機・研究室キーワード</div>' +
-        '  <div class="univ-grid">' + univHtml + '</div>' +
-        '  <div class="sec-heading">02. 頻出質問＆マイ回答スクリプト</div>' +
+        '<div class="header"><h1>面接質問・回答ノート</h1><span class="date">' + todayStr + '</span></div>' +
         qaHtml +
-        '  <div class="footer-note">' +
-        '    <span>□ 受験票・筆記用具・時計</span>' +
-        '    <span>□ 結論ファースト（1分≒300字）</span>' +
-        '    <span>□ 入室ノック・姿勢・笑顔</span>' +
-        '  </div>' +
-        '</div>' +
         '</body></html>';
 
       await Print.printAsync({ html });
