@@ -368,23 +368,23 @@ const interviewQuestionGroups: { category: string; questions: InterviewQuestion[
     ],
   },
   {
-    category: '専門知識・口頭試問',
+    category: '高専生特有の定番質問',
     questions: [
       {
-        id: 'strong-subject',
-        question: '得意な専門科目や数学の分野は何ですか？',
-        intent: '基礎理解の深さと、学びを自分の言葉で説明する力を確認します。',
-        framework: ['結論：科目・分野を一つ選ぶ', '根拠：理解できている概念や課題例', '展望：志望分野での活用'],
-        ng: '科目名だけを答える、または理解が曖昧な高度な内容を誇張する。',
-        improvement: '基本概念を短く説明し、授業・実験でどう使ったかを例にします。',
+        id: 'why-not-advanced-course',
+        question: '高専の専攻科ではなく、なぜ大学へ編入するのですか？',
+        intent: '専攻科との違いを理解したうえで、大学の学部3年次に入る必然性を自分の言葉で語れるかを見ています。',
+        framework: ['結論：大学でしか得られない研究環境・カリキュラム', '根拠：専攻科との比較（専門の深さ・他分野との融合・研究室規模）', '展望：大学での学びを活かした卒業研究・大学院進学'],
+        ng: '「専攻科より大学の方が就職に有利だから」「周りがみんな編入するから」と答える。',
+        improvement: '高専の5年間で身につけた実験・実装力を土台に、大学の体系的な理論と特定の研究室の知見が必要だと伝えます。',
       },
       {
-        id: 'oral-exam',
-        question: '口頭試問で微分積分・線形代数や専門基礎を説明するときのコツは？',
-        intent: '公式暗記だけでなく、定義・意味・適用条件を理解しているかを見ています。',
-        framework: ['定義・前提を確認する', '図・式・具体例で意味を説明する', '結論と適用条件を述べ、必要なら考え方を口に出す'],
-        ng: '公式だけを暗唱する、分からない部分を推測で断言する。',
-        improvement: '分かる範囲を明確にし、前提から順に考えます。質問の意図が曖昧なら確認します。',
+        id: 'strong-subject',
+        question: '高専で最も得意だった専門科目や実験テーマは何ですか？',
+        intent: '基礎理解の深さと、学びを自分の言葉で分かりやすく伝える力を確認します。',
+        framework: ['結論：科目・テーマを一つ選ぶ', '根拠：理解できている概念や工夫した経験', '展望：志望分野・研究での活用'],
+        ng: '科目名だけを答える、または理解が曖昧な難しい用語を並べる。',
+        improvement: '基本概念を短く説明し、実験や製作でどう役立ったかを具体例とともに話します。',
       },
     ],
   },
@@ -573,34 +573,84 @@ export function InterviewPrepSection({
         ? preferredUniversities.map(({ university, rank }) => {
             const m = notes[university]?.motivation?.trim() || '（未入力）';
             const r = notes[university]?.research?.trim() || '（未入力）';
-            return '<div class="box"><div class="box-title">第' + rank + '希望：' + escapeHtml(university) + '</div><div class="sub"><strong>志望動機：</strong>' + escapeHtml(m) + '</div><div class="sub"><strong>研究室・キーワード：</strong>' + escapeHtml(r) + '</div></div>';
+            return '<div class="sticky-card">' +
+              '<div class="sticky-tab">TARGET 0' + rank + '</div>' +
+              '<div class="sticky-title">第' + rank + '希望 ' + escapeHtml(university) + '</div>' +
+              '<div class="sticky-row"><span class="tag">志望動機</span><div class="sticky-body">' + escapeHtml(m) + '</div></div>' +
+              '<div class="sticky-row"><span class="tag">研究室・KW</span><div class="sticky-body">' + escapeHtml(r) + '</div></div>' +
+              '</div>';
           }).join('')
-        : '<p class="muted">志望校メモは未登録です。</p>';
+        : '<div class="sticky-card"><div class="sticky-body muted">※ マイページで志望校を登録すると、ここに志望校カードが表示されます。</div></div>';
 
       const qaHtml = interviewQuestionGroups.map((group) => {
-        const itemsHtml = group.questions.map((q) => {
+        const itemsHtml = group.questions.map((q, qIdx) => {
           const userAns = (answers[q.id] || '').trim();
-          const displayAns = userAns ? escapeHtml(userAns) : '<span class="placeholder">（未記入）ポイント：' + escapeHtml(q.framework.join(' ／ ')) + '</span>';
-          return '<div class="qa-item"><div class="q-text">Q. ' + escapeHtml(q.question) + '</div><div class="a-text">' + displayAns + '</div></div>';
+          const charLen = userAns.length;
+          const secBadge = charLen > 0 ? '<span class="sec-badge">' + charLen + '字 / 約' + Math.round(charLen / 5) + '秒</span>' : '';
+          const displayAns = userAns
+            ? '<div class="ruled-paper">' + escapeHtml(userAns) + '</div>'
+            : '<div class="ruled-paper empty-note">構成ヒント：' + escapeHtml(q.framework.join(' → ')) + '</div>';
+          return '<div class="qa-note">' +
+            '<div class="q-header"><span class="q-num">Q' + (qIdx + 1) + '</span><span class="q-title">' + escapeHtml(q.question) + '</span>' + secBadge + '</div>' +
+            displayAns +
+            '</div>';
         }).join('');
-        return '<h3>' + escapeHtml(group.category) + '</h3>' + itemsHtml;
+        return '<div class="cat-section"><div class="cat-badge">' + escapeHtml(group.category) + '</div>' + itemsHtml + '</div>';
       }).join('');
 
       const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
-        'body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; color: #0f172a; padding: 20px 26px; font-size: 11.5px; line-height: 1.55; }' +
-        '.header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0f766e; padding-bottom: 6px; margin-bottom: 14px; }' +
-        'h1 { font-size: 17px; margin: 0; color: #0f766e; } .date { font-size: 10px; color: #64748b; }' +
-        'h2 { font-size: 13.5px; background: #f1f5f9; border-left: 4px solid #0f766e; padding: 4px 8px; margin: 14px 0 8px; }' +
-        'h3 { font-size: 12px; color: #0f766e; margin: 10px 0 4px; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; }' +
-        '.box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }' +
-        '.box-title { font-weight: 700; font-size: 12px; margin-bottom: 4px; color: #0f172a; } .sub { margin-top: 3px; }' +
-        '.qa-item { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0; page-break-inside: avoid; }' +
-        '.q-text { font-weight: 700; color: #1e293b; margin-bottom: 2px; } .a-text { padding-left: 10px; color: #0f172a; }' +
-        '.placeholder { color: #64748b; font-style: italic; } .muted { color: #64748b; }' +
+        '@page { size: A4; margin: 12mm; }' +
+        'body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", -apple-system, sans-serif; color: #1e293b; margin: 0; padding: 0; font-size: 11px; line-height: 1.65;' +
+        '  background-color: #fcfbf7;' +
+        '  background-image: linear-gradient(to right, rgba(15, 118, 110, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 118, 110, 0.07) 1px, transparent 1px);' +
+        '  background-size: 18px 18px; }' +
+        '.notebook-page { position: relative; border: 1.5px solid #cbd5e1; border-radius: 10px; background: rgba(255, 255, 255, 0.86); padding: 18px 22px 20px 38px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }' +
+        '.margin-line { position: absolute; top: 0; bottom: 0; left: 26px; width: 1.5px; background: rgba(225, 29, 72, 0.32); }' +
+        '.holes { position: absolute; top: 24px; bottom: 24px; left: 8px; display: flex; flex-direction: column; justify-content: space-between; }' +
+        '.hole { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; border: 1px solid #cbd5e1; }' +
+        '.nb-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f766e; padding-bottom: 8px; margin-bottom: 14px; }' +
+        '.nb-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: #0f766e; text-transform: uppercase; }' +
+        'h1 { font-size: 18px; margin: 2px 0 0; color: #0f172a; letter-spacing: 0.03em; }' +
+        '.date-box { font-size: 10px; color: #475569; background: #f1f5f9; padding: 3px 9px; border-radius: 999px; border: 1px solid #cbd5e1; }' +
+        '.sec-heading { display: inline-block; font-size: 12.5px; font-weight: 800; color: #0f172a; background: linear-gradient(transparent 58%, #99f6e4 58%); padding: 0 4px; margin: 6px 0 10px; }' +
+        '.univ-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }' +
+        '.sticky-card { position: relative; background: #fffdf5; border: 1px solid #fde68a; border-left: 5px solid #0f766e; border-radius: 8px; padding: 9px 12px; page-break-inside: avoid; }' +
+        '.sticky-tab { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #0f766e; background: #ccfbf1; padding: 1px 7px; border-radius: 4px; margin-bottom: 3px; }' +
+        '.sticky-title { font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 5px; }' +
+        '.sticky-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }' +
+        '.tag { flex-shrink: 0; font-size: 9.5px; font-weight: 700; color: #0f766e; border: 1px solid #5eead4; background: #f0fdfa; border-radius: 4px; padding: 1px 6px; }' +
+        '.sticky-body { font-size: 11px; color: #1e293b; }' +
+        '.cat-section { margin-top: 10px; }' +
+        '.cat-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #ffffff; background: #0f766e; padding: 2px 10px; border-radius: 999px; margin-bottom: 7px; }' +
+        '.qa-note { margin-bottom: 9px; page-break-inside: avoid; }' +
+        '.q-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }' +
+        '.q-num { font-size: 10px; font-weight: 800; color: #0f766e; background: #e6fffa; border: 1px solid #99f6e4; border-radius: 5px; padding: 1px 6px; }' +
+        '.q-title { font-size: 11.5px; font-weight: 700; color: #0f172a; flex: 1; }' +
+        '.sec-badge { font-size: 9.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #cbd5e1; padding: 1px 6px; border-radius: 999px; }' +
+        '.ruled-paper { padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0; background-color: #ffffff;' +
+        '  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 17px, #e2e8f0 18px);' +
+        '  line-height: 18px; font-size: 11px; color: #0f172a; }' +
+        '.empty-note { color: #64748b; font-style: italic; }' +
+        '.muted { color: #64748b; }' +
+        '.footer-note { margin-top: 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 10px; color: #475569; }' +
         '</style></head><body>' +
-        '<div class="header"><h1>大学編入 面接直前確認シート</h1><span class="date">作成日：' + todayStr + '</span></div>' +
-        '<h2>1. 志望校別 志望動機・研究室キーワード</h2>' + univHtml +
-        '<h2>2. 頻出質問と自分の回答メモ</h2>' + qaHtml +
+        '<div class="notebook-page">' +
+        '  <div class="margin-line"></div>' +
+        '  <div class="holes"><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div></div>' +
+        '  <div class="nb-header">' +
+        '    <div><div class="nb-sub">KOSEN TRANSFER INTERVIEW NOTE</div><h1>大学編入 面接直前まとめノート</h1></div>' +
+        '    <div class="date-box">DATE: ' + todayStr + '</div>' +
+        '  </div>' +
+        '  <div class="sec-heading">01. 志望校別 志望動機・研究室キーワード</div>' +
+        '  <div class="univ-grid">' + univHtml + '</div>' +
+        '  <div class="sec-heading">02. 頻出質問＆マイ回答スクリプト</div>' +
+        qaHtml +
+        '  <div class="footer-note">' +
+        '    <span>□ 受験票・筆記用具・時計</span>' +
+        '    <span>□ 結論ファースト（1分≒300字）</span>' +
+        '    <span>□ 入室ノック・姿勢・笑顔</span>' +
+        '  </div>' +
+        '</div>' +
         '</body></html>';
 
       await Print.printAsync({ html });
@@ -769,57 +819,6 @@ export function InterviewPrepSection({
             })}
           </View>
         ))}
-      </PrepCard>
-
-      <PrepCard isDarkTheme={isDarkTheme} title="口頭試問・白紙説明ドリル（数学・専門）">
-        <Text style={[styles.helperText, { color: palette.muted }]}>
-          紙や黒板の前で概念を口頭説明する練習です。見ずに説明できたらチェックを入れてください（習得済 {masteredDrillIds.length}/{oralDrillItems.length}問）。
-        </Text>
-        {oralDrillItems.map((drill) => {
-          const isOpen = expandedDrillId === drill.id;
-          const isMastered = masteredDrillIds.includes(drill.id);
-          return (
-            <View key={drill.id} style={[styles.questionCard, { borderColor: palette.border, marginBottom: 8 }]}>
-              <TouchableOpacity
-                accessibilityRole="button"
-                onPress={() => setExpandedDrillId(isOpen ? null : drill.id)}
-                style={styles.questionButton}
-              >
-                <View style={{ flex: 1, paddingRight: 8 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: palette.accentBackground }}>
-                      <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.accent }}>{drill.subject}</Text>
-                    </View>
-                    {isMastered && <Text style={{ fontSize: 11, fontWeight: '700', color: '#10B981' }}>✓ 説明クリア</Text>}
-                  </View>
-                  <Text style={[styles.questionText, { color: palette.text }]}>{drill.prompt}</Text>
-                </View>
-                <Text style={[styles.expandMark, { color: palette.accent }]}>{isOpen ? '−' : '+'}</Text>
-              </TouchableOpacity>
-              {isOpen && (
-                <View style={[styles.questionDetails, { borderTopColor: palette.border }]}>
-                  <InfoLabel isDarkTheme={isDarkTheme} label="口頭で押さえる3ポイント">
-                    <View style={styles.bulletList}>
-                      {drill.keyPoints.map((pt, idx) => (
-                        <Text key={idx} style={[styles.bodyText, { color: palette.text }]}>{idx + 1}. {pt}</Text>
-                      ))}
-                    </View>
-                  </InfoLabel>
-                  <InfoLabel isDarkTheme={isDarkTheme} label="減点されるNG回答">{drill.ngPoint}</InfoLabel>
-                  <TouchableOpacity
-                    accessibilityRole="button"
-                    onPress={() => toggleDrillMastered(drill.id)}
-                    style={{ marginTop: 6, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: isMastered ? '#10B981' : palette.accent, backgroundColor: isMastered ? 'rgba(16, 185, 129, 0.14)' : palette.accentBackground, alignItems: 'center' }}
-                  >
-                    <Text style={{ fontSize: 13, fontWeight: '700', color: isMastered ? '#10B981' : palette.accent }}>
-                      {isMastered ? '✓ 白紙で説明できた（解除する）' : '白紙で見ずに説明できたらタップ'}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-            </View>
-          );
-        })}
       </PrepCard>
 
       <PrepCard isDarkTheme={isDarkTheme} title="志望校ごとの準備メモ">
