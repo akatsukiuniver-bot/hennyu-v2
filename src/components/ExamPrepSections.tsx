@@ -452,6 +452,7 @@ export function InterviewPrepSection({
   const [followUpsByUniv, setFollowUpsByUniv] = useState<Record<string, Record<string, FollowUpItem[]>>>({});
   const [isCustomLoaded, setIsCustomLoaded] = useState(false);
 
+  const [isReorderMode, setIsReorderMode] = useState(false);
   const [isAddingQuestion, setIsAddingQuestion] = useState(false);
   const [newQuestionText, setNewQuestionText] = useState('');
 
@@ -633,6 +634,9 @@ export function InterviewPrepSection({
   const activeUnivKey = activeUniversity || '__default__';
   const answers = answersByUniv[activeUnivKey] ?? {};
   const activeFollowUpsMap = followUpsByUniv[activeUnivKey] ?? {};
+
+  const answeredCount = allQuestions.filter((q) => (answers[q.id] ?? '').trim().length > 0).length;
+  const progressRatio = allQuestions.length > 0 ? Math.round((answeredCount / allQuestions.length) * 100) : 0;
 
   const updateNote = (university: string, field: keyof InterviewNote, value: string) => {
     setNotes((current) => ({
@@ -932,12 +936,13 @@ export function InterviewPrepSection({
         )}
       </PrepCard>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="頻出質問と自分の回答メモ">
+      <PrepCard isDarkTheme={isDarkTheme} title="面接質問ノート＆回答作成">
+        {/* 志望大学タブ */}
         {preferredUniversities.length > 0 && (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 6, marginBottom: 10 }}
+            contentContainerStyle={{ gap: 6, marginBottom: 12 }}
           >
             {preferredUniversities.map(({ university, rank }, idx) => {
               const isSelected = idx === safeUnivIdx;
@@ -947,8 +952,8 @@ export function InterviewPrepSection({
                   accessibilityRole="button"
                   onPress={() => setSelectedUnivIndex(idx)}
                   style={{
-                    paddingHorizontal: 12,
-                    paddingVertical: 6,
+                    paddingHorizontal: 13,
+                    paddingVertical: 7,
                     borderRadius: 999,
                     borderWidth: 1,
                     borderColor: isSelected ? palette.accent : palette.border,
@@ -964,96 +969,356 @@ export function InterviewPrepSection({
           </ScrollView>
         )}
 
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 }}>
-          <Text style={[styles.helperText, { color: palette.muted, marginBottom: 0, flex: 1 }]}>
-            ↑↓で順番変更、タップで回答＆深掘り質問を追加できます。
-          </Text>
+        {/* 進捗サマリーバー */}
+        <View
+          style={{
+            padding: 11,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: palette.border,
+            backgroundColor: palette.input,
+            marginBottom: 12,
+            gap: 7,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.text }}>
+              回答作成の進捗：{answeredCount} / {allQuestions.length} 問
+            </Text>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: palette.accent }}>{progressRatio}%</Text>
+          </View>
+          <View style={{ height: 6, borderRadius: 999, backgroundColor: palette.border, overflow: 'hidden' }}>
+            <View
+              style={{
+                width: `${progressRatio}%`,
+                height: '100%',
+                borderRadius: 999,
+                backgroundColor: '#2C6E6B',
+              }}
+            />
+          </View>
+        </View>
+
+        {/* 操作ツールバー（質問追加・並び替え・印刷） */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 }}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => {
+              setIsReorderMode(false);
+              setIsAddingQuestion((prev) => !prev);
+            }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              paddingHorizontal: 10,
+              paddingVertical: 8,
+              borderRadius: 10,
+              borderWidth: 1,
+              borderColor: isAddingQuestion ? palette.accent : palette.border,
+              backgroundColor: isAddingQuestion ? palette.accentBackground : palette.input,
+            }}
+          >
+            <Ionicons name="add-circle-outline" size={15} color={palette.accent} />
+            <Text style={{ fontSize: 11.5, fontWeight: '700', color: palette.accent }}>質問追加</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => {
+              setIsAddingQuestion(false);
+              setExpandedQuestion(null);
+              setIsReorderMode((prev) => !prev);
+            }}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              paddingHorizontal: 10,
+              paddingVertical: 8,
+              borderRadius: 10,
+              borderWidth: 1,
+              borderColor: isReorderMode ? '#D97706' : palette.border,
+              backgroundColor: isReorderMode ? 'rgba(217, 119, 6, 0.14)' : palette.input,
+            }}
+          >
+            <Ionicons name="swap-vertical-outline" size={15} color={isReorderMode ? '#F59E0B' : palette.muted} />
+            <Text style={{ fontSize: 11.5, fontWeight: '700', color: isReorderMode ? '#F59E0B' : palette.muted }}>
+              {isReorderMode ? '並び替え完了' : '順番変更'}
+            </Text>
+          </TouchableOpacity>
+
           <TouchableOpacity
             accessibilityRole="button"
             disabled={isPrinting}
             onPress={() => void handlePrintSheet()}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: '#2C6E6B' }}
+            style={{
+              marginLeft: 'auto',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 5,
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderRadius: 10,
+              backgroundColor: '#2C6E6B',
+            }}
           >
             <Ionicons name="print-outline" size={15} color="#FFFFFF" />
-            <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>
-              {isPrinting ? '準備中...' : activeUniversity ? 'この大学で印刷' : '回答一覧を印刷'}
+            <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#FFFFFF' }}>
+              {isPrinting ? '準備中...' : '印刷ノート'}
             </Text>
           </TouchableOpacity>
         </View>
 
-        <View style={{ gap: 8 }}>
+        {/* オリジナル質問の追加フォーム（上部にも即座に表示） */}
+        {isAddingQuestion && (
+          <View
+            style={{
+              marginBottom: 12,
+              padding: 12,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: palette.accent,
+              backgroundColor: palette.input,
+              gap: 8,
+            }}
+          >
+            <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
+              オリジナル質問を追加
+            </Text>
+            <TextInput
+              autoFocus
+              maxLength={200}
+              onChangeText={setNewQuestionText}
+              placeholder="例：サークルや部活動で学んだことは何ですか？"
+              placeholderTextColor="#94A3B8"
+              style={[
+                styles.noteInput,
+                { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 44 },
+              ]}
+              value={newQuestionText}
+            />
+            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8 }}>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => {
+                  setIsAddingQuestion(false);
+                  setNewQuestionText('');
+                }}
+                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8 }}
+              >
+                <Text style={{ fontSize: 12, color: palette.muted }}>キャンセル</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={handleAddCustomQuestion}
+                style={{ paddingHorizontal: 16, paddingVertical: 7, borderRadius: 8, backgroundColor: '#2C6E6B' }}
+              >
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>追加する</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+
+        {isReorderMode && (
+          <View
+            style={{
+              marginBottom: 10,
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderRadius: 10,
+              backgroundColor: 'rgba(217, 119, 6, 0.12)',
+              borderWidth: 1,
+              borderColor: 'rgba(217, 119, 6, 0.35)',
+            }}
+          >
+            <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#F59E0B' }}>
+              右側の ↑ ↓ ボタンで質問の順番を入れ替えられます。終わったら「並び替え完了」を押してください。
+            </Text>
+          </View>
+        )}
+
+        {/* 質問リスト */}
+        <View style={{ gap: 10 }}>
           {allQuestions.map((question, qIndex) => {
-            const isExpanded = expandedQuestion === question.id;
+            const isExpanded = !isReorderMode && expandedQuestion === question.id;
             const savedAnswer = answers[question.id] ?? '';
             const charCount = savedAnswer.trim().length;
             const estSeconds = Math.round(charCount / 5);
             const followUps = activeFollowUpsMap[question.id] ?? [];
+            const hasContent = charCount > 0 || followUps.length > 0;
 
             return (
-              <View key={question.id} style={[styles.questionCard, { borderColor: palette.border }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <TouchableOpacity
-                    accessibilityRole="button"
-                    accessibilityState={{ expanded: isExpanded }}
-                    onPress={() => setExpandedQuestion(isExpanded ? null : question.id)}
-                    style={[styles.questionButton, { flex: 1, paddingRight: 4 }]}
-                  >
-                    <View style={{ flex: 1 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-                        <Text style={{ fontSize: 10.5, fontWeight: '800', color: palette.accent }}>
+              <View
+                key={question.id}
+                style={[
+                  styles.questionCard,
+                  {
+                    borderColor: isExpanded ? palette.accent : hasContent ? 'rgba(45, 212, 191, 0.35)' : palette.border,
+                    backgroundColor: palette.input,
+                  },
+                ]}
+              >
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: isExpanded }}
+                  activeOpacity={isReorderMode ? 1 : 0.7}
+                  onPress={() => {
+                    if (isReorderMode) return;
+                    setExpandedQuestion(isExpanded ? null : question.id);
+                  }}
+                  style={[styles.questionButton, { paddingVertical: 13, paddingHorizontal: 14 }]}
+                >
+                  <View style={{ flex: 1, paddingRight: 10 }}>
+                    {/* 上段：Q番号バッジ + カテゴリ */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 5 }}>
+                      <View
+                        style={{
+                          paddingHorizontal: 7,
+                          paddingVertical: 2,
+                          borderRadius: 6,
+                          backgroundColor: hasContent ? '#2C6E6B' : palette.accentBackground,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: '800',
+                            color: hasContent ? '#FFFFFF' : palette.accent,
+                          }}
+                        >
                           Q{String(qIndex + 1).padStart(2, '0')}
                         </Text>
-                        <Text style={{ fontSize: 10.5, color: palette.muted }}>{question.category}</Text>
                       </View>
-                      <Text style={[styles.questionText, { color: palette.text }]}>{question.question}</Text>
-                      {(charCount > 0 || followUps.length > 0) && (
-                        <Text style={{ fontSize: 11, fontWeight: '600', color: palette.accent, marginTop: 4 }}>
-                          {charCount > 0 ? `回答済（${charCount}字 / 約${estSeconds}秒）` : ''}
-                          {charCount > 0 && followUps.length > 0 ? ' ・ ' : ''}
-                          {followUps.length > 0 ? `深掘り${followUps.length}問` : ''}
-                        </Text>
-                      )}
+                      <Text style={{ fontSize: 11, fontWeight: '600', color: palette.muted }}>
+                        {question.category}
+                      </Text>
                     </View>
-                  </TouchableOpacity>
 
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, paddingRight: 10 }}>
-                    <TouchableOpacity
-                      accessibilityRole="button"
-                      disabled={qIndex === 0}
-                      onPress={() => moveQuestion(qIndex, -1)}
-                      style={{ padding: 6, opacity: qIndex === 0 ? 0.25 : 1 }}
-                    >
-                      <Ionicons name="arrow-up" size={16} color={palette.muted} />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      accessibilityRole="button"
-                      disabled={qIndex === allQuestions.length - 1}
-                      onPress={() => moveQuestion(qIndex, 1)}
-                      style={{ padding: 6, opacity: qIndex === allQuestions.length - 1 ? 0.25 : 1 }}
-                    >
-                      <Ionicons name="arrow-down" size={16} color={palette.muted} />
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      accessibilityRole="button"
-                      onPress={() => setExpandedQuestion(isExpanded ? null : question.id)}
-                      style={{ padding: 6 }}
-                    >
-                      <Text style={[styles.expandMark, { color: palette.accent }]}>{isExpanded ? '−' : '+'}</Text>
-                    </TouchableOpacity>
+                    {/* 中段：質問文（広々と読みやすく表示） */}
+                    <Text style={[styles.questionText, { color: palette.text, fontSize: 14.5, lineHeight: 21 }]}>
+                      {question.question}
+                    </Text>
+
+                    {/* 下段：ステータスバッジ（回答済・深掘り件数） */}
+                    {hasContent && (
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 7 }}>
+                        {charCount > 0 && (
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              gap: 3,
+                              paddingHorizontal: 8,
+                              paddingVertical: 2.5,
+                              borderRadius: 999,
+                              backgroundColor: palette.accentBackground,
+                            }}
+                          >
+                            <Ionicons name="checkmark-circle" size={12} color={palette.accent} />
+                            <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.accent }}>
+                              回答済（{charCount}字・約{estSeconds}秒）
+                            </Text>
+                          </View>
+                        )}
+                        {followUps.length > 0 && (
+                          <View
+                            style={{
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              gap: 3,
+                              paddingHorizontal: 8,
+                              paddingVertical: 2.5,
+                              borderRadius: 999,
+                              backgroundColor: 'rgba(148, 163, 184, 0.14)',
+                            }}
+                          >
+                            <Ionicons name="git-branch-outline" size={11} color={palette.muted} />
+                            <Text style={{ fontSize: 10.5, fontWeight: '700', color: palette.muted }}>
+                              深掘り {followUps.length}問
+                            </Text>
+                          </View>
+                        )}
+                      </View>
+                    )}
                   </View>
-                </View>
 
+                  {/* 右端：通常時は開閉アイコン、並び替えモード時のみ ↑↓ ボタン */}
+                  {isReorderMode ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                      <TouchableOpacity
+                        accessibilityRole="button"
+                        disabled={qIndex === 0}
+                        onPress={() => moveQuestion(qIndex, -1)}
+                        style={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: 8,
+                          borderWidth: 1,
+                          borderColor: palette.border,
+                          backgroundColor: palette.background,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          opacity: qIndex === 0 ? 0.25 : 1,
+                        }}
+                      >
+                        <Ionicons name="chevron-up" size={18} color={palette.text} />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        accessibilityRole="button"
+                        disabled={qIndex === allQuestions.length - 1}
+                        onPress={() => moveQuestion(qIndex, 1)}
+                        style={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: 8,
+                          borderWidth: 1,
+                          borderColor: palette.border,
+                          backgroundColor: palette.background,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          opacity: qIndex === allQuestions.length - 1 ? 0.25 : 1,
+                        }}
+                      >
+                        <Ionicons name="chevron-down" size={18} color={palette.text} />
+                      </TouchableOpacity>
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: 999,
+                        backgroundColor: isExpanded ? palette.accentBackground : 'transparent',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Ionicons
+                        name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                        size={18}
+                        color={isExpanded ? palette.accent : palette.muted}
+                      />
+                    </View>
+                  )}
+                </TouchableOpacity>
+
+                {/* アコーディオン展開時の詳細エリア */}
                 {isExpanded && (
-                  <View style={[styles.questionDetails, { borderTopColor: palette.border }]}>
-                    <InfoLabel isDarkTheme={isDarkTheme} label="自分の回答メモ（印刷ノートに反映）">
+                  <View style={[styles.questionDetails, { borderTopColor: palette.border, backgroundColor: palette.background }]}>
+                    {/* 1. 自分の回答入力 */}
+                    <InfoLabel isDarkTheme={isDarkTheme} label="1. 自分の回答メモ（印刷ノートに反映）">
                       <TextInput
                         editable={isAnswersLoaded}
                         maxLength={800}
                         multiline
                         onChangeText={(val) => updateAnswer(question.id, val)}
-                        placeholder="本番で話す内容をここにメモ（約300字＝1分目安）"
+                        placeholder="結論ファーストで本番話す内容をメモ（約300字＝1分目安）"
                         placeholderTextColor="#94A3B8"
-                        style={[styles.noteInput, { backgroundColor: palette.input, borderColor: palette.border, color: palette.text, minHeight: 90 }]}
+                        style={[
+                          styles.noteInput,
+                          { backgroundColor: palette.input, borderColor: palette.border, color: palette.text, minHeight: 96 },
+                        ]}
                         textAlignVertical="top"
                         value={savedAnswer}
                       />
@@ -1062,11 +1327,17 @@ export function InterviewPrepSection({
                       </Text>
                     </InfoLabel>
 
-                    <View style={{ marginTop: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: palette.border }}>
+                    {/* 2. 深掘り質問セクション */}
+                    <View style={{ marginTop: 4, paddingTop: 12, borderTopWidth: 1, borderTopColor: palette.border }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                        <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
-                          深掘り質問（追加で聞かれそうな質問）
-                        </Text>
+                        <View>
+                          <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>
+                            2. 深掘り質問（面接官の追加質問対策）
+                          </Text>
+                          <Text style={{ fontSize: 10.5, color: palette.muted, marginTop: 1 }}>
+                            「なぜ？」「具体的には？」など続けて聞かれそうな質問を登録
+                          </Text>
+                        </View>
                         <TouchableOpacity
                           accessibilityRole="button"
                           onPress={() => {
@@ -1078,30 +1349,55 @@ export function InterviewPrepSection({
                               setNewFollowUpA('');
                             }
                           }}
-                          style={{ flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 8, backgroundColor: palette.accentBackground }}
+                          style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 3,
+                            paddingHorizontal: 10,
+                            paddingVertical: 6,
+                            borderRadius: 8,
+                            backgroundColor: '#2C6E6B',
+                          }}
                         >
-                          <Ionicons name="add" size={14} color={palette.accent} />
-                          <Text style={{ fontSize: 11.5, fontWeight: '700', color: palette.accent }}>深掘りを追加</Text>
+                          <Ionicons name="add" size={14} color="#FFFFFF" />
+                          <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#FFFFFF' }}>追加</Text>
                         </TouchableOpacity>
                       </View>
 
                       {addingFollowUpForId === question.id && (
-                        <View style={{ padding: 10, borderRadius: 10, borderWidth: 1, borderColor: palette.accent, backgroundColor: palette.input, marginBottom: 10, gap: 8 }}>
+                        <View
+                          style={{
+                            padding: 11,
+                            borderRadius: 10,
+                            borderWidth: 1,
+                            borderColor: palette.accent,
+                            backgroundColor: palette.input,
+                            marginBottom: 10,
+                            gap: 8,
+                          }}
+                        >
                           <TextInput
+                            autoFocus
                             maxLength={200}
                             onChangeText={setNewFollowUpQ}
                             placeholder="深掘り質問（例：なぜそのテーマに興味を持ったのですか？）"
                             placeholderTextColor="#94A3B8"
-                            style={[styles.noteInput, { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 42 }]}
+                            style={[
+                              styles.noteInput,
+                              { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 42 },
+                            ]}
                             value={newFollowUpQ}
                           />
                           <TextInput
                             maxLength={500}
                             multiline
                             onChangeText={setNewFollowUpA}
-                            placeholder="深掘りに対する回答メモ（任意）"
+                            placeholder="深掘りに対する回答メモ（あとから入力でもOK）"
                             placeholderTextColor="#94A3B8"
-                            style={[styles.noteInput, { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 64 }]}
+                            style={[
+                              styles.noteInput,
+                              { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 64 },
+                            ]}
                             textAlignVertical="top"
                             value={newFollowUpA}
                           />
@@ -1124,6 +1420,12 @@ export function InterviewPrepSection({
                         </View>
                       )}
 
+                      {followUps.length === 0 && addingFollowUpForId !== question.id && (
+                        <Text style={{ fontSize: 11.5, color: palette.muted, fontStyle: 'italic', marginBottom: 4 }}>
+                          まだ深掘り質問は登録されていません。
+                        </Text>
+                      )}
+
                       {followUps.map((fu, fuIdx) => (
                         <View
                           key={fu.id}
@@ -1131,6 +1433,8 @@ export function InterviewPrepSection({
                             marginBottom: 8,
                             padding: 10,
                             borderRadius: 10,
+                            borderLeftWidth: 3,
+                            borderLeftColor: palette.accent,
                             borderWidth: 1,
                             borderColor: palette.border,
                             backgroundColor: palette.input,
@@ -1139,7 +1443,7 @@ export function InterviewPrepSection({
                         >
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
                             <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.text, flex: 1 }}>
-                              └ 深掘り{fuIdx + 1}：{fu.question}
+                              深掘り{fuIdx + 1}：{fu.question}
                             </Text>
                             <TouchableOpacity
                               accessibilityRole="button"
@@ -1155,7 +1459,10 @@ export function InterviewPrepSection({
                             onChangeText={(text) => handleUpdateFollowUpAnswer(question.id, fu.id, text)}
                             placeholder="この深掘り質問への回答を入力"
                             placeholderTextColor="#94A3B8"
-                            style={[styles.noteInput, { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 56 }]}
+                            style={[
+                              styles.noteInput,
+                              { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 56 },
+                            ]}
                             textAlignVertical="top"
                             value={fu.answer}
                           />
@@ -1163,18 +1470,35 @@ export function InterviewPrepSection({
                       ))}
                     </View>
 
-                    <InfoLabel isDarkTheme={isDarkTheme} label="面接官の意図">{question.intent}</InfoLabel>
-                    <InfoLabel isDarkTheme={isDarkTheme} label="回答の組み立て">
+                    {/* 3. 回答のヒント・構成ガイド */}
+                    <View
+                      style={{
+                        marginTop: 6,
+                        padding: 11,
+                        borderRadius: 10,
+                        backgroundColor: palette.input,
+                        borderWidth: 1,
+                        borderColor: palette.border,
+                        gap: 8,
+                      }}
+                    >
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
+                        回答の組み立てヒント
+                      </Text>
+                      <Text style={[styles.bodyText, { color: palette.muted, fontSize: 12 }]}>
+                        狙い：{question.intent}
+                      </Text>
                       <View style={styles.bulletList}>
                         {question.framework.map((step, index) => (
-                          <Text key={question.id + '-step-' + index} style={[styles.bodyText, { color: palette.text }]}>
+                          <Text key={question.id + '-step-' + index} style={[styles.bodyText, { color: palette.text, fontSize: 12.5 }]}>
                             {index + 1}. {step}
                           </Text>
                         ))}
                       </View>
-                    </InfoLabel>
-                    <InfoLabel isDarkTheme={isDarkTheme} label="避けたい回答">{question.ng}</InfoLabel>
-                    <InfoLabel isDarkTheme={isDarkTheme} label="改善のポイント">{question.improvement}</InfoLabel>
+                      <Text style={[styles.bodyText, { color: '#F87171', fontSize: 12 }]}>
+                        NG例：{question.ng}
+                      </Text>
+                    </View>
 
                     {question.isCustom && (
                       <TouchableOpacity
@@ -1200,59 +1524,6 @@ export function InterviewPrepSection({
             );
           })}
         </View>
-
-        {isAddingQuestion ? (
-          <View style={{ marginTop: 12, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: palette.accent, backgroundColor: palette.input, gap: 8 }}>
-            <Text style={{ fontSize: 12.5, fontWeight: '700', color: palette.accent }}>新しい質問を追加</Text>
-            <TextInput
-              maxLength={200}
-              onChangeText={setNewQuestionText}
-              placeholder="例：サークルや部活動で学んだことは何ですか？"
-              placeholderTextColor="#94A3B8"
-              style={[styles.noteInput, { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 44 }]}
-              value={newQuestionText}
-            />
-            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8 }}>
-              <TouchableOpacity
-                accessibilityRole="button"
-                onPress={() => { setIsAddingQuestion(false); setNewQuestionText(''); }}
-                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8 }}
-              >
-                <Text style={{ fontSize: 12.5, color: palette.muted }}>キャンセル</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                accessibilityRole="button"
-                onPress={handleAddCustomQuestion}
-                style={{ paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8, backgroundColor: '#2C6E6B' }}
-              >
-                <Text style={{ fontSize: 12.5, fontWeight: '700', color: '#FFFFFF' }}>追加する</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ) : (
-          <TouchableOpacity
-            accessibilityRole="button"
-            onPress={() => setIsAddingQuestion(true)}
-            style={{
-              marginTop: 12,
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6,
-              paddingVertical: 12,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderStyle: 'dashed',
-              borderColor: palette.accent,
-              backgroundColor: palette.accentBackground,
-            }}
-          >
-            <Ionicons name="add-circle-outline" size={18} color={palette.accent} />
-            <Text style={{ fontSize: 13, fontWeight: '700', color: palette.accent }}>
-              オリジナル質問を追加する
-            </Text>
-          </TouchableOpacity>
-        )}
       </PrepCard>
 
       <PrepCard isDarkTheme={isDarkTheme} title="志望校ごとの準備メモ">
