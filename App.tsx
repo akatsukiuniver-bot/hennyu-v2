@@ -1097,7 +1097,6 @@ const isValidUniversityName = (name: string): boolean => {
 };
 
 export default function App() {
-  installAutoCloudSync();
   const [syncRevision, setSyncRevision] = useState(0);
   const [remoteRawArticles, setRemoteRawArticles] = useState<any[]>([]);
 
@@ -1185,7 +1184,6 @@ function AppContent({
   const deduplicatedArticles = propDeduplicatedArticles ?? deduplicateExperiences(articles) as Article[];
   const insets = useSafeAreaInsets();
   const isDarkTheme = useAutoTimeTheme();
-  installAutoCloudSync();
   const [syncRevision, setSyncRevision] = useState(0);
   const [selectedVideoCategory, setSelectedVideoCategory] = useState<'すべて' | '微分積分' | '線形代数' | '微分方程式' | '確率統計'>('すべて');
   const [watchedVideoIds, setWatchedVideoIds] = useState<string[]>([]);

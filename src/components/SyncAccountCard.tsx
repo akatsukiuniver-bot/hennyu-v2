@@ -55,7 +55,7 @@ export function SyncAccountCard({ onDataRestored }: SyncAccountCardProps) {
 
   const notify = (title: string, message: string) => {
     if (Platform.OS === 'web') {
-      window.alert(${title}\n);
+      window.alert(title + '\n' + message);
     } else {
       Alert.alert(title, message);
     }
@@ -82,7 +82,7 @@ export function SyncAccountCard({ onDataRestored }: SyncAccountCardProps) {
         await pushAllDataToCloud();
         notify('同期完了', 'この端末のデータをクラウドに保存しました。');
       } else {
-        notify('復元完了', クラウドから  件のデータを同期しました。);
+        notify('復元完了', 'クラウドから ' + res.restoredCount + ' 件のデータを同期しました。');
         onDataRestored?.();
       }
       setModalVisible(false);
@@ -123,7 +123,7 @@ export function SyncAccountCard({ onDataRestored }: SyncAccountCardProps) {
   const handleManualPull = async () => {
     const res = await pullAllDataFromCloud();
     if (res.ok) {
-      notify('復元完了', クラウドから  件のデータを反映しました。);
+      notify('復元完了', 'クラウドから ' + res.restoredCount + ' 件のデータを反映しました。');
       onDataRestored?.();
     }
   };
@@ -137,7 +137,7 @@ export function SyncAccountCard({ onDataRestored }: SyncAccountCardProps) {
     if (!iso) return '未同期';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '同期済';
-    return ${String(d.getHours()).padStart(2, '0')}: 同期済;
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' 同期済';
   };
 
   const isLoggedIn = Boolean(session?.user);
@@ -150,7 +150,7 @@ export function SyncAccountCard({ onDataRestored }: SyncAccountCardProps) {
           {isLoggedIn
             ? syncStatus.syncing
               ? '同期中...'
-              : クラウド同期 ()
+              : 'クラウド同期 (' + formatTime(syncStatus.lastSyncedAt) + ')'
             : 'PC・スマホ同期 (未ログイン)'}
         </Text>
       </Pressable>
