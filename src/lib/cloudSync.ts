@@ -1,32 +1,37 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
 
-export type SyncStatus = 'logged_out' | 'idle' | 'syncing' | 'synced' | 'error';
-
-export interface SyncState {
-  status: SyncStatus;
-  email: string | null;
+export interface SyncStatusSnapshot {
+  syncing: boolean;
   lastSyncedAt: string | null;
-  errorMessage: string | null;
+  error: string | null;
+  email?: string | null;
 }
 
-type Listener = (state: SyncState) => void;
+export interface SyncOperationResult {
+  ok: boolean;
+  restoredCount: number;
+  error?: string | null;
+}
+
+type Listener = (state: SyncStatusSnapshot) => void;
 
 const EXCLUDED_KEY_PREFIXES = ['sb-', 'supabase.auth.token'];
 const SYNC_DEBOUNCE_MS = 2500;
 
 class CloudSyncEngine {
-  private state: SyncState = {
-    status: 'logged_out',
-    email: null,
+  private state: SyncStatusSnapshot = {
+    syncing: false,
     lastSyncedAt: null,
-    errorMessage: null,
+    error: null,
+    email: null,
   };
   private listeners = new Set<Listener>();
   private restoreListeners = new Set<() => void>();
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
   private isRestoring = false;
   private isUploading = false;
+  private isLoggedIn = false;
   private lastPayloadHash = '';
   private initialized = false;
 
@@ -60,17 +65,17 @@ class CloudSyncEngine {
     });
   }
 
-  getState(): SyncState {
+  getState(): SyncStatusSnapshot {
     return { ...this.state };
   }
 
-  private updateState(partial: Partial<SyncState>) {
+  private updateState(partial: Partial<SyncStatusSnapshot>) {
     const next = { ...this.state, ...partial };
     if (
-      next.status === this.state.status &&
-      next.email === this.state.email &&
+      next.syncing === this.state.syncing &&
       next.lastSyncedAt === this.state.lastSyncedAt &&
-      next.errorMessage === this.state.errorMessage
+      next.error === this.state.error &&
+      next.email === this.state.email
     ) {
       return;
     }
@@ -87,38 +92,42 @@ class CloudSyncEngine {
       const { data } = await supabase.auth.getSession();
       const user = data?.session?.user;
       if (user) {
+        this.isLoggedIn = true;
         this.updateState({
-          status: 'idle',
+          syncing: false,
           email: user.email ?? null,
-          errorMessage: null,
+          error: null,
         });
         await this.pullFromCloud(true);
       } else {
-        this.updateState({ status: 'logged_out', email: null });
+        this.isLoggedIn = false;
+        this.updateState({ syncing: false, email: null });
       }
     } catch (e: any) {
       this.updateState({
-        status: 'error',
-        errorMessage: e?.message ?? 'セッション確認エラー',
+        syncing: false,
+        error: e?.message ?? 'セッション確認エラー',
       });
     }
 
     supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN' && session?.user) {
+        this.isLoggedIn = true;
         this.updateState({
-          status: 'idle',
+          syncing: false,
           email: session.user.email ?? null,
-          errorMessage: null,
+          error: null,
         });
         await this.pullFromCloud(true);
       } else if (event === 'SIGNED_OUT') {
+        this.isLoggedIn = false;
         if (this.debounceTimer) clearTimeout(this.debounceTimer);
         this.lastPayloadHash = '';
         this.updateState({
-          status: 'logged_out',
+          syncing: false,
           email: null,
           lastSyncedAt: null,
-          errorMessage: null,
+          error: null,
         });
       }
     });
@@ -168,7 +177,7 @@ class CloudSyncEngine {
   }
 
   scheduleUpload() {
-    if (this.isRestoring || this.state.status === 'logged_out') return;
+    if (this.isRestoring || !this.isLoggedIn) return;
     if (this.debounceTimer) clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
       void this.pushToCloud();
@@ -187,34 +196,40 @@ class CloudSyncEngine {
     return snapshot;
   }
 
-  async pushToCloud(): Promise<boolean> {
-    if (this.isRestoring || this.isUploading) return false;
+  async pushToCloud(): Promise<SyncOperationResult> {
+    if (this.isRestoring || this.isUploading) {
+      return { ok: true, restoredCount: 0 };
+    }
     const { data: sessionData } = await supabase.auth.getSession();
     const user = sessionData?.session?.user;
     if (!user) {
-      this.updateState({ status: 'logged_out', email: null });
-      return false;
+      this.isLoggedIn = false;
+      this.updateState({ syncing: false, email: null });
+      return { ok: false, restoredCount: 0, error: '未ログインです' };
     }
 
+    this.isLoggedIn = true;
     this.isUploading = true;
-    this.updateState({ status: 'syncing', errorMessage: null });
+    this.updateState({ syncing: true, error: null });
 
     try {
       const snapshot = await this.collectLocalSnapshot();
       const serialized = JSON.stringify(snapshot);
+      const nowIso = new Date().toISOString();
+
       if (serialized === this.lastPayloadHash) {
         this.updateState({
-          status: 'synced',
-          lastSyncedAt: this.state.lastSyncedAt ?? new Date().toLocaleTimeString(),
+          syncing: false,
+          lastSyncedAt: this.state.lastSyncedAt ?? nowIso,
         });
-        return true;
+        return { ok: true, restoredCount: 0 };
       }
 
       const { error } = await supabase.from('user_sync_data').upsert(
         {
           user_id: user.id,
           payload: snapshot,
-          updated_at: new Date().toISOString(),
+          updated_at: nowIso,
         },
         { onConflict: 'user_id' }
       );
@@ -223,38 +238,43 @@ class CloudSyncEngine {
 
       this.lastPayloadHash = serialized;
       this.updateState({
-        status: 'synced',
+        syncing: false,
         email: user.email ?? null,
-        lastSyncedAt: new Date().toLocaleTimeString(),
-        errorMessage: null,
+        lastSyncedAt: nowIso,
+        error: null,
       });
-      return true;
+      return { ok: true, restoredCount: 0 };
     } catch (e: any) {
+      const msg = e?.message ?? 'クラウド保存に失敗しました';
       this.updateState({
-        status: 'error',
-        errorMessage: e?.message ?? 'クラウド保存に失敗しました',
+        syncing: false,
+        error: msg,
       });
-      return false;
+      return { ok: false, restoredCount: 0, error: msg };
     } finally {
       this.isUploading = false;
     }
   }
 
-  async pullFromCloud(silentIfIdentical = false, onDone?: () => void): Promise<boolean> {
-    if (this.isRestoring) return false;
+  async pullFromCloud(silentIfIdentical = false, onDone?: () => void): Promise<SyncOperationResult> {
+    if (this.isRestoring) {
+      return { ok: true, restoredCount: 0 };
+    }
     const { data: sessionData } = await supabase.auth.getSession();
     const user = sessionData?.session?.user;
     if (!user) {
-      this.updateState({ status: 'logged_out', email: null });
-      return false;
+      this.isLoggedIn = false;
+      this.updateState({ syncing: false, email: null });
+      return { ok: false, restoredCount: 0, error: '未ログインです' };
     }
 
+    this.isLoggedIn = true;
     this.isRestoring = true;
     if (this.debounceTimer) {
       clearTimeout(this.debounceTimer);
       this.debounceTimer = null;
     }
-    this.updateState({ status: 'syncing', errorMessage: null });
+    this.updateState({ syncing: true, error: null });
 
     try {
       const { data, error } = await supabase
@@ -267,49 +287,51 @@ class CloudSyncEngine {
 
       const remotePayload = (data?.payload ?? {}) as Record<string, string>;
       const remoteSerialized = JSON.stringify(remotePayload);
+      const syncedTimestamp = data?.updated_at ?? new Date().toISOString();
+      const entries = Object.entries(remotePayload).filter(
+        ([k, v]) => this.isSyncableKey(k) && typeof v === 'string'
+      );
 
-      if (Object.keys(remotePayload).length === 0) {
+      if (entries.length === 0) {
         this.updateState({
-          status: 'synced',
+          syncing: false,
           email: user.email ?? null,
-          lastSyncedAt: new Date().toLocaleTimeString(),
+          lastSyncedAt: syncedTimestamp,
         });
-        return true;
+        return { ok: true, restoredCount: 0 };
       }
 
       const localSnapshot = await this.collectLocalSnapshot();
       if (silentIfIdentical && JSON.stringify(localSnapshot) === remoteSerialized) {
         this.lastPayloadHash = remoteSerialized;
         this.updateState({
-          status: 'synced',
+          syncing: false,
           email: user.email ?? null,
-          lastSyncedAt: new Date().toLocaleTimeString(),
+          lastSyncedAt: syncedTimestamp,
         });
-        return true;
+        return { ok: true, restoredCount: 0 };
       }
 
-      const entries = Object.entries(remotePayload).filter(([k, v]) => this.isSyncableKey(k) && typeof v === 'string');
-      if (entries.length > 0) {
-        await AsyncStorage.multiSet(entries);
-      }
+      await AsyncStorage.multiSet(entries);
 
       this.lastPayloadHash = remoteSerialized;
       this.updateState({
-        status: 'synced',
+        syncing: false,
         email: user.email ?? null,
-        lastSyncedAt: new Date().toLocaleTimeString(),
-        errorMessage: null,
+        lastSyncedAt: syncedTimestamp,
+        error: null,
       });
 
       this.notifyRestored();
       if (typeof onDone === 'function') onDone();
-      return true;
+      return { ok: true, restoredCount: entries.length };
     } catch (e: any) {
+      const msg = e?.message ?? 'クラウド復元に失敗しました';
       this.updateState({
-        status: 'error',
-        errorMessage: e?.message ?? 'クラウド復元に失敗しました',
+        syncing: false,
+        error: msg,
       });
-      return false;
+      return { ok: false, restoredCount: 0, error: msg };
     } finally {
       this.isRestoring = false;
     }
@@ -329,31 +351,14 @@ export function subscribeSyncStatus(listener: Listener): () => void {
   return cloudSync.subscribe(listener);
 }
 
-export function subscribeCloudSync(listener: Listener): () => void {
-  return cloudSync.subscribe(listener);
-}
-
-export function subscribeDataRestored(cb: () => void): () => void {
-  return cloudSync.onRestored(cb);
-}
-
-export function getSyncState(): SyncState {
+export function getSyncState(): SyncStatusSnapshot {
   return cloudSync.getState();
 }
 
+export const pushAllDataToCloud = () => cloudSync.pushToCloud();
 export const syncNow = () => cloudSync.pushToCloud();
-export const pushNow = () => cloudSync.pushToCloud();
 export const pushToCloud = () => cloudSync.pushToCloud();
-export const pushAllToCloud = () => cloudSync.pushToCloud();
-export const uploadToCloud = () => cloudSync.pushToCloud();
-export const syncToCloud = () => cloudSync.pushToCloud();
-export const triggerCloudPush = () => cloudSync.pushToCloud();
 
-export const restoreNow = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const pullAllDataFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
 export const restoreFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
-export const pullNow = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
 export const pullFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
-export const pullAllFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
-export const downloadFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
-export const fetchFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
-export const triggerCloudPull = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
