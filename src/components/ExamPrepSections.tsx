@@ -2255,3 +2255,129 @@ export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  scroll: {
+    flex: 1,
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 40,
+    gap: 16,
+  },
+  card: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    marginBottom: 4,
+  },
+  cardHelper: {
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 12,
+  },
+  bodyText: {
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  bulletList: {
+    gap: 4,
+  },
+  infoBlock: {
+    gap: 6,
+  },
+  inputLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  noteInput: {
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 13.5,
+    minHeight: 80,
+  },
+  questionCard: {
+    borderRadius: 12,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  questionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 14,
+  },
+  questionText: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  questionDetails: {
+    borderTopWidth: 1,
+    padding: 14,
+    gap: 10,
+  },
+  checklistHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  checklistProgress: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  checklistItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 11,
+    borderRadius: 10,
+    borderWidth: 1,
+    marginBottom: 8,
+  },
+  checkbox: {
+    width: 20,
+    height: 20,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checklistText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  emptyNotes: {
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 12,
+  },
+  actionButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 10,
+  },
+  actionButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  universityNoteCard: {
+    borderRadius: 12,
+    borderWidth: 1,
+    padding: 12,
+    gap: 8,
+    marginBottom: 10,
+  },
+  noteUniversity: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+});
