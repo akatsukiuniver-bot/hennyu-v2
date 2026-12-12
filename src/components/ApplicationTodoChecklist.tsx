@@ -9,7 +9,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
+  Pressable,
   View,
 } from 'react-native';
 
@@ -292,9 +292,8 @@ export default function ApplicationTodoChecklist({
           : { backgroundColor: palette.card, borderColor: palette.border },
       ]}
     >
-      <TouchableOpacity
+      <Pressable
         accessibilityRole="button"
-        activeOpacity={0.75}
         onPress={() => setIsExpanded((prev) => !prev)}
         style={styles.toggleHeader}
       >
@@ -316,7 +315,7 @@ export default function ApplicationTodoChecklist({
         </View>
         <View style={styles.toggleRightGroup}>
           {isExpanded && (
-            <TouchableOpacity
+            <Pressable
               accessibilityRole="button"
               disabled={!isLoaded}
               hitSlop={{ top: 6, right: 6, bottom: 6, left: 6 }}
@@ -327,7 +326,7 @@ export default function ApplicationTodoChecklist({
               style={[styles.addButton, { backgroundColor: palette.button }]}
             >
               <Text style={styles.addButtonText}>{'+ 追加'}</Text>
-            </TouchableOpacity>
+            </Pressable>
           )}
           <View
             style={[
@@ -340,11 +339,11 @@ export default function ApplicationTodoChecklist({
             </Text>
           </View>
         </View>
-      </TouchableOpacity>
+      </Pressable>
 
       {isExpanded && (
         visibleTasks.length === 0 ? (
-          <TouchableOpacity
+          <Pressable
             accessibilityRole="button"
             disabled={!isLoaded}
             onPress={() => void addPresetTasks()}
@@ -359,7 +358,7 @@ export default function ApplicationTodoChecklist({
             <Text style={[styles.presetBannerText, { color: palette.accent }]}>
               {'+ 定型タスク5件をまとめて追加'}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <View style={styles.taskList}>
             {visibleTasks.map((task) => {
@@ -372,7 +371,7 @@ export default function ApplicationTodoChecklist({
                     { borderTopColor: isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.07)' },
                   ]}
                 >
-                  <TouchableOpacity
+                  <Pressable
                     accessibilityLabel={`${task.title}を切り替え`}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: task.completed }}
@@ -387,9 +386,9 @@ export default function ApplicationTodoChecklist({
                     ]}
                   >
                     {task.completed && <Text style={styles.checkboxCheck}>{'✓'}</Text>}
-                  </TouchableOpacity>
+                  </Pressable>
 
-                  <TouchableOpacity
+                  <Pressable
                     accessibilityLabel={`${task.title}を編集`}
                     accessibilityRole="button"
                     onPress={() => void openEditTask(task)}
@@ -432,9 +431,9 @@ export default function ApplicationTodoChecklist({
                         {task.dueDate}
                       </Text>
                     )}
-                  </TouchableOpacity>
+                  </Pressable>
 
-                  <TouchableOpacity
+                  <Pressable
                     accessibilityLabel={`${task.title}を削除`}
                     accessibilityRole="button"
                     hitSlop={{ top: 6, right: 6, bottom: 6, left: 6 }}
@@ -442,7 +441,7 @@ export default function ApplicationTodoChecklist({
                     style={styles.deleteButton}
                   >
                     <Text style={[styles.deleteText, { color: palette.subtle }]}>{'×'}</Text>
-                  </TouchableOpacity>
+                  </Pressable>
                 </View>
               );
             })}
@@ -460,9 +459,8 @@ export default function ApplicationTodoChecklist({
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.modalRoot}
         >
-          <TouchableOpacity
+          <Pressable
             accessibilityLabel="編集を閉じる"
-            activeOpacity={1}
             onPress={closeEditor}
             style={styles.modalBackdrop}
           />
@@ -498,7 +496,7 @@ export default function ApplicationTodoChecklist({
                     const selected = draftTagKey === option.key;
                     const colors = getTagColors(option.rank, isDark);
                     return (
-                      <TouchableOpacity
+                      <Pressable
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
                         key={option.key}
@@ -520,7 +518,7 @@ export default function ApplicationTodoChecklist({
                         >
                           {option.label}
                         </Text>
-                      </TouchableOpacity>
+                      </Pressable>
                     );
                   })}
                 </ScrollView>
@@ -540,20 +538,20 @@ export default function ApplicationTodoChecklist({
               value={draftDueDate}
             />
             <View style={styles.modalActions}>
-              <TouchableOpacity
+              <Pressable
                 accessibilityRole="button"
                 onPress={closeEditor}
                 style={[styles.cancelButton, { borderColor: palette.border }]}
               >
                 <Text style={[styles.cancelText, { color: palette.muted }]}>{'キャンセル'}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+              </Pressable>
+              <Pressable
                 accessibilityRole="button"
                 onPress={() => void saveTask()}
                 style={[styles.saveButton, { backgroundColor: palette.button }]}
               >
                 <Text style={styles.saveText}>{'保存'}</Text>
-              </TouchableOpacity>
+              </Pressable>
             </View>
           </View>
         </KeyboardAvoidingView>
