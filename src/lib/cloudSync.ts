@@ -16,8 +16,18 @@ export interface SyncOperationResult {
 
 type Listener = (state: SyncStatusSnapshot) => void;
 
-const EXCLUDED_KEY_PREFIXES = ['sb-', 'supabase.auth.token'];
+const EXCLUDED_KEY_PREFIXES = [
+  'sb-',
+  'supabase',
+  'EXPO_',
+  'expo-',
+  '__expo',
+  'loglevel',
+  'debug',
+  'ally-supports-cache',
+];
 const SYNC_DEBOUNCE_MS = 2500;
+const PULL_COOLDOWN_MS = 5000;
 
 class CloudSyncEngine {
   private state: SyncStatusSnapshot = {
@@ -33,6 +43,7 @@ class CloudSyncEngine {
   private isUploading = false;
   private isLoggedIn = false;
   private lastPayloadHash = '';
+  private lastPullTimestamp = 0;
   private initialized = false;
 
   subscribe(listener: Listener): () => void {
@@ -112,6 +123,9 @@ class CloudSyncEngine {
 
     supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN' && session?.user) {
+        if (this.isLoggedIn && this.state.email === (session.user.email ?? null)) {
+          return;
+        }
         this.isLoggedIn = true;
         this.updateState({
           syncing: false,
@@ -134,6 +148,7 @@ class CloudSyncEngine {
   }
 
   private isSyncableKey(key: string): boolean {
+    if (!key) return false;
     return !EXCLUDED_KEY_PREFIXES.some((prefix) => key.startsWith(prefix));
   }
 
@@ -260,6 +275,11 @@ class CloudSyncEngine {
     if (this.isRestoring) {
       return { ok: true, restoredCount: 0 };
     }
+    const now = Date.now();
+    if (silentIfIdentical && now - this.lastPullTimestamp < PULL_COOLDOWN_MS) {
+      return { ok: true, restoredCount: 0 };
+    }
+
     const { data: sessionData } = await supabase.auth.getSession();
     const user = sessionData?.session?.user;
     if (!user) {
@@ -270,6 +290,7 @@ class CloudSyncEngine {
 
     this.isLoggedIn = true;
     this.isRestoring = true;
+    this.lastPullTimestamp = now;
     if (this.debounceTimer) {
       clearTimeout(this.debounceTimer);
       this.debounceTimer = null;
@@ -286,11 +307,15 @@ class CloudSyncEngine {
       if (error) throw error;
 
       const remotePayload = (data?.payload ?? {}) as Record<string, string>;
-      const remoteSerialized = JSON.stringify(remotePayload);
-      const syncedTimestamp = data?.updated_at ?? new Date().toISOString();
       const entries = Object.entries(remotePayload).filter(
         ([k, v]) => this.isSyncableKey(k) && typeof v === 'string'
       );
+      const cleanRemoteObj: Record<string, string> = {};
+      for (const [k, v] of entries) {
+        cleanRemoteObj[k] = v;
+      }
+      const remoteSerialized = JSON.stringify(cleanRemoteObj);
+      const syncedTimestamp = data?.updated_at ?? new Date().toISOString();
 
       if (entries.length === 0) {
         this.updateState({
@@ -302,7 +327,7 @@ class CloudSyncEngine {
       }
 
       const localSnapshot = await this.collectLocalSnapshot();
-      if (silentIfIdentical && JSON.stringify(localSnapshot) === remoteSerialized) {
+      if (JSON.stringify(localSnapshot) === remoteSerialized) {
         this.lastPayloadHash = remoteSerialized;
         this.updateState({
           syncing: false,
