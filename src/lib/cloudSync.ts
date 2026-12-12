@@ -47,7 +47,16 @@ class CloudSyncEngine {
   }
 
   private updateState(partial: Partial<SyncState>) {
-    this.state = { ...this.state, ...partial };
+    const next = { ...this.state, ...partial };
+    if (
+      next.status === this.state.status &&
+      next.email === this.state.email &&
+      next.lastSyncedAt === this.state.lastSyncedAt &&
+      next.errorMessage === this.state.errorMessage
+    ) {
+      return;
+    }
+    this.state = next;
     this.listeners.forEach((l) => l({ ...this.state }));
   }
 
@@ -291,3 +300,13 @@ class CloudSyncEngine {
 }
 
 export const cloudSync = new CloudSyncEngine();
+
+export function installAutoCloudSync(onDataRestored?: () => void) {
+  if (onDataRestored) {
+    cloudSync.setOnDataRestored(onDataRestored);
+  }
+  void cloudSync.init();
+}
+
+export const triggerCloudPush = () => cloudSync.pushToCloud();
+export const triggerCloudPull = () => cloudSync.pullFromCloud(false);
