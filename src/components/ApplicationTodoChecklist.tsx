@@ -292,9 +292,9 @@ export default function ApplicationTodoChecklist({
           : { backgroundColor: palette.card, borderColor: palette.border },
       ]}
     >
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => setIsExpanded((prev) => !prev)}
+      <View
+
+
         style={styles.toggleHeader}
       >
         <View style={styles.headerTitleGroup}>
@@ -339,7 +339,7 @@ export default function ApplicationTodoChecklist({
             </Text>
           </View>
         </View>
-      </Pressable>
+      </View>
 
       {isExpanded && (
         visibleTasks.length === 0 ? (
