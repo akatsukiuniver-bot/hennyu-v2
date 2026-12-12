@@ -23,12 +23,12 @@ class CloudSyncEngine {
     errorMessage: null,
   };
   private listeners = new Set<Listener>();
+  private restoreListeners = new Set<() => void>();
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
   private isRestoring = false;
   private isUploading = false;
   private lastPayloadHash = '';
   private initialized = false;
-  private onDataRestoredCallback: (() => void) | null = null;
 
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
@@ -38,8 +38,26 @@ class CloudSyncEngine {
     };
   }
 
+  onRestored(cb: () => void): () => void {
+    this.restoreListeners.add(cb);
+    return () => {
+      this.restoreListeners.delete(cb);
+    };
+  }
+
   setOnDataRestored(cb: (() => void) | null) {
-    this.onDataRestoredCallback = cb;
+    if (cb) {
+      this.restoreListeners.clear();
+      this.restoreListeners.add(cb);
+    }
+  }
+
+  private notifyRestored() {
+    this.restoreListeners.forEach((cb) => {
+      try {
+        cb();
+      } catch {}
+    });
   }
 
   getState(): SyncState {
@@ -153,7 +171,7 @@ class CloudSyncEngine {
     if (this.isRestoring || this.state.status === 'logged_out') return;
     if (this.debounceTimer) clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
-      this.pushToCloud();
+      void this.pushToCloud();
     }, SYNC_DEBOUNCE_MS);
   }
 
@@ -222,7 +240,7 @@ class CloudSyncEngine {
     }
   }
 
-  async pullFromCloud(silentIfIdentical = false): Promise<boolean> {
+  async pullFromCloud(silentIfIdentical = false, onDone?: () => void): Promise<boolean> {
     if (this.isRestoring) return false;
     const { data: sessionData } = await supabase.auth.getSession();
     const user = sessionData?.session?.user;
@@ -283,9 +301,8 @@ class CloudSyncEngine {
         errorMessage: null,
       });
 
-      if (this.onDataRestoredCallback) {
-        this.onDataRestoredCallback();
-      }
+      this.notifyRestored();
+      if (typeof onDone === 'function') onDone();
       return true;
     } catch (e: any) {
       this.updateState({
@@ -302,7 +319,7 @@ class CloudSyncEngine {
 export const cloudSync = new CloudSyncEngine();
 
 export function installAutoCloudSync(onDataRestored?: () => void) {
-  if (onDataRestored) {
+  if (typeof onDataRestored === 'function') {
     cloudSync.setOnDataRestored(onDataRestored);
   }
   void cloudSync.init();
@@ -312,14 +329,31 @@ export function subscribeSyncStatus(listener: Listener): () => void {
   return cloudSync.subscribe(listener);
 }
 
+export function subscribeCloudSync(listener: Listener): () => void {
+  return cloudSync.subscribe(listener);
+}
+
+export function subscribeDataRestored(cb: () => void): () => void {
+  return cloudSync.onRestored(cb);
+}
+
 export function getSyncState(): SyncState {
   return cloudSync.getState();
 }
 
 export const syncNow = () => cloudSync.pushToCloud();
+export const pushNow = () => cloudSync.pushToCloud();
+export const pushToCloud = () => cloudSync.pushToCloud();
 export const pushAllToCloud = () => cloudSync.pushToCloud();
+export const uploadToCloud = () => cloudSync.pushToCloud();
+export const syncToCloud = () => cloudSync.pushToCloud();
 export const triggerCloudPush = () => cloudSync.pushToCloud();
 
-export const restoreFromCloud = () => cloudSync.pullFromCloud(false);
-export const pullAllFromCloud = () => cloudSync.pullFromCloud(false);
-export const triggerCloudPull = () => cloudSync.pullFromCloud(false);
+export const restoreNow = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const restoreFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const pullNow = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const pullFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const pullAllFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const downloadFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const fetchFromCloud = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
+export const triggerCloudPull = (cb?: () => void) => cloudSync.pullFromCloud(false, cb);
