@@ -308,5 +308,18 @@ export function installAutoCloudSync(onDataRestored?: () => void) {
   void cloudSync.init();
 }
 
+export function subscribeSyncStatus(listener: Listener): () => void {
+  return cloudSync.subscribe(listener);
+}
+
+export function getSyncState(): SyncState {
+  return cloudSync.getState();
+}
+
+export const syncNow = () => cloudSync.pushToCloud();
+export const pushAllToCloud = () => cloudSync.pushToCloud();
 export const triggerCloudPush = () => cloudSync.pushToCloud();
+
+export const restoreFromCloud = () => cloudSync.pullFromCloud(false);
+export const pullAllFromCloud = () => cloudSync.pullFromCloud(false);
 export const triggerCloudPull = () => cloudSync.pullFromCloud(false);
