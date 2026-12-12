@@ -1453,193 +1453,359 @@ type EssayTheme = {
   title: string;
   prompt: string;
   angles: string[];
-  outline: string[];
-  keyPoints: string[];
+  keywords: string[];
+  isCustom?: boolean;
 };
 
-const essayThemes: EssayTheme[] = [
+type CustomEssayTheme = {
+  id: string;
+  title: string;
+  prompt: string;
+};
+
+type EssayDraft = {
+  p1: string;
+  p2: string;
+  p3: string;
+  p4: string;
+  body: string;
+  targetChars: 600 | 800 | 1000;
+};
+
+const ESSAY_DRAFTS_KEY = 'hennyu_essay_drafts_v1';
+const ESSAY_CUSTOM_THEMES_KEY = 'hennyu_essay_custom_themes_v1';
+const ESSAY_CHECKLIST_KEY = 'hennyu_essay_checklist_v1';
+
+const defaultEssayThemes: EssayTheme[] = [
   {
-    id: 'ai-dx',
+    id: 'ai-manufacturing',
     title: 'AI・データサイエンスとものづくり',
-    prompt: '生成AIやDXの進展が、これからの工学技術者に求める役割とは何か。',
-    angles: [
-      'AIを活用できる領域と、人間の判断・現場知識が必要な領域を分ける。',
-      'データの品質、説明可能性、知的財産や情報漏えいのリスクを考える。',
-      '高専での製作・実験経験を、AIと人が協働する設計へどう生かすか。',
-    ],
-    outline: [
-      '導入：AI・DXが製造や設計を変えている一方、技術者の判断が重要だと示す。',
-      '分析：効率化・品質向上の利点と、データ偏りや安全面の課題を挙げる。',
-      '提案：現場データを検証し、人が責任を持つ設計・運用の仕組みを述べる。',
-      '結論：基礎工学と情報活用の両方を大学で学び、実装につなげる。',
-    ],
-    keyPoints: [
-      'AI導入そのものを目的にせず、解決する課題と評価指標を先に定める。',
-      'データの偏り・安全性・説明責任を含め、技術者の責任を論じる。',
-      '自分の実験・製作経験から、大学で深めたい知識へつなげる。',
-    ],
+    prompt: '製造や工学分野におけるAI活用の利点と課題を挙げ、技術者としてどのように向き合うべきか論じなさい。',
+    angles: ['品質検査・予知保全の効率化', 'ブラックボックス化と責任の所在', '現場経験とデータ分析の融合'],
+    keywords: ['予知保全', '説明可能AI', 'デジタルツイン', 'ヒューマンインザループ'],
   },
   {
-    id: 'energy',
-    title: 'カーボンニュートラル・エネルギー・環境技術',
-    prompt: '持続可能な社会の実現に向け、工学分野からどのようなアプローチができるか。',
-    angles: [
-      '発電時だけでなく、製造・輸送・廃棄まで含むライフサイクルで評価する。',
-      '再生可能エネルギーの変動、蓄電、送配電などのシステム課題を考える。',
-      '費用・資源・地域性を踏まえ、複数技術を組み合わせる視点を持つ。',
-    ],
-    outline: [
-      '導入：脱炭素の必要性と、単一技術では解決しない課題を示す。',
-      '分析：電源の変動性や資源制約など、現状の技術的課題を整理する。',
-      '提案：蓄電・省エネ・需給制御を組み合わせ、効果を定量評価する。',
-      '結論：材料・電気・制御などを横断して学び、現実的な技術を研究する。',
-    ],
-    keyPoints: [
-      '温室効果ガス削減量やエネルギー効率など、評価軸を明示する。',
-      '利点だけでなく、コスト・資源・安全性のトレードオフも扱う。',
-      '社会実装には技術と制度・地域の合意が必要だと示す。',
-    ],
+    id: 'carbon-neutral',
+    title: 'カーボンニュートラル・エネルギー技術',
+    prompt: '脱炭素社会の実現に向けて、工学・科学技術の観点から重要な取り組みと解決すべき課題を述べなさい。',
+    angles: ['再生可能エネルギーの安定供給・蓄電', '省エネルギー化と高効率デバイス', 'コスト・インフラ整備と社会実装'],
+    keywords: ['蓄電システム', '水素エネルギー', 'ライフサイクル評価', 'エネルギー変換効率'],
   },
   {
-    id: 'infrastructure',
-    title: '少子高齢化・インフラ老朽化・防災技術',
-    prompt: '社会課題の解決にテクノロジーを活用する際、技術者は何を重視すべきか。',
-    angles: [
-      '点検人員の減少に対し、センサー・ロボット・データ解析をどう使うか。',
-      '災害時の強靭性、平時の維持管理、費用対効果を一体で考える。',
-      'プライバシー・公平性・利用者への説明など、倫理面を検討する。',
-    ],
-    outline: [
-      '導入：人口構造の変化と老朽化が安全・維持管理に与える影響を述べる。',
-      '分析：点検の担い手不足と、技術導入時のデータ・費用面の課題を整理する。',
-      '提案：センサー等で異常を早期検知し、人の点検と組み合わせる。',
-      '結論：利用者の安全と公平性を軸に、現場で検証できる技術者を目指す。',
-    ],
-    keyPoints: [
-      '課題の規模や対象者を具体化し、技術導入の目的をはっきりさせる。',
-      '導入後の保守・誤検知・通信途絶など、運用時の条件も考える。',
-      '利便性だけでなく、住民の安全・プライバシー・アクセス公平性を述べる。',
-    ],
+    id: 'aging-infra',
+    title: '少子高齢化・インフラ老朽化・防災',
+    prompt: '社会インフラの老朽化や自然災害の激甚化に対し、技術開発が果たすべき役割についてあなたの考えを述べなさい。',
+    angles: ['センサー・IoTによる予防保全', '省人化施工・ロボット技術', 'ハード対策とソフト防災の連携'],
+    keywords: ['スマートインフラ', '非破壊検査', 'レジリエンス', '省人化'],
   },
   {
-    id: 'kosen-research',
+    id: 'kosen-university',
     title: '高専の実践力と大学の学術研究',
-    prompt: '高専で培った学びを生かし、大学でどのような研究に取り組みたいか。',
-    angles: [
-      '高専の実験・製作・卒業研究で得た技術や問題発見の経験を振り返る。',
-      '経験の中で残った疑問を、大学で学ぶ理論・研究手法と結び付ける。',
-      '研究成果の評価方法や、社会・産業への応用可能性を考える。',
-    ],
-    outline: [
-      '導入：高専で取り組んだテーマと、そこから得た問題意識を示す。',
-      '分析：現在の方法の限界や、解決に必要な理論・データを説明する。',
-      '提案：大学で学びたい専門分野・研究手法と、試したい方向性を述べる。',
-      '結論：実践力と学術的な検証力を統合し、どの課題に貢献したいか示す。',
-    ],
-    keyPoints: [
-      '高専での成果を列挙するだけでなく、自分が担当した内容を明確にする。',
-      '研究テーマは断定しすぎず、大学で学びながら深める問いとして示す。',
-      '入学後に必要な科目・研究環境と、その理由を具体的に述べる。',
-    ],
+    prompt: 'これまでの実験・実習・研究経験を踏まえ、大学編入後にどのような姿勢で専門研究に取り組みたいか論じなさい。',
+    angles: ['手を動かして検証する実装力', '現象の背後にある理論の体系的理解', '社会課題を見据えた研究テーマ設定'],
+    keywords: ['仮説検証', '基礎理論の深化', '学際的視点', '社会実装'],
   },
 ];
 
-const paragraphLengthGuides = [
-  { total: '600字', values: ['100字', '150字', '250字', '100字'] },
-  { total: '800字', values: ['150字', '200字', '300字', '150字'] },
-  { total: '1000字', values: ['200字', '250字', '400字', '150字'] },
-];
-
-const paragraphRoles = [
-  '問題提起・結論',
-  '背景・現状分析',
-  '解決策・技術的アプローチ・自分の視点',
-  'まとめ・大学での学びへの接続',
-];
-
-const openingPhrases = [
+const starterPhrases = [
   '近年、＿＿の進展により、＿＿が重要な課題となっている。',
   '私は、＿＿を実現するには＿＿が必要だと考える。',
   'この課題の背景には、＿＿と＿＿の二つの要因がある。',
-  '高専で＿＿に取り組んだ経験から、＿＿という問題意識を持った。',
+  '一方で、導入にあたっては＿＿という課題も存在する。',
   '以上を踏まえ、大学では＿＿を学び、＿＿に取り組みたい。',
 ];
 
-const writingRules = [
-  '「だ・である」調など、文体を全体で統一する。',
-  '一文を長くしすぎず、主語と述語の対応を確認する。',
-  '「便利」「重要」だけで終わらず、理由・根拠・具体例を書く。',
-  '技術の利点と限界を示し、費用・安全・倫理の視点も加える。',
-];
+const paragraphRatios: Record<600 | 800 | 1000, [number, number, number, number]> = {
+  600: [100, 150, 250, 100],
+  800: [150, 200, 300, 150],
+  1000: [200, 250, 400, 150],
+};
 
-function EssayThemeCard({
-  theme,
-  isDarkTheme,
-  expanded,
-  onToggle,
-}: ThemeProps & {
-  theme: EssayTheme;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
-  const palette = getPalette(isDarkTheme);
-  return (
-    <View style={[styles.questionCard, { borderColor: palette.border }]}>
-      <TouchableOpacity
-        accessibilityRole="button"
-        accessibilityState={{ expanded }}
-        onPress={onToggle}
-        style={styles.questionButton}
-      >
-        <Text style={[styles.questionText, { color: palette.text }]}>{theme.title}</Text>
-        <Text style={[styles.expandMark, { color: palette.accent }]}>{expanded ? '−' : '+'}</Text>
-      </TouchableOpacity>
-      {expanded && (
-        <View style={[styles.questionDetails, { borderTopColor: palette.border }]}>
-          <InfoLabel isDarkTheme={isDarkTheme} label="設問例">{theme.prompt}</InfoLabel>
-          <InfoLabel isDarkTheme={isDarkTheme} label="考える3つの切り口">
-            <View style={styles.bulletList}>
-              {theme.angles.map((angle, index) => (
-                <Text key={`${theme.id}-angle-${index}`} style={[styles.bodyText, { color: palette.text }]}>
-                  {index + 1}. {angle}
-                </Text>
-              ))}
-            </View>
-          </InfoLabel>
-          <InfoLabel isDarkTheme={isDarkTheme} label="構成メモ例">
-            <View style={styles.bulletList}>
-              {theme.outline.map((paragraph, index) => (
-                <Text key={`${theme.id}-outline-${index}`} style={[styles.bodyText, { color: palette.text }]}>
-                  {paragraph}
-                </Text>
-              ))}
-            </View>
-          </InfoLabel>
-          <InfoLabel isDarkTheme={isDarkTheme} label="模範解答で押さえる点">
-            <View style={styles.bulletList}>
-              {theme.keyPoints.map((point, index) => (
-                <Text key={`${theme.id}-point-${index}`} style={[styles.bodyText, { color: palette.text }]}>
-                  • {point}
-                </Text>
-              ))}
-            </View>
-          </InfoLabel>
-          <InfoLabel isDarkTheme={isDarkTheme} label="減点を防ぐ理系文章のルール">
-            <View style={styles.bulletList}>
-              {writingRules.map((rule) => (
-                <Text key={rule} style={[styles.bodyText, { color: palette.text }]}>• {rule}</Text>
-              ))}
-            </View>
-          </InfoLabel>
-        </View>
-      )}
-    </View>
-  );
-}
+const essayChecklistItems = [
+  '設問の要求（対象・条件・立場）に正面から答えている',
+  '4段落の役割が分かれ、結論と根拠が一貫している',
+  '具体例や技術的根拠を示し、感想だけで終わっていない',
+  '「だ・である」調で文体を統一している',
+  '目標文字数の8〜9割以上を満たし、上限を超えていない',
+];
 
 export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
   const palette = getPalette(isDarkTheme);
-  const [expandedTheme, setExpandedTheme] = useState<string | null>(null);
+
+  const [customThemes, setCustomThemes] = useState<CustomEssayTheme[]>([]);
+  const [drafts, setDrafts] = useState<Record<string, EssayDraft>>({});
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const [selectedThemeId, setSelectedThemeId] = useState<string>(defaultEssayThemes[0].id);
+  const [editorMode, setEditorMode] = useState<'outline' | 'body'>('body');
+
+  const [isAddingTheme, setIsAddingTheme] = useState(false);
+  const [newThemeTitle, setNewThemeTitle] = useState('');
+  const [newThemePrompt, setNewThemePrompt] = useState('');
+
+  const [examMinutes, setExamMinutes] = useState<30 | 45 | 60>(45);
+  const [secondsLeft, setSecondsLeft] = useState(45 * 60);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+
+  const [showGuide, setShowGuide] = useState(false);
+  const [isPrinting, setIsPrinting] = useState(false);
+
+  const allThemes: EssayTheme[] = [
+    ...defaultEssayThemes,
+    ...customThemes.map((ct) => ({
+      id: ct.id,
+      title: ct.title,
+      prompt: ct.prompt,
+      angles: ['結論・立場の明確化', '現状と課題の分析', '具体的な解決策・技術的視点'],
+      keywords: ['課題設定', '根拠の提示', '将来展望'],
+      isCustom: true,
+    })),
+  ];
+
+  useEffect(() => {
+    if (!isTimerRunning) return;
+    const timer = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [isTimerRunning]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadEssayData = async () => {
+      try {
+        const [storedDrafts, storedThemes] = await Promise.all([
+          AsyncStorage.getItem(ESSAY_DRAFTS_KEY),
+          AsyncStorage.getItem(ESSAY_CUSTOM_THEMES_KEY),
+        ]);
+
+        if (storedDrafts !== null && isMounted) {
+          const parsed: unknown = JSON.parse(storedDrafts);
+          if (isRecord(parsed)) {
+            const restored: Record<string, EssayDraft> = {};
+            for (const [k, v] of Object.entries(parsed)) {
+              if (isRecord(v)) {
+                const tc = v.targetChars === 600 || v.targetChars === 1000 ? v.targetChars : 800;
+                restored[k] = {
+                  p1: typeof v.p1 === 'string' ? v.p1 : '',
+                  p2: typeof v.p2 === 'string' ? v.p2 : '',
+                  p3: typeof v.p3 === 'string' ? v.p3 : '',
+                  p4: typeof v.p4 === 'string' ? v.p4 : '',
+                  body: typeof v.body === 'string' ? v.body : '',
+                  targetChars: tc,
+                };
+              }
+            }
+            setDrafts(restored);
+          }
+        }
+
+        if (storedThemes !== null && isMounted) {
+          const parsedThemes: unknown = JSON.parse(storedThemes);
+          if (Array.isArray(parsedThemes)) {
+            setCustomThemes(
+              parsedThemes.filter(
+                (item): item is CustomEssayTheme =>
+                  isRecord(item) && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.prompt === 'string'
+              )
+            );
+          }
+        }
+      } catch (error) {
+        Alert.alert('読み込みエラー', getErrorMessage(error, '小論文データを読み込めませんでした。'));
+      } finally {
+        if (isMounted) setIsLoaded(true);
+      }
+    };
+    void loadEssayData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    void AsyncStorage.setItem(ESSAY_DRAFTS_KEY, JSON.stringify(drafts));
+  }, [isLoaded, drafts]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    void AsyncStorage.setItem(ESSAY_CUSTOM_THEMES_KEY, JSON.stringify(customThemes));
+  }, [isLoaded, customThemes]);
+
+  const activeTheme = allThemes.find((t) => t.id === selectedThemeId) ?? allThemes[0];
+  const currentDraft: EssayDraft = drafts[activeTheme.id] ?? {
+    p1: '',
+    p2: '',
+    p3: '',
+    p4: '',
+    body: '',
+    targetChars: 800,
+  };
+
+  const updateDraft = (patch: Partial<EssayDraft>) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [activeTheme.id]: {
+        ...(prev[activeTheme.id] ?? { p1: '', p2: '', p3: '', p4: '', body: '', targetChars: 800 }),
+        ...patch,
+      },
+    }));
+  };
+
+  const handleAddTheme = () => {
+    const titleTrim = newThemeTitle.trim();
+    const promptTrim = newThemePrompt.trim();
+    if (!titleTrim) return;
+    const newId = 'essay_custom_' + Date.now();
+    setCustomThemes((prev) => [
+      ...prev,
+      { id: newId, title: titleTrim, prompt: promptTrim || titleTrim },
+    ]);
+    setSelectedThemeId(newId);
+    setNewThemeTitle('');
+    setNewThemePrompt('');
+    setIsAddingTheme(false);
+  };
+
+  const handleDeleteCustomTheme = (id: string) => {
+    setCustomThemes((prev) => prev.filter((t) => t.id !== id));
+    if (selectedThemeId === id) {
+      setSelectedThemeId(defaultEssayThemes[0].id);
+    }
+  };
+
+  const handleSelectMinutes = (mins: 30 | 45 | 60) => {
+    setIsTimerRunning(false);
+    setExamMinutes(mins);
+    setSecondsLeft(mins * 60);
+  };
+
+  const handleInsertPhrase = (phrase: string) => {
+    const existing = currentDraft.body;
+    const separator = existing.length > 0 && !existing.endsWith('\n') ? '\n' : '';
+    updateDraft({ body: existing + separator + phrase });
+  };
+
+  const handleComposeFromOutline = () => {
+    const parts = [currentDraft.p1, currentDraft.p2, currentDraft.p3, currentDraft.p4]
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+    if (parts.length === 0) return;
+    const joined = parts.map((p) => ' ' + p).join('\n');
+    updateDraft({ body: currentDraft.body.trim().length > 0 ? currentDraft.body + '\n' + joined : joined });
+    setEditorMode('body');
+  };
+
+  const bodyCharCount = currentDraft.body.replace(/\r?\n/g, '').length;
+  const targetChars = currentDraft.targetChars;
+  const charPercent = Math.min(100, Math.round((bodyCharCount / targetChars) * 100));
+  const isOverLimit = bodyCharCount > targetChars;
+  const isGoodRange = bodyCharCount >= Math.round(targetChars * 0.8) && !isOverLimit;
+  const ratios = paragraphRatios[targetChars];
+
+  const isTimerWarning = secondsLeft <= 300 && secondsLeft > 0;
+  const timerColor = secondsLeft === 0 ? '#E11D48' : isTimerWarning ? '#D97706' : palette.accent;
+  const minsStr = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const secsStr = String(secondsLeft % 60).padStart(2, '0');
+
+  const escapeHtml = (str: string) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/\n/g, '<br/>');
+
+  const handlePrintEssay = async () => {
+    if (isPrinting) return;
+    setIsPrinting(true);
+    try {
+      const todayStr = new Date().toLocaleDateString('ja-JP');
+      const bodyText = currentDraft.body.trim();
+      const bodyHtml = bodyText
+        ? '<div class="essay-body">' + escapeHtml(bodyText) + '</div>'
+        : '<div class="essay-empty">' +
+          Array.from({ length: 16 })
+            .map(() => '<div class="ruled"></div>')
+            .join('') +
+          '</div>';
+
+      const outlineItems = [
+        { label: '第1段落（問題提起・結論）', text: currentDraft.p1.trim() },
+        { label: '第2段落（背景・現状分析）', text: currentDraft.p2.trim() },
+        { label: '第3段落（解決策・技術的視点）', text: currentDraft.p3.trim() },
+        { label: '第4段落（まとめ・学びへの接続）', text: currentDraft.p4.trim() },
+      ].filter((item) => item.text.length > 0);
+
+      const outlineHtml =
+        outlineItems.length > 0
+          ? '<div class="outline-box"><div class="sec-label">構成メモ</div>' +
+            outlineItems
+              .map(
+                (item) =>
+                  '<div class="outline-row"><span class="p-tag">' +
+                  escapeHtml(item.label) +
+                  '</span><span>' +
+                  escapeHtml(item.text) +
+                  '</span></div>'
+              )
+              .join('') +
+            '</div>'
+          : '';
+
+      const html =
+        '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><style>' +
+        '* { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }' +
+        '@page { size: A4; margin: 11mm 12mm; }' +
+        'body { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Hiragino Sans", serif; color: #1e293b; margin: 0; padding: 0; font-size: 11px; line-height: 1.8; background: #ffffff; }' +
+        '.sheet { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; background: #fdfefe; }' +
+        '.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #94b8b1; padding-bottom: 8px; margin-bottom: 10px; font-family: "Hiragino Sans", sans-serif; }' +
+        '.badge { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: #2c6e6b; }' +
+        '.meta { font-size: 9.5px; color: #64748b; font-weight: 600; }' +
+        '.theme-title { font-size: 15px; font-weight: 800; margin: 0 0 4px; font-family: "Hiragino Sans", sans-serif; }' +
+        '.prompt-box { background: #f4f8f7; border-left: 3px solid #2c6e6b; padding: 7px 11px; font-size: 10.5px; color: #334155; margin-bottom: 12px; font-family: "Hiragino Sans", sans-serif; }' +
+        '.outline-box { border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; background: #f8fafc; font-family: "Hiragino Sans", sans-serif; font-size: 9.5px; }' +
+        '.sec-label { font-weight: 700; color: #2c6e6b; margin-bottom: 4px; }' +
+        '.outline-row { margin-bottom: 3px; }' +
+        '.p-tag { font-weight: 700; color: #475569; margin-right: 6px; }' +
+        '.essay-body { border: 1px solid #dce6e5; border-radius: 6px; padding: 14px 16px; background: #ffffff; font-size: 11.5px; line-height: 2.0; letter-spacing: 0.03em; min-height: 460px; }' +
+        '.essay-empty { border: 1px solid #dce6e5; border-radius: 6px; padding: 8px 14px; background: #ffffff; }' +
+        '.ruled { height: 26px; border-bottom: 1px dashed #cbd5e1; }' +
+        '.ruled:last-child { border-bottom: none; }' +
+        '</style></head><body>' +
+        '<div class="sheet">' +
+          '<div class="top"><span class="badge">ESSAY PRACTICE SHEET</span><span class="meta">' +
+          todayStr +
+          ' ｜ ' +
+          bodyCharCount +
+          ' / ' +
+          targetChars +
+          '字</span></div>' +
+          '<h1 class="theme-title">' +
+          escapeHtml(activeTheme.title) +
+          '</h1>' +
+          '<div class="prompt-box">' +
+          escapeHtml(activeTheme.prompt) +
+          '</div>' +
+          outlineHtml +
+          bodyHtml +
+        '</div>' +
+        '</body></html>';
+
+      await Print.printAsync({ html });
+    } catch (error) {
+      Alert.alert('印刷できませんでした', getErrorMessage(error, '印刷プレビューを開けませんでした。'));
+    } finally {
+      setIsPrinting(false);
+    }
+  };
 
   return (
     <ScrollView
@@ -1648,237 +1814,452 @@ export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
       showsVerticalScrollIndicator={false}
       style={[styles.scroll, { backgroundColor: palette.background }]}
     >
+      <PrepCard isDarkTheme={isDarkTheme} title="小論文演習">
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+          <View style={{ flexDirection: 'row', gap: 5 }}>
+            {([30, 45, 60] as const).map((mins) => {
+              const active = examMinutes === mins;
+              return (
+                <TouchableOpacity
+                  key={mins}
+                  accessibilityRole="button"
+                  onPress={() => handleSelectMinutes(mins)}
+                  style={{
+                    paddingHorizontal: 9,
+                    paddingVertical: 5,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: active ? palette.accent : palette.border,
+                    backgroundColor: active ? palette.accentBackground : palette.input,
+                  }}
+                >
+                  <Text style={{ fontSize: 11.5, fontWeight: '700', color: active ? palette.accent : palette.muted }}>
+                    {mins}分
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
-      <PrepCard isDarkTheme={isDarkTheme} title="4段落構成テンプレート">
-        <Text style={[styles.helperText, { color: palette.muted }]}>
-          文字数は目安です。設問の指示と指定文字数を最優先してください。
-        </Text>
-        {paragraphLengthGuides.map((guide) => (
-          <View key={guide.total} style={[styles.lengthRow, { borderColor: palette.border }]}>
-            <Text style={[styles.lengthTotal, { color: palette.accent }]}>{guide.total}</Text>
-            <View style={styles.lengthDetails}>
-              {paragraphRoles.map((role, index) => (
-                <Text key={`${guide.total}-${role}`} style={[styles.lengthText, { color: palette.text }]}>
-                  第{index + 1}段落　{guide.values[index]}　{role}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Ionicons name="timer-outline" size={18} color={timerColor} />
+            <Text style={{ fontSize: 19, fontWeight: '800', color: timerColor, fontVariant: ['tabular-nums'] }}>
+              {minsStr}:{secsStr}
+            </Text>
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => {
+                if (secondsLeft === 0) setSecondsLeft(examMinutes * 60);
+                setIsTimerRunning((prev) => !prev);
+              }}
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 8,
+                backgroundColor: isTimerRunning ? '#D97706' : '#2C6E6B',
+              }}
+            >
+              <Text style={{ fontSize: 11.5, fontWeight: '700', color: '#FFFFFF' }}>
+                {isTimerRunning ? '停止' : '開始'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ gap: 6, marginBottom: 10, alignItems: 'center' }}
+        >
+          {allThemes.map((theme) => {
+            const isSelected = theme.id === activeTheme.id;
+            const hasDraft = (drafts[theme.id]?.body ?? '').trim().length > 0;
+            return (
+              <TouchableOpacity
+                key={theme.id}
+                accessibilityRole="button"
+                onPress={() => setSelectedThemeId(theme.id)}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 5,
+                  paddingHorizontal: 12,
+                  paddingVertical: 7,
+                  borderRadius: 999,
+                  borderWidth: 1,
+                  borderColor: isSelected ? palette.accent : palette.border,
+                  backgroundColor: isSelected ? palette.accentBackground : palette.input,
+                }}
+              >
+                {hasDraft && <Ionicons name="checkmark-circle" size={13} color={palette.accent} />}
+                <Text style={{ fontSize: 12, fontWeight: '700', color: isSelected ? palette.accent : palette.muted }}>
+                  {theme.title}
                 </Text>
-              ))}
+              </TouchableOpacity>
+            );
+          })}
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => setIsAddingTheme((prev) => !prev)}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 3,
+              paddingHorizontal: 11,
+              paddingVertical: 7,
+              borderRadius: 999,
+              borderWidth: 1,
+              borderColor: palette.accent,
+              backgroundColor: palette.input,
+            }}
+          >
+            <Ionicons name="add" size={14} color={palette.accent} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>テーマ追加</Text>
+          </TouchableOpacity>
+        </ScrollView>
+
+        {isAddingTheme && (
+          <View
+            style={{
+              marginBottom: 12,
+              padding: 12,
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: palette.accent,
+              backgroundColor: palette.input,
+              gap: 8,
+            }}
+          >
+            <TextInput
+              autoFocus
+              maxLength={80}
+              onChangeText={setNewThemeTitle}
+              placeholder="テーマ名（例：〇〇大学 過去問）"
+              placeholderTextColor="#94A3B8"
+              style={[
+                styles.noteInput,
+                { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 42 },
+              ]}
+              value={newThemeTitle}
+            />
+            <TextInput
+              maxLength={300}
+              multiline
+              onChangeText={setNewThemePrompt}
+              placeholder="設問文を入力"
+              placeholderTextColor="#94A3B8"
+              style={[
+                styles.noteInput,
+                { backgroundColor: palette.background, borderColor: palette.border, color: palette.text, minHeight: 56 },
+              ]}
+              textAlignVertical="top"
+              value={newThemePrompt}
+            />
+            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8 }}>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => {
+                  setIsAddingTheme(false);
+                  setNewThemeTitle('');
+                  setNewThemePrompt('');
+                }}
+                style={{ paddingHorizontal: 12, paddingVertical: 6 }}
+              >
+                <Text style={{ fontSize: 12, color: palette.muted }}>キャンセル</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={handleAddTheme}
+                style={{ paddingHorizontal: 15, paddingVertical: 6, borderRadius: 8, backgroundColor: '#2C6E6B' }}
+              >
+                <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>追加</Text>
+              </TouchableOpacity>
             </View>
           </View>
-        ))}
-        <Text style={[styles.subheading, { color: palette.text }]}>書き出しフレーズ</Text>
-        {openingPhrases.map((phrase) => (
-          <Text key={phrase} style={[styles.bodyText, styles.phraseText, { color: palette.muted }]}>
-            「{phrase}」
-          </Text>
-        ))}
-      </PrepCard>
+        )}
 
-      <PrepCard isDarkTheme={isDarkTheme} title="頻出テーマ別の演習課題">
-        <Text style={[styles.helperText, { color: palette.muted }]}>
-          テーマを開き、論点を選んでから4段落の構成メモを作ってみましょう。
-        </Text>
-        {essayThemes.map((theme) => (
-          <EssayThemeCard
-            expanded={expandedTheme === theme.id}
-            isDarkTheme={isDarkTheme}
-            key={theme.id}
-            onToggle={() => setExpandedTheme(expandedTheme === theme.id ? null : theme.id)}
-            theme={theme}
-          />
-        ))}
+        <View
+          style={{
+            padding: 12,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: palette.border,
+            backgroundColor: palette.input,
+            marginBottom: 12,
+            gap: 8,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <Text style={{ fontSize: 13.5, fontWeight: '700', lineHeight: 20, color: palette.text, flex: 1 }}>
+              {activeTheme.prompt}
+            </Text>
+            {activeTheme.isCustom && (
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => handleDeleteCustomTheme(activeTheme.id)}
+                style={{ padding: 4 }}
+              >
+                <Ionicons name="trash-outline" size={16} color="#E11D48" />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => setShowGuide((prev) => !prev)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
+          >
+            <Ionicons name={showGuide ? 'chevron-up' : 'bulb-outline'} size={14} color={palette.accent} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>
+              {showGuide ? '論点・キーワードを閉じる' : '論点・キーワードを見る'}
+            </Text>
+          </TouchableOpacity>
+
+          {showGuide && (
+            <View style={{ paddingTop: 6, borderTopWidth: 1, borderTopColor: palette.border, gap: 6 }}>
+              {activeTheme.angles.map((angle, idx) => (
+                <Text key={idx} style={{ fontSize: 12, color: palette.text }}>
+                  ・{angle}
+                </Text>
+              ))}
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 }}>
+                {activeTheme.keywords.map((kw) => (
+                  <View
+                    key={kw}
+                    style={{
+                      paddingHorizontal: 8,
+                      paddingVertical: 3,
+                      borderRadius: 6,
+                      backgroundColor: palette.accentBackground,
+                    }}
+                  >
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: palette.accent }}>{kw}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          )}
+        </View>
+
+        <View
+          style={{
+            padding: 11,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: palette.border,
+            backgroundColor: palette.input,
+            marginBottom: 12,
+            gap: 8,
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', gap: 5 }}>
+              {([600, 800, 1000] as const).map((num) => {
+                const active = targetChars === num;
+                return (
+                  <TouchableOpacity
+                    key={num}
+                    accessibilityRole="button"
+                    onPress={() => updateDraft({ targetChars: num })}
+                    style={{
+                      paddingHorizontal: 9,
+                      paddingVertical: 4,
+                      borderRadius: 7,
+                      backgroundColor: active ? '#2C6E6B' : palette.background,
+                      borderWidth: 1,
+                      borderColor: active ? '#2C6E6B' : palette.border,
+                    }}
+                  >
+                    <Text style={{ fontSize: 11.5, fontWeight: '700', color: active ? '#FFFFFF' : palette.muted }}>
+                      {num}字
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            <Text
+              style={{
+                fontSize: 13,
+                fontWeight: '800',
+                color: isOverLimit ? '#E11D48' : isGoodRange ? '#10B981' : palette.text,
+                fontVariant: ['tabular-nums'],
+              }}
+            >
+              {bodyCharCount} / {targetChars}字（{charPercent}%）
+            </Text>
+          </View>
+
+          <View style={{ height: 6, borderRadius: 999, backgroundColor: palette.border, overflow: 'hidden' }}>
+            <View
+              style={{
+                width: `${charPercent}%`,
+                height: '100%',
+                borderRadius: 999,
+                backgroundColor: isOverLimit ? '#E11D48' : isGoodRange ? '#10B981' : '#2C6E6B',
+              }}
+            />
+          </View>
+        </View>
+
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 }}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => setEditorMode('outline')}
+            style={{
+              flex: 1,
+              paddingVertical: 9,
+              borderRadius: 10,
+              borderWidth: 1,
+              borderColor: editorMode === 'outline' ? palette.accent : palette.border,
+              backgroundColor: editorMode === 'outline' ? palette.accentBackground : palette.input,
+              alignItems: 'center',
+            }}
+          >
+            <Text style={{ fontSize: 12.5, fontWeight: '700', color: editorMode === 'outline' ? palette.accent : palette.muted }}>
+              構成メモ
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={() => setEditorMode('body')}
+            style={{
+              flex: 1,
+              paddingVertical: 9,
+              borderRadius: 10,
+              borderWidth: 1,
+              borderColor: editorMode === 'body' ? palette.accent : palette.border,
+              backgroundColor: editorMode === 'body' ? palette.accentBackground : palette.input,
+              alignItems: 'center',
+            }}
+          >
+            <Text style={{ fontSize: 12.5, fontWeight: '700', color: editorMode === 'body' ? palette.accent : palette.muted }}>
+              本文執筆
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={isPrinting}
+            onPress={() => void handlePrintEssay()}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 5,
+              paddingHorizontal: 13,
+              paddingVertical: 9,
+              borderRadius: 10,
+              backgroundColor: '#2C6E6B',
+            }}
+          >
+            <Ionicons name="print-outline" size={15} color="#FFFFFF" />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>
+              {isPrinting ? '準備中...' : '印刷'}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {editorMode === 'outline' ? (
+          <View style={{ gap: 10 }}>
+            {[
+              { key: 'p1' as const, label: `第1段落：問題提起・結論（目安 ${ratios[0]}字）` },
+              { key: 'p2' as const, label: `第2段落：背景・現状分析（目安 ${ratios[1]}字）` },
+              { key: 'p3' as const, label: `第3段落：解決策・技術的視点（目安 ${ratios[2]}字）` },
+              { key: 'p4' as const, label: `第4段落：まとめ・大学での学び（目安 ${ratios[3]}字）` },
+            ].map((sec) => (
+              <View key={sec.key} style={{ gap: 4 }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: palette.accent }}>{sec.label}</Text>
+                <TextInput
+                  editable={isLoaded}
+                  maxLength={500}
+                  multiline
+                  onChangeText={(val) => updateDraft({ [sec.key]: val })}
+                  placeholder="要点を入力"
+                  placeholderTextColor="#94A3B8"
+                  style={[
+                    styles.noteInput,
+                    { backgroundColor: palette.input, borderColor: palette.border, color: palette.text, minHeight: 58 },
+                  ]}
+                  textAlignVertical="top"
+                  value={currentDraft[sec.key]}
+                />
+              </View>
+            ))}
+
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={handleComposeFromOutline}
+              style={{
+                marginTop: 4,
+                paddingVertical: 11,
+                borderRadius: 10,
+                backgroundColor: '#2C6E6B',
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF' }}>
+                構成メモを本文に反映する
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View style={{ gap: 10 }}>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ gap: 6 }}
+            >
+              {starterPhrases.map((phrase, idx) => (
+                <TouchableOpacity
+                  key={idx}
+                  accessibilityRole="button"
+                  onPress={() => handleInsertPhrase(phrase)}
+                  style={{
+                    paddingHorizontal: 10,
+                    paddingVertical: 6,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: palette.border,
+                    backgroundColor: palette.input,
+                  }}
+                >
+                  <Text style={{ fontSize: 11.5, color: palette.text }}>＋ {phrase}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+
+            <TextInput
+              editable={isLoaded}
+              maxLength={2000}
+              multiline
+              onChangeText={(val) => updateDraft({ body: val })}
+              placeholder="ここに本文を入力"
+              placeholderTextColor="#94A3B8"
+              style={[
+                styles.noteInput,
+                {
+                  backgroundColor: palette.input,
+                  borderColor: isOverLimit ? '#E11D48' : palette.border,
+                  color: palette.text,
+                  minHeight: 240,
+                  lineHeight: 23,
+                },
+              ]}
+              textAlignVertical="top"
+              value={currentDraft.body}
+            />
+          </View>
+        )}
       </PrepCard>
 
       <Checklist
-        helper="タップすると状態が端末に保存されます。"
         isDarkTheme={isDarkTheme}
         items={essayChecklistItems}
         storageKey={ESSAY_CHECKLIST_KEY}
-        title="小論文 提出前セルフチェック"
+        title="提出前セルフチェック"
       />
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 36,
-    gap: 14,
-  },
-  intro: {
-    gap: 3,
-  },
-  card: {
-    padding: 15,
-    borderWidth: 1,
-    borderRadius: 16,
-  },
-  cardTitle: {
-    marginBottom: 9,
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  helperText: {
-    marginBottom: 10,
-    fontSize: 12,
-    lineHeight: 18,
-  },
-  groupTitle: {
-    marginTop: 8,
-    marginBottom: 7,
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  questionGroup: {
-    marginTop: 4,
-  },
-  questionCard: {
-    overflow: 'hidden',
-    marginBottom: 7,
-    borderWidth: 1,
-    borderRadius: 12,
-  },
-  questionButton: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  questionText: {
-    flex: 1,
-    fontSize: 13,
-    fontWeight: '700',
-    lineHeight: 19,
-  },
-  expandMark: {
-    width: 22,
-    fontSize: 20,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  questionDetails: {
-    gap: 10,
-    padding: 12,
-    borderTopWidth: 1,
-  },
-  infoBlock: {
-    gap: 4,
-  },
-  infoLabel: {
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  bodyText: {
-    fontSize: 12,
-    lineHeight: 19,
-  },
-  bulletList: {
-    gap: 4,
-  },
-  mannerList: {
-    gap: 9,
-  },
-  checklistItem: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingVertical: 9,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  checkbox: {
-    width: 22,
-    height: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderRadius: 6,
-  },
-  checkboxCheck: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '900',
-  },
-  checklistText: {
-    flex: 1,
-    fontSize: 12,
-    lineHeight: 18,
-  },
-  emptyNotes: {
-    gap: 10,
-    alignItems: 'flex-start',
-  },
-  actionButton: {
-    paddingHorizontal: 13,
-    paddingVertical: 10,
-    borderRadius: 9,
-  },
-  actionButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  universityNoteCard: {
-    gap: 8,
-    marginTop: 10,
-    padding: 11,
-    borderWidth: 1,
-    borderRadius: 12,
-  },
-  noteUniversity: {
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  inputLabel: {
-    marginTop: 2,
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  noteInput: {
-    minHeight: 76,
-    paddingHorizontal: 10,
-    paddingVertical: 9,
-    borderWidth: 1,
-    borderRadius: 9,
-    fontSize: 12,
-    lineHeight: 18,
-  },
-  lengthRow: {
-    flexDirection: 'row',
-    gap: 10,
-    marginTop: 8,
-    padding: 10,
-    borderWidth: 1,
-    borderRadius: 11,
-  },
-  lengthTotal: {
-    width: 54,
-    paddingTop: 1,
-    fontSize: 13,
-    fontWeight: '900',
-  },
-  lengthDetails: {
-    flex: 1,
-    gap: 4,
-  },
-  lengthText: {
-    fontSize: 11,
-    lineHeight: 17,
-  },
-  subheading: {
-    marginTop: 14,
-    marginBottom: 6,
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  phraseText: {
-    marginBottom: 4,
-  },
-});
