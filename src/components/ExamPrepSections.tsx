@@ -1474,7 +1474,6 @@ type EssayDraft = {
 
 const ESSAY_DRAFTS_KEY = 'hennyu_essay_drafts_v1';
 const ESSAY_CUSTOM_THEMES_KEY = 'hennyu_essay_custom_themes_v1';
-const ESSAY_CHECKLIST_KEY = 'hennyu_essay_checklist_v1';
 
 const defaultEssayThemes: EssayTheme[] = [
   {
