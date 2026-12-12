@@ -1520,13 +1520,6 @@ const paragraphRatios: Record<600 | 800 | 1000, [number, number, number, number]
   1000: [200, 250, 400, 150],
 };
 
-const essayChecklistItems = [
-  '設問の要求（対象・条件・立場）に正面から答えている',
-  '4段落の役割が分かれ、結論と根拠が一貫している',
-  '具体例や技術的根拠を示し、感想だけで終わっていない',
-  '「だ・である」調で文体を統一している',
-  '目標文字数の8〜9割以上を満たし、上限を超えていない',
-];
 
 export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
   const palette = getPalette(isDarkTheme);
