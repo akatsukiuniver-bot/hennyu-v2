@@ -2054,7 +2054,7 @@ function AppContent({
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
       <StatusBar style={isDarkTheme ? 'light' : 'dark'} />
-      <View key={sync-root-} style={{ flex: 1 }}>{activeTab === 'home' && (
+      <View key={syncRevision} style={{ flex: 1 }}>{activeTab === 'home' && (
         <View style={styles.tabContent}>
           <ScrollView
             contentContainerStyle={styles.homeContent}
