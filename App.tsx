@@ -2073,11 +2073,11 @@ function AppContent({
                 </Text>
               </TouchableOpacity>
             </View>
-            {React.createElement('iframe', {
-              src: selectedArticle.url,
-              title: selectedArticle.title || '体験記',
-              style: { flex: 1, width: '100%', height: '100%', border: 'none' },
-            })}
+            <iframe
+              src={selectedArticle.url}
+              title={selectedArticle.title || '体験記'}
+              style={{ flex: 1, width: '100%', height: '100%', border: 'none' }}
+            />
           </View>
         ) : (
           <WebView
