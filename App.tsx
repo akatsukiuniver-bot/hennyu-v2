@@ -1,4 +1,5 @@
 import { SyncAccountCard } from './src/components/SyncAccountCard';
+import { WebArticleReader } from './src/components/WebArticleReader';
 import { installAutoCloudSync } from './src/lib/cloudSync';
 import { syncRemoteExperiences } from './src/utils/remoteExperiencesSync';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -2042,43 +2043,12 @@ function AppContent({
             </Text>
           </ScrollView>
         ) : Platform.OS === 'web' ? (
-          <View style={styles.webView}>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                backgroundColor: '#F1F5F9',
-                paddingHorizontal: 14,
-                paddingVertical: 8,
-                borderBottomWidth: 1,
-                borderBottomColor: '#CBD5E1',
-              }}
-            >
-              <Text style={{ fontSize: 12, color: '#475569', flex: 1 }}>
-                ※ note等の外部サイトは表示がブロックされる場合があります
-              </Text>
-              <TouchableOpacity
-                onPress={() => window.open(selectedArticle.url, '_blank', 'noopener,noreferrer')}
-                style={{
-                  backgroundColor: '#0F766E',
-                  paddingHorizontal: 12,
-                  paddingVertical: 6,
-                  borderRadius: 6,
-                  marginLeft: 8,
-                }}
-              >
-                <Text style={{ color: '#FFFFFF', fontSize: 12, fontWeight: '700' }}>
-                  別タブで記事を開く ↗
-                </Text>
-              </TouchableOpacity>
-            </View>
-            <iframe
-              src={selectedArticle.url}
-              title={selectedArticle.title || '体験記'}
-              style={{ flex: 1, width: '100%', height: '100%', border: 'none' }}
-            />
-          </View>
+          <WebArticleReader
+            url={selectedArticle.url}
+            title={selectedArticle.title}
+            university={selectedArticle.university}
+            source={selectedArticle.source}
+          />
         ) : (
           <WebView
             source={{ uri: selectedArticle.url }}
