@@ -1,3 +1,5 @@
+import { SyncAccountCard } from './src/components/SyncAccountCard';
+import { installAutoCloudSync } from './src/lib/cloudSync';
 import { syncRemoteExperiences } from './src/utils/remoteExperiencesSync';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -1095,6 +1097,8 @@ const isValidUniversityName = (name: string): boolean => {
 };
 
 export default function App() {
+  installAutoCloudSync();
+  const [syncRevision, setSyncRevision] = useState(0);
   const [remoteRawArticles, setRemoteRawArticles] = useState<any[]>([]);
 
   useEffect(() => {
@@ -2050,7 +2054,7 @@ function AppContent({
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
       <StatusBar style={isDarkTheme ? 'light' : 'dark'} />
-      {activeTab === 'home' && (
+      <View key={sync-root-} style={{ flex: 1 }}>{activeTab === 'home' && (
         <View style={styles.tabContent}>
           <ScrollView
             contentContainerStyle={styles.homeContent}
@@ -3261,6 +3265,7 @@ function AppContent({
         <View style={styles.tabContent}>
           <View style={styles.mypageHeader}>
             <Text style={styles.heading}>マイページ</Text>
+          <SyncAccountCard onDataRestored={() => setSyncRevision((prev) => prev + 1)} />
             
           </View>
           <ScrollView
