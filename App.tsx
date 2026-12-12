@@ -3911,6 +3911,7 @@ function AppContent({
           )}
         </SafeAreaView>
       </Modal>
+      </View>
       <BottomTabBar activeTab={activeTab} onTabChange={setActiveTab} />
     </SafeAreaView>
   );
