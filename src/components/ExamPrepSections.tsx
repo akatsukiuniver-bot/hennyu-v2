@@ -1506,14 +1506,6 @@ const defaultEssayThemes: EssayTheme[] = [
   },
 ];
 
-const starterPhrases = [
-  '近年、＿＿の進展により、＿＿が重要な課題となっている。',
-  '私は、＿＿を実現するには＿＿が必要だと考える。',
-  'この課題の背景には、＿＿と＿＿の二つの要因がある。',
-  '一方で、導入にあたっては＿＿という課題も存在する。',
-  '以上を踏まえ、大学では＿＿を学び、＿＿に取り組みたい。',
-];
-
 const paragraphRatios: Record<600 | 800 | 1000, [number, number, number, number]> = {
   600: [100, 150, 250, 100],
   800: [150, 200, 300, 150],
@@ -1678,13 +1670,6 @@ export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
     setExamMinutes(mins);
     setSecondsLeft(mins * 60);
   };
-
-  const handleInsertPhrase = (phrase: string) => {
-    const existing = currentDraft.body;
-    const separator = existing.length > 0 && !existing.endsWith('\n') ? '\n' : '';
-    updateDraft({ body: existing + separator + phrase });
-  };
-
   const handleComposeFromOutline = () => {
     const parts = [currentDraft.p1, currentDraft.p2, currentDraft.p3, currentDraft.p4]
       .map((s) => s.trim())
@@ -2198,30 +2183,6 @@ export function EssayPrepSection({ isDarkTheme }: ThemeProps) {
           </View>
         ) : (
           <View style={{ gap: 10 }}>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 6 }}
-            >
-              {starterPhrases.map((phrase, idx) => (
-                <TouchableOpacity
-                  key={idx}
-                  accessibilityRole="button"
-                  onPress={() => handleInsertPhrase(phrase)}
-                  style={{
-                    paddingHorizontal: 10,
-                    paddingVertical: 6,
-                    borderRadius: 8,
-                    borderWidth: 1,
-                    borderColor: palette.border,
-                    backgroundColor: palette.input,
-                  }}
-                >
-                  <Text style={{ fontSize: 11.5, color: palette.text }}>＋ {phrase}</Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-
             <TextInput
               editable={isLoaded}
               maxLength={2000}
